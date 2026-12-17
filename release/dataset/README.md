@@ -16,7 +16,7 @@ tags:
 - safety-abstention
 ---
 
-# ArogyaEdge NHSRC Multilingual Clinical Triage Dataset
+# ArogyaPulse NHSRC Multilingual Clinical Triage Dataset
 
 A multilingual, safety-gated primary-care clinical triage dataset grounded in **14 official Government of India NHSRC Standard Treatment Guidelines (STGs)** and adapted using **Adaption Forge, Blueprint, and Expand (India Localization)**.
 

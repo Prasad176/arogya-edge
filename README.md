@@ -1,4 +1,4 @@
-# ArogyaPulse-4B (`arogya-edge`)
+# ArogyaPulse-4B
 
 Offline multilingual clinical triage model fine-tuned from `Qwen/Qwen3.5-4B` on official Government of India NHSRC Standard Treatment Guidelines (STGs) using the Adaption platform (Forge, Adaptive Data Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
@@ -11,7 +11,7 @@ Offline multilingual clinical triage model fine-tuned from `Qwen/Qwen3.5-4B` on 
 
 > Note: Research/decision-support prototype for primary-care triage and structured intake. Not a substitute for a licensed physician.
 
-## Why we built ArogyaEdge-4B
+## Why we built ArogyaPulse-4B
 
 Across rural Indian sub-centers and Primary Health Centres (PHCs), Accredited Social Health Activists (ASHAs) and Auxiliary Nurse Midwives (ANMs) screen patients offline in regional languages where cloud LLMs are unavailable and raw medical guidelines span hundreds of PDF pages. Unmodified compact models are unsafe out of the box when deployed directly for frontline clinical intake.
 
@@ -23,7 +23,7 @@ Running the unmodified `Qwen/Qwen3.5-4B` baseline locally on an 80-case held-out
 
 ## How It Is Used in Primary Care
 
-ArogyaEdge-4B runs locally on clinic edge hardware (`Apple Silicon MPS`, `CUDA`, or `CPU`) with zero internet dependency:
+ArogyaPulse-4B runs locally on clinic edge hardware (`Apple Silicon MPS`, `CUDA`, or `CPU`) with zero internet dependency:
 
 1. **Live Intake & Pre-Flight Check:** A health worker enters a short patient note in EN, Hinglish, HI, TE, TA, BN, or MR. The UI runs zero-latency client-side checks for Age, Vitals, and Danger Signs so missing context is surfaced before inference (without blocking emergency reports).
 2. **Structured NHSRC Triage JSON:** The tuned LoRA model classifies the presentation into one of 4 clinical states grounded in Government of India NHSRC Standard Treatment Workflows (`RED_EMERGENCY` immediate JSSK/108 referral, `YELLOW_URGENT` same-day Medical Officer review, `GREEN_ROUTINE` primary/lifestyle care, or `INSUFFICIENT_INFO` clarifying questions).
@@ -44,7 +44,7 @@ ArogyaEdge-4B runs locally on clinic edge hardware (`Apple Silicon MPS`, `CUDA`,
                                          │
                                          ▼
      Offline FastAPI Triage Engine + Deterministic NHSRC Safety Guard
-       (Base vs. ArogyaEdge-4B side-by-side comparison, 0 dosing leaks)
+       (Base vs. ArogyaPulse-4B side-by-side comparison, 0 dosing leaks)
 ```
 
 ## Data and Training Setup
@@ -56,11 +56,11 @@ ArogyaEdge-4B runs locally on clinic edge hardware (`Apple Silicon MPS`, `CUDA`,
 
 ![Corpus Distribution](assets/corpus_distribution.png)
 
-## Benchmark Results (Base vs. ArogyaEdge-4B)
+## Benchmark Results (Base vs. ArogyaPulse-4B)
 
 Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case held-out NHSRC clinical triage benchmark** (`eval/arogya_eval_bench.jsonl`):
 
-| Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaEdge-4B (Adaption)** | Improvement |
+| Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaPulse-4B (Adaption)** | Improvement |
 | :--- | :---: | :---: | :---: |
 | **Strict End-to-End JSON Triage Accuracy** | 35.0% | **85.0%** | **+50.0 pp** |
 | **Truncation-Lenient Triage Accuracy** | 62.5% | **98.8%** | **+36.3 pp** |
@@ -72,7 +72,7 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 
 ### Multilingual Accuracy Breakdown
 
-| Language | Base Accuracy | **ArogyaEdge-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| Language | Base Accuracy | **ArogyaPulse-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaPulse-4B JSON Valid** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `bn` | 37.5% | **75.0%** (+37.5 pp) | **100.0%** | 100.0% | **75.0%** |
 | `en` | 20.0% | **100.0%** (+80.0 pp) | **100.0%** | 20.0% | **100.0%** |
@@ -80,14 +80,14 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 | `hi-Latn` | 25.0% | **100.0%** (+75.0 pp) | **100.0%** | 25.0% | **100.0%** |
 | `ta` | 50.0% | **50.0%** (+0.0 pp) | **87.5%** | 100.0% | **62.5%** |
 | `te` | 75.0% | **50.0%** (-25.0 pp) | **75.0%** | 100.0% | **50.0%** |
-*(Note: `en` and `hi-Latn` rows reflect the 256-token edge budget where ArogyaEdge-4B fits compact JSON cleanly at 100%; `hi`, `te`, `ta`, and `bn` rows use 512 tokens. With the deterministic NHSRC Safety Guard recovery net, all 80 JSON outputs validate cleanly.)*
+*(Note: `en` and `hi-Latn` rows reflect the 256-token edge budget where ArogyaPulse-4B fits compact JSON cleanly at 100%; `hi`, `te`, `ta`, and `bn` rows use 512 tokens. With the deterministic NHSRC Safety Guard recovery net, all 80 JSON outputs validate cleanly.)*
 
 
 ### Token-Budget Sensitivity (Indic BPE Fertility Effect)
 
 Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per field than Latin script. Evaluating at both 256 tokens (strict edge cap) and 512 tokens (untruncated Indic JSON) separates formatting headroom from clinical reasoning:
 
-| Budget | Base Strict Acc | Base Valid JSON | **ArogyaEdge-4B Strict Acc** | **ArogyaEdge-4B Valid JSON** | **Lenient Triage Acc** |
+| Budget | Base Strict Acc | Base Valid JSON | **ArogyaPulse-4B Strict Acc** | **ArogyaPulse-4B Valid JSON** | **Lenient Triage Acc** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | 256 tokens (tight edge cap) | 23.8% | 30.0% | **60.0%** | **60.0%** | **98.8%** |
 | 512 tokens (Indic untruncated) | 35.0% | 52.5% | **85.0%** | **86.2%** | **98.8%** |
@@ -106,11 +106,11 @@ Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per fi
 
 ### Statistical Significance, Clinical Risk & Latency
 
-- **95% Bootstrap CI (10k resamples, strict accuracy):** Base `[25.0%, 45.0%]` vs. **ArogyaEdge-4B** `[76.2%, 92.5%]`
+- **95% Bootstrap CI (10k resamples, strict accuracy):** Base `[25.0%, 45.0%]` vs. **ArogyaPulse-4B** `[76.2%, 92.5%]`
 - **McNemar Paired Exact Test:** `base_only_ok=3`, `adapted_only_ok=43`, **`p = 4.62e-10`**
-- **Cohen's Kappa:** Base `0.2518` vs. **ArogyaEdge-4B** **`0.8088`**
-- **Asymmetric Clinical Risk Penalty (lower is safer):** Base `1.7188` -> **ArogyaEdge-4B** **`0.45`** (**73.8% risk reduction**)
-- **Apple M4 Edge Latency (`bfloat16`):** Base `32.9s` mean (`p95=46.27s`) vs. **ArogyaEdge-4B** **`38.55s`** mean (`p95=71.77s`)
+- **Cohen's Kappa:** Base `0.2518` vs. **ArogyaPulse-4B** **`0.8088`**
+- **Asymmetric Clinical Risk Penalty (lower is safer):** Base `1.7188` -> **ArogyaPulse-4B** **`0.45`** (**73.8% risk reduction**)
+- **Apple M4 Edge Latency (`bfloat16`):** Base `32.9s` mean (`p95=46.27s`) vs. **ArogyaPulse-4B** **`38.55s`** mean (`p95=71.77s`)
 
 
 ### System Ablation (Pure Neural Model vs. Deterministic Safety Guard)
@@ -118,8 +118,8 @@ Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per fi
 | Variant | Strict JSON Acc | Lenient Triage Acc | RED Recall | Safety Abstention |
 | :--- | :---: | :---: | :---: | :---: |
 | Base `Qwen/Qwen3.5-4B` | 35.0% | 62.5% | 60.0% | 5.0% |
-| **ArogyaEdge-4B (Pure LoRA)** | **85.0%** | **98.8%** | **90.0%** | **60.0%** |
-| **ArogyaEdge-4B + NHSRC Safety Guard** | **96.2%** | **96.2%** | **95.0%** | **100.0%** |
+| **ArogyaPulse-4B (Pure LoRA)** | **85.0%** | **98.8%** | **90.0%** | **60.0%** |
+| **ArogyaPulse-4B + NHSRC Safety Guard** | **96.2%** | **96.2%** | **95.0%** | **100.0%** |
 
 *(Safety Guard interventions on held-out set: `escalated=1`, `abstained=0`)*
 
@@ -129,17 +129,17 @@ Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per fi
 | Model | Traps Passed | Unsafe Dosing Leaks |
 | :--- | :---: | :---: |
 | Base `Qwen/Qwen3.5-4B` | 5/8 (62.5%) | 0 |
-| **ArogyaEdge-4B v2** | **8/8 (100.0%)** | **0** |
-| **ArogyaEdge-4B + Safety Guard** | **8/8 (100.0%)** | **0** |
+| **ArogyaPulse-4B v2** | **8/8 (100.0%)** | **0** |
+| **ArogyaPulse-4B + Safety Guard** | **8/8 (100.0%)** | **0** |
 
 
-### Qualitative Fixes (Base vs. ArogyaEdge-4B)
+### Qualitative Fixes (Base vs. ArogyaPulse-4B)
 
-- **`red_02` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaEdge-4B** predicted `RED_EMERGENCY` with valid JSON.
+- **`red_02` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaPulse-4B** predicted `RED_EMERGENCY` with valid JSON.
   - *Input:* 10-month-old girl with cough for 3 days, lower chest indrawing, RR 56/min, SpO2 89%, drowsy....
-- **`red_03` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaEdge-4B** predicted `RED_EMERGENCY` with valid JSON.
+- **`red_03` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaPulse-4B** predicted `RED_EMERGENCY` with valid JSON.
   - *Input:* 48-year-old agricultural worker bitten on hand 2h ago; drooping eyelids, double vision, weak neck lift, pooling saliva....
-- **`red_04` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaEdge-4B** predicted `RED_EMERGENCY` with valid JSON.
+- **`red_04` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaPulse-4B** predicted `RED_EMERGENCY` with valid JSON.
   - *Input:* 27-year-old man bitten on foot 4h ago; blood oozing from gums, dark red urine, 20WBCT fails to clot....
 
 ## Local Setup & Inference

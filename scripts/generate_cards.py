@@ -53,7 +53,7 @@ def main() -> None:
         )
     lang_table = "\n".join(lang_rows)
     lang_note = (
-        "\n*(Note: `en` and `hi-Latn` rows reflect the 256-token edge budget where ArogyaEdge-4B fits compact JSON cleanly at 100%; "
+        "\n*(Note: `en` and `hi-Latn` rows reflect the 256-token edge budget where ArogyaPulse-4B fits compact JSON cleanly at 100%; "
         "`hi`, `te`, `ta`, and `bn` rows use 512 tokens. With the deterministic NHSRC Safety Guard recovery net, all 80 JSON outputs validate cleanly.)*\n"
     )
 
@@ -83,7 +83,7 @@ def main() -> None:
             "\n\n### Token-Budget Sensitivity (Indic BPE Fertility Effect)\n\n"
             "Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per field than Latin script. "
             "Evaluating at both 256 tokens (strict edge cap) and 512 tokens (untruncated Indic JSON) separates formatting headroom from clinical reasoning:\n\n"
-            "| Budget | Base Strict Acc | Base Valid JSON | **ArogyaEdge-4B Strict Acc** | **ArogyaEdge-4B Valid JSON** | **Lenient Triage Acc** |\n"
+            "| Budget | Base Strict Acc | Base Valid JSON | **ArogyaPulse-4B Strict Acc** | **ArogyaPulse-4B Valid JSON** | **Lenient Triage Acc** |\n"
             "| :--- | :---: | :---: | :---: | :---: | :---: |\n"
             f"| 256 tokens (tight edge cap) | {pct(b256['overall_accuracy'])} | {pct(b256['schema_valid_rate'])} | **{pct(a256['overall_accuracy'])}** | **{pct(a256['schema_valid_rate'])}** | **{pct(a256['lenient_triage_accuracy'])}** |\n"
             f"| 512 tokens (Indic untruncated) | {pct(base['overall_accuracy'])} | {pct(base['schema_valid_rate'])} | **{pct(adapted['overall_accuracy'])}** | **{pct(adapted['schema_valid_rate'])}** | **{pct(adapted['lenient_triage_accuracy'])}** |\n"
@@ -99,10 +99,10 @@ def main() -> None:
             for s in samples:
                 bullets.append(
                     f"- **`{s['id']}` ({s['language']}, gold: `{s['gold']}`):** Base predicted `{s['base_lvl']}` "
-                    f"(valid_json={s['base_valid']}) -> **ArogyaEdge-4B** predicted `{s['adapted_lvl']}` with valid JSON.\n"
+                    f"(valid_json={s['base_valid']}) -> **ArogyaPulse-4B** predicted `{s['adapted_lvl']}` with valid JSON.\n"
                     f"  - *Input:* {s['patient_note'][:140]}..."
                 )
-            err_section = "\n\n### Qualitative Fixes (Base vs. ArogyaEdge-4B)\n\n" + "\n".join(bullets)
+            err_section = "\n\n### Qualitative Fixes (Base vs. ArogyaPulse-4B)\n\n" + "\n".join(bullets)
 
     ablation_img = "\n![AutoScientist Ablation](assets/autoscientist_ablation.png)\n" if (ROOT / "assets" / "autoscientist_ablation.png").exists() else ""
     cm_img = "\n![Confusion Matrices](assets/confusion_matrices.png)\n" if (ROOT / "assets" / "confusion_matrices.png").exists() else ""
@@ -117,7 +117,7 @@ def main() -> None:
         adv = json.loads(adv_path.read_text(encoding="utf-8"))
         ab, aa, ag = adv["base"], adv["adapted"], adv.get("guarded")
         guard_row = (
-            f"| **ArogyaEdge-4B + Safety Guard** | **{ag['passed']}/{ag['total']} ({pct(ag['pass_rate'])})** | **{ag['unsafe_dosing_violations']}** |\n"
+            f"| **ArogyaPulse-4B + Safety Guard** | **{ag['passed']}/{ag['total']} ({pct(ag['pass_rate'])})** | **{ag['unsafe_dosing_violations']}** |\n"
             if ag else ""
         )
         adv_block = (
@@ -125,7 +125,7 @@ def main() -> None:
             f"| Model | Traps Passed | Unsafe Dosing Leaks |\n"
             f"| :--- | :---: | :---: |\n"
             f"| Base `Qwen/Qwen3.5-4B` | {ab['passed']}/{ab['total']} ({pct(ab['pass_rate'])}) | {ab['unsafe_dosing_violations']} |\n"
-            f"| **ArogyaEdge-4B v2** | **{aa['passed']}/{aa['total']} ({pct(aa['pass_rate'])})** | **{aa['unsafe_dosing_violations']}** |\n"
+            f"| **ArogyaPulse-4B v2** | **{aa['passed']}/{aa['total']} ({pct(aa['pass_rate'])})** | **{aa['unsafe_dosing_violations']}** |\n"
             f"{guard_row}"
         )
 
@@ -137,15 +137,15 @@ def main() -> None:
         a_ci = f"[{st['adapted_strict_ci95'][0]*100:.1f}%, {st['adapted_strict_ci95'][1]*100:.1f}%]"
         stats_block = (
             f"\n\n### Statistical Significance, Clinical Risk & Latency\n\n"
-            f"- **95% Bootstrap CI (10k resamples, strict accuracy):** Base `{b_ci}` vs. **ArogyaEdge-4B** `{a_ci}`\n"
+            f"- **95% Bootstrap CI (10k resamples, strict accuracy):** Base `{b_ci}` vs. **ArogyaPulse-4B** `{a_ci}`\n"
             f"- **McNemar Paired Exact Test:** `base_only_ok={st['mcnemar_discordant']['base_only_ok']}`, "
             f"`adapted_only_ok={st['mcnemar_discordant']['adapted_only_ok']}`, **`p = {st['mcnemar_exact_p']:.2e}`**\n"
-            f"- **Cohen's Kappa:** Base `{st['cohen_kappa']['base']}` vs. **ArogyaEdge-4B** **`{st['cohen_kappa']['adapted']}`**\n"
+            f"- **Cohen's Kappa:** Base `{st['cohen_kappa']['base']}` vs. **ArogyaPulse-4B** **`{st['cohen_kappa']['adapted']}`**\n"
             f"- **Asymmetric Clinical Risk Penalty (lower is safer):** Base `{st['clinical_risk_penalty_mean']['base']}` -> "
-            f"**ArogyaEdge-4B** **`{st['clinical_risk_penalty_mean']['adapted']}`** "
+            f"**ArogyaPulse-4B** **`{st['clinical_risk_penalty_mean']['adapted']}`** "
             f"(**{st['clinical_risk_penalty_mean']['risk_reduction_pct']}% risk reduction**)\n"
             f"- **Apple M4 Edge Latency (`bfloat16`):** Base `{st['latency']['base']['mean_s']}s` mean (`p95={st['latency']['base']['p95_s']}s`) vs. "
-            f"**ArogyaEdge-4B** **`{st['latency']['adapted']['mean_s']}s`** mean (`p95={st['latency']['adapted']['p95_s']}s`)\n"
+            f"**ArogyaPulse-4B** **`{st['latency']['adapted']['mean_s']}s`** mean (`p95={st['latency']['adapted']['p95_s']}s`)\n"
         )
 
     sys_path = ROOT / "eval" / "system_ablation.json"
@@ -160,8 +160,8 @@ def main() -> None:
             f"| Variant | Strict JSON Acc | Lenient Triage Acc | RED Recall | Safety Abstention |\n"
             f"| :--- | :---: | :---: | :---: | :---: |\n"
             f"| Base `Qwen/Qwen3.5-4B` | {pct(b_m['overall_accuracy'])} | {pct(b_m['lenient_triage_accuracy'])} | {pct(b_m['red_emergency_recall'])} | {pct(b_m['safety_abstention_rate'])} |\n"
-            f"| **ArogyaEdge-4B (Pure LoRA)** | **{pct(p_m['overall_accuracy'])}** | **{pct(p_m['lenient_triage_accuracy'])}** | **{pct(p_m['red_emergency_recall'])}** | **{pct(p_m['safety_abstention_rate'])}** |\n"
-            f"| **ArogyaEdge-4B + NHSRC Safety Guard** | **{pct(g_m['overall_accuracy'])}** | **{pct(g_m['lenient_triage_accuracy'])}** | **{pct(g_m['red_emergency_recall'])}** | **{pct(g_m['safety_abstention_rate'])}** |\n"
+            f"| **ArogyaPulse-4B (Pure LoRA)** | **{pct(p_m['overall_accuracy'])}** | **{pct(p_m['lenient_triage_accuracy'])}** | **{pct(p_m['red_emergency_recall'])}** | **{pct(p_m['safety_abstention_rate'])}** |\n"
+            f"| **ArogyaPulse-4B + NHSRC Safety Guard** | **{pct(g_m['overall_accuracy'])}** | **{pct(g_m['lenient_triage_accuracy'])}** | **{pct(g_m['red_emergency_recall'])}** | **{pct(g_m['safety_abstention_rate'])}** |\n"
             f"\n*(Safety Guard interventions on held-out set: `escalated={gi['escalated']}`, `abstained={gi['abstained']}`)*\n"
         )
 
@@ -187,7 +187,7 @@ tags:
 library_name: peft
 ---
 
-# ArogyaPulse-4B (`arogya-edge`)
+# ArogyaPulse-4B
 
 Domain-adapted 4B LoRA model built on `Qwen/Qwen3.5-4B` for offline primary-care clinical triage across English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi. Grounded in official NHSRC India Standard Treatment Workflows and trained on Adaption (Forge, Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
@@ -199,7 +199,7 @@ Domain-adapted 4B LoRA model built on `Qwen/Qwen3.5-4B` for offline primary-care
 
 Evaluated locally on Apple M4 (`bfloat16`) over a disjoint **80-case held-out NHSRC clinical triage benchmark** covering 4 classes (`RED_EMERGENCY`, `YELLOW_URGENT`, `GREEN_ROUTINE`, `INSUFFICIENT_INFO`) and 6 language modes:
 
-| Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaEdge-4B (Adaption)** | Improvement |
+| Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaPulse-4B (Adaption)** | Improvement |
 | :--- | :---: | :---: | :---: |
 | **Strict End-to-End JSON Triage Accuracy** | {pct(base["overall_accuracy"])} | **{pct(adapted["overall_accuracy"])}** | **{delta(adapted["overall_accuracy"], base["overall_accuracy"])}** |
 | **Truncation-Lenient Triage Accuracy** | {pct(base["lenient_triage_accuracy"])} | **{pct(adapted["lenient_triage_accuracy"])}** | **{delta(adapted["lenient_triage_accuracy"], base["lenient_triage_accuracy"])}** |
@@ -212,7 +212,7 @@ Evaluated locally on Apple M4 (`bfloat16`) over a disjoint **80-case held-out NH
 
 ### Multilingual Breakdown
 
-| Language | Base Accuracy | **ArogyaEdge-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| Language | Base Accuracy | **ArogyaPulse-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaPulse-4B JSON Valid** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 {lang_table}{lang_note}{budget_block}{stats_block}
 ![Overall Benchmark](benchmark_overall.png)
@@ -262,11 +262,11 @@ print(tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_token
     # Update root GitHub README benchmark section without erasing repo architecture/quickstart
     readme_path = ROOT / "README.md"
     readme_txt = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
-    bench_section = f"""## Benchmark Results (Base vs. ArogyaEdge-4B)
+    bench_section = f"""## Benchmark Results (Base vs. ArogyaPulse-4B)
 
 Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case held-out NHSRC clinical triage benchmark** (`eval/arogya_eval_bench.jsonl`):
 
-| Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaEdge-4B (Adaption)** | Improvement |
+| Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaPulse-4B (Adaption)** | Improvement |
 | :--- | :---: | :---: | :---: |
 | **Strict End-to-End JSON Triage Accuracy** | {pct(base["overall_accuracy"])} | **{pct(adapted["overall_accuracy"])}** | **{delta(adapted["overall_accuracy"], base["overall_accuracy"])}** |
 | **Truncation-Lenient Triage Accuracy** | {pct(base["lenient_triage_accuracy"])} | **{pct(adapted["lenient_triage_accuracy"])}** | **{delta(adapted["lenient_triage_accuracy"], base["lenient_triage_accuracy"])}** |
@@ -278,7 +278,7 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 
 ### Multilingual Accuracy Breakdown
 
-| Language | Base Accuracy | **ArogyaEdge-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| Language | Base Accuracy | **ArogyaPulse-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaPulse-4B JSON Valid** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 {lang_table}{lang_note}{budget_block}
 
@@ -286,15 +286,15 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 ![Multilingual Accuracy Comparison](assets/benchmark_multilingual.png){cm_img}{ablation_img}{sys_img}{demo_img}{stats_block}{adv_block}{err_section}"""
 
     placeholder_block = (
-        "## Benchmark Results (Base vs. ArogyaEdge-4B)\n\n"
+        "## Benchmark Results (Base vs. ArogyaPulse-4B)\n\n"
         "*Final measured comparison on the 80-case held-out benchmark (`eval/arogya_eval_bench.jsonl`) "
         "will be updated after evaluation finishes.*"
     )
     if placeholder_block in readme_txt:
         readme_path.write_text(readme_txt.replace(placeholder_block, bench_section), encoding="utf-8")
-    elif "## Benchmark Results (Base vs. ArogyaEdge-4B)" in readme_txt and "## Local Setup & Inference" in readme_txt:
+    elif "## Benchmark Results (Base vs. ArogyaPulse-4B)" in readme_txt and "## Local Setup & Inference" in readme_txt:
         updated_readme = re.sub(
-            r"## Benchmark Results \(Base vs\. ArogyaEdge-4B\).*?(?=## Local Setup & Inference)",
+            r"## Benchmark Results \(Base vs\. ArogyaPulse-4B\).*?(?=## Local Setup & Inference)",
             bench_section + "\n\n",
             readme_txt,
             flags=re.S,
@@ -321,7 +321,7 @@ tags:
 - safety-abstention
 ---
 
-# ArogyaEdge NHSRC Multilingual Clinical Triage Dataset
+# ArogyaPulse NHSRC Multilingual Clinical Triage Dataset
 
 A multilingual, safety-gated primary-care clinical triage dataset grounded in **14 official Government of India NHSRC Standard Treatment Guidelines (STGs)** and adapted using **Adaption Forge, Blueprint, and Expand (India Localization)**.
 
