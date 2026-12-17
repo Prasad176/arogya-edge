@@ -65,7 +65,7 @@ def publish_kaggle_dataset(dataset_dir: Path) -> str:
 
     ds_meta = {
         "title": "ArogyaPulse NHSRC Clinical Triage Data",
-        "subtitle": "3,619 safety-gated multilingual clinical triage cases grounded in India NHSRC guidelines",
+        "subtitle": "3,619 safety-gated triage cases from NHSRC India clinical guidelines",
         "description": kaggle_ds_md,
         "id": f"{owner}/{DATASET_SLUG}",
         "isPrivate": False,
