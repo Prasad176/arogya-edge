@@ -1,4 +1,4 @@
-# ArogyaEdge-4B
+# ArogyaPulse-4B (`arogya-edge`)
 
 Offline multilingual clinical triage model fine-tuned from `Qwen/Qwen3.5-4B` on official Government of India NHSRC Standard Treatment Guidelines (STGs) using the Adaption platform (Forge, Adaptive Data Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
