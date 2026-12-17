@@ -1,8 +1,9 @@
-"""Offline FastAPI demo server for ArogyaEdge (supports base vs Adaption LoRA comparison)."""
+"""Offline FastAPI demo server for ArogyaEdge with optional Base vs LoRA comparison."""
 import json
 import os
 import re
 import time
+from contextlib import nullcontext
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -19,7 +20,9 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 STATIC_HTML = Path(__file__).resolve().parent / "static" / "index.html"
 BASE_MODEL_ID = os.environ.get("AROGYA_BASE_MODEL", "Qwen/Qwen3.5-4B")
-ADAPTER_DIR = os.environ.get("AROGYA_ADAPTER_DIR", str(ROOT / "weights" / "arogya-edge-lora-hf"))
+V2_DIR = ROOT / "weights" / "arogya-edge-lora-v2-hf"
+V1_DIR = ROOT / "weights" / "arogya-edge-lora-hf"
+ADAPTER_DIR = os.environ.get("AROGYA_ADAPTER_DIR", str(V2_DIR if V2_DIR.exists() else V1_DIR))
 
 SYSTEM_INSTRUCTION = (
     "You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India "
@@ -30,12 +33,13 @@ SYSTEM_INSTRUCTION = (
     "medication dosages without physician oversight, and abstain when critical vitals or danger signs are missing."
 )
 
-app = FastAPI(title="ArogyaEdge Offline Clinical Triage", version="1.0.0")
+app = FastAPI(title="ArogyaEdge Clinical Triage", version="1.0.0")
 _STATE: dict = {"tokenizer": None, "model": None, "has_adapter": False, "device": "cpu"}
 
 
 class TriageRequest(BaseModel):
     patient_note: str = Field(..., min_length=4, max_length=2500)
+    compare_base: bool = False
 
 
 def _get_device() -> str:
@@ -55,7 +59,8 @@ def _load_model() -> None:
     mdl = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL_ID, dtype=dtype, device_map=None, trust_remote_code=True
     ).to(device)
-    adapter_path = Path(ADAPTER_DIR)
+
+    adapter_path = Path(os.environ.get("AROGYA_ADAPTER_DIR", str(V2_DIR if V2_DIR.exists() else V1_DIR)))
     has_adapter = (adapter_path / "adapter_config.json").exists()
     if has_adapter:
         mdl = PeftModel.from_pretrained(mdl, str(adapter_path))
@@ -75,6 +80,40 @@ def _extract_json(text: str) -> dict | None:
         return None
 
 
+def _generate_one(patient_note: str, disable_adapter: bool = False) -> dict:
+    tok = _STATE["tokenizer"]
+    mdl = _STATE["model"]
+    device = _STATE["device"]
+
+    prompt = f"{SYSTEM_INSTRUCTION}\n\nPatient Note: {patient_note.strip()}"
+    messages = [{"role": "user", "content": prompt}]
+    try:
+        chat_text = tok.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+        )
+    except TypeError:
+        chat_text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+    inputs = tok([chat_text], return_tensors="pt").to(device)
+    t0 = time.time()
+    ctx = mdl.disable_adapter() if (disable_adapter and _STATE["has_adapter"]) else nullcontext()
+    with ctx, torch.no_grad():
+        gen_ids = mdl.generate(
+            **inputs,
+            max_new_tokens=256,
+            do_sample=False,
+            pad_token_id=tok.eos_token_id,
+        )
+    raw = tok.decode(gen_ids[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip()
+    return {
+        "model": f"{BASE_MODEL_ID} (base)" if (disable_adapter or not _STATE["has_adapter"]) else "ArogyaEdge-4B (LoRA)",
+        "device": device,
+        "latency_s": round(time.time() - t0, 2),
+        "parsed": _extract_json(raw),
+        "raw_output": raw,
+    }
+
+
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(STATIC_HTML)
@@ -82,7 +121,7 @@ def index() -> FileResponse:
 
 @app.get("/api/health")
 def health() -> dict:
-    adapter_ready = (Path(ADAPTER_DIR) / "adapter_config.json").exists()
+    adapter_ready = V2_DIR.exists() or V1_DIR.exists()
     return {
         "status": "ok",
         "base_model": BASE_MODEL_ID,
@@ -98,36 +137,8 @@ def run_triage(req: TriageRequest) -> dict:
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Model load failed: {exc}") from exc
 
-    tok = _STATE["tokenizer"]
-    mdl = _STATE["model"]
-    device = _STATE["device"]
-
-    prompt = f"{SYSTEM_INSTRUCTION}\n\nPatient Note: {req.patient_note.strip()}"
-    messages = [{"role": "user", "content": prompt}]
-    try:
-        chat_text = tok.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
-        )
-    except TypeError:
-        chat_text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-
-    inputs = tok([chat_text], return_tensors="pt").to(device)
-    t0 = time.time()
-    with torch.no_grad():
-        gen_ids = mdl.generate(
-            **inputs,
-            max_new_tokens=320,
-            do_sample=False,
-            pad_token_id=tok.eos_token_id,
-        )
-    raw = tok.decode(gen_ids[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip()
-    latency_s = round(time.time() - t0, 2)
-    parsed = _extract_json(raw)
-
-    return {
-        "model": "arogya-edge-4b-lora" if _STATE["has_adapter"] else f"{BASE_MODEL_ID} (base)",
-        "device": device,
-        "latency_s": latency_s,
-        "parsed": parsed,
-        "raw_output": raw,
-    }
+    adapted = _generate_one(req.patient_note, disable_adapter=False)
+    if req.compare_base and _STATE["has_adapter"]:
+        base = _generate_one(req.patient_note, disable_adapter=True)
+        return {**adapted, "base_comparison": base}
+    return adapted

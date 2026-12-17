@@ -46,6 +46,23 @@ def main() -> None:
 
     viz_line = f"- **Adaption Visualize Collection:** {viz_url}\n" if viz_url else ""
 
+    err_path = ROOT / "eval" / "error_analysis_report.json"
+    err_section = ""
+    if err_path.exists():
+        err_data = json.loads(err_path.read_text(encoding="utf-8"))
+        samples = err_data.get("sample_wins", [])[:3]
+        if samples:
+            bullets = []
+            for s in samples:
+                bullets.append(
+                    f"- **`{s['id']}` ({s['language']}, gold: `{s['gold']}`):** Base predicted `{s['base_lvl']}` "
+                    f"(valid_json={s['base_valid']}) -> **ArogyaEdge-4B** predicted `{s['adapted_lvl']}` with valid JSON.\n"
+                    f"  - *Input:* {s['patient_note'][:140]}..."
+                )
+            err_section = "\n\n### Qualitative Fixes (Base vs. ArogyaEdge-4B)\n\n" + "\n".join(bullets)
+
+    ablation_img = "\n![AutoScientist Ablation](assets/autoscientist_ablation.png)\n" if (ROOT / "assets" / "autoscientist_ablation.png").exists() else ""
+
     model_card = f"""---
 license: apache-2.0
 base_model: Qwen/Qwen3.5-4B
@@ -158,7 +175,7 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 {lang_table}
 
 ![Overall Benchmark Comparison](assets/benchmark_overall.png)
-![Multilingual Accuracy Comparison](assets/benchmark_multilingual.png)"""
+![Multilingual Accuracy Comparison](assets/benchmark_multilingual.png){ablation_img}{err_section}"""
 
     placeholder_block = (
         "## Benchmark Results (Base vs. ArogyaEdge-4B)\n\n"

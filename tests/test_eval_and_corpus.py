@@ -7,9 +7,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 from eval.score_benchmark import extract_json, score_predictions
+from fastapi.testclient import TestClient
+from demo.app import app
 
 
 class TestArogyaEdge(unittest.TestCase):
+    def test_demo_health(self) -> None:
+        client = TestClient(app)
+        res = client.get("/api/health")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["status"], "ok")
     def test_train_eval_disjoint(self) -> None:
         with (ROOT / "data" / "processed" / "arogya_seed_train.jsonl").open(encoding="utf-8") as f:
             train_rows = [json.loads(l) for l in f]
