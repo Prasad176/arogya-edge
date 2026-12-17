@@ -88,9 +88,9 @@ def publish_kaggle_model(model_dir: Path, model_card_md: str) -> str:
     mdl_meta_dir.mkdir(parents=True, exist_ok=True)
     model_meta = {
         "ownerSlug": owner,
-        "title": "ArogyaEdge-4B Multilingual Clinical Triage",
+        "title": "ArogyaPulse-4B Clinical Triage",
         "slug": MODEL_SLUG,
-        "subtitle": "Offline Qwen3.5-4B LoRA tuned on NHSRC India guidelines via Adaption Forge, Blueprint, Expand & AutoScientist",
+        "subtitle": "Offline Qwen3.5-4B LoRA tuned on India NHSRC guidelines via Adaption Forge, Blueprint & AutoScientist",
         "isPrivate": False,
         "description": model_card_md,
         "publishTime": "",
@@ -99,7 +99,8 @@ def publish_kaggle_model(model_dir: Path, model_card_md: str) -> str:
     (mdl_meta_dir / "model-metadata.json").write_text(json.dumps(model_meta, indent=2), encoding="utf-8")
     print(f"Creating Kaggle Model: {owner}/{MODEL_SLUG}")
     try:
-        k.model_create_new(str(mdl_meta_dir))
+        create_res = k.model_create_new(str(mdl_meta_dir))
+        print("model_create_new result:", create_res)
     except Exception as e:
         print("model_create_new note (may already exist):", e)
 
@@ -111,7 +112,7 @@ def publish_kaggle_model(model_dir: Path, model_card_md: str) -> str:
         "modelSlug": MODEL_SLUG,
         "instanceSlug": "qwen3.5-4b-lora",
         "framework": "transformers",
-        "overview": "LoRA adapter weights for Qwen/Qwen3.5-4B trained via Adaption Tiny AutoScientist on NHSRC India clinical triage workflows across 6 Indian languages.",
+        "overview": "ArogyaPulse-4B LoRA adapter weights for Qwen/Qwen3.5-4B trained via Adaption Tiny AutoScientist on NHSRC India clinical triage workflows across 7 Indian languages.",
         "usage": model_card_md,
         "licenseName": "Apache 2.0",
         "fineTunable": True,
