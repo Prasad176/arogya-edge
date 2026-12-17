@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 from dotenv import load_dotenv
@@ -78,10 +79,18 @@ def publish_kaggle_dataset(dataset_dir: Path) -> str:
     return f"https://www.kaggle.com/datasets/{owner}/{DATASET_SLUG}"
 
 
+def _prepare_kaggle_markdown(model_card_md: str) -> str:
+    """Strip HF YAML frontmatter and point chart links to GitHub raw assets so Kaggle renders cleanly."""
+    clean = re.sub(r"\A---\n.*?\n---\n+", "", model_card_md, flags=re.S).strip()
+    raw_base = "https://raw.githubusercontent.com/Prasad176/arogya-edge/main/assets"
+    return re.sub(r"!\[([^\]]*)\]\(([A-Za-z0-9_.-]+\.png)\)", rf"![\1]({raw_base}/\2)", clean)
+
+
 def publish_kaggle_model(model_dir: Path, model_card_md: str) -> str:
     k = KaggleApi()
     k.authenticate()
     owner = os.environ["KAGGLE_USERNAME"]
+    kaggle_md = _prepare_kaggle_markdown(model_card_md)
 
     mdl_meta_dir = ROOT / "release" / "kaggle_model_meta"
     shutil.rmtree(mdl_meta_dir, ignore_errors=True)
@@ -92,48 +101,51 @@ def publish_kaggle_model(model_dir: Path, model_card_md: str) -> str:
         "slug": MODEL_SLUG,
         "subtitle": "Offline Qwen3.5-4B LoRA tuned on India NHSRC guidelines via Adaption Forge, Blueprint & AutoScientist",
         "isPrivate": False,
-        "description": model_card_md,
+        "description": kaggle_md,
         "publishTime": "",
         "provenanceSources": "NHSRC India Standard Treatment Guidelines (qps.nhsrcindia.org), Qwen/Qwen3.5-4B",
     }
     (mdl_meta_dir / "model-metadata.json").write_text(json.dumps(model_meta, indent=2), encoding="utf-8")
-    print(f"Creating Kaggle Model: {owner}/{MODEL_SLUG}")
-    try:
-        create_res = k.model_create_new(str(mdl_meta_dir))
-        print("model_create_new result:", create_res)
-    except Exception as e:
-        print("model_create_new note (may already exist):", e)
+    print(f"Creating/Updating Kaggle Model: {owner}/{MODEL_SLUG}")
+    create_res = k.model_create_new(str(mdl_meta_dir))
+    print("model_create_new result:", create_res)
+    upd_res = k.model_update(str(mdl_meta_dir))
+    print("model_update result:", upd_res)
 
     inst_stage = ROOT / "release" / "kaggle_instance_stage"
     shutil.rmtree(inst_stage, ignore_errors=True)
     shutil.copytree(model_dir, inst_stage)
+    instance_slug = "qwen3-5-4b-lora"
     inst_meta = {
         "ownerSlug": owner,
         "modelSlug": MODEL_SLUG,
-        "instanceSlug": "qwen3.5-4b-lora",
+        "instanceSlug": instance_slug,
         "framework": "transformers",
         "overview": "ArogyaPulse-4B LoRA adapter weights for Qwen/Qwen3.5-4B trained via Adaption Tiny AutoScientist on NHSRC India clinical triage workflows across 7 Indian languages.",
-        "usage": model_card_md,
+        "usage": kaggle_md,
         "licenseName": "Apache 2.0",
         "fineTunable": True,
         "trainingData": [f"{owner}/{DATASET_SLUG}"],
-        "modelInstanceType": "Unspecified",
-        "baseModelInstanceId": 0,
+        "modelInstanceType": "ExternalVariant",
         "externalBaseModelUrl": "https://huggingface.co/Qwen/Qwen3.5-4B",
     }
     (inst_stage / "model-instance-metadata.json").write_text(json.dumps(inst_meta, indent=2), encoding="utf-8")
-    print(f"Publishing Kaggle Model Instance: {owner}/{MODEL_SLUG}/transformers/qwen3.5-4b-lora")
-    try:
-        k.model_instance_create(str(inst_stage), quiet=False, dir_mode="zip")
-    except Exception as e:
-        print("model_instance_create note (trying new version):", e)
-        k.model_instance_version_create(
-            f"{owner}/{MODEL_SLUG}/transformers/qwen3.5-4b-lora",
-            str(inst_stage),
-            version_notes="Updated ArogyaEdge-4B AutoScientist LoRA weights and benchmark results",
-            quiet=False,
-            dir_mode="zip",
-        )
+    print(f"Publishing Kaggle Model Instance: {owner}/{MODEL_SLUG}/transformers/{instance_slug}")
+    inst_res = k.model_instance_create(str(inst_stage), quiet=False, dir_mode="zip")
+    print("model_instance_create result:", inst_res)
+    if getattr(inst_res, "error", None):
+        err_msg = str(inst_res.error)
+        if "already exists" in err_msg.lower() or "already used" in err_msg.lower():
+            ver_res = k.model_instance_version_create(
+                f"{owner}/{MODEL_SLUG}/transformers/{instance_slug}",
+                str(inst_stage),
+                version_notes="Updated ArogyaPulse-4B AutoScientist LoRA weights and benchmark results",
+                quiet=False,
+                dir_mode="zip",
+            )
+            print("model_instance_version_create result:", ver_res)
+        else:
+            raise RuntimeError(f"Kaggle model_instance_create failed: {err_msg}")
     return f"https://www.kaggle.com/models/{owner}/{MODEL_SLUG}"
 
 

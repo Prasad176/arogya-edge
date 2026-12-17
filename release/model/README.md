@@ -121,7 +121,7 @@ Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per fi
 
 1. **Forge (PDF Extraction):** Extracted 20 core triage, red-flag, and referral pages from official Government of India NHSRC Standard Treatment Guideline PDFs (Pediatric ARI & Neonatal Sepsis, Snakebite, Hypertension, Diabetic Foot, Major Trauma, Dry Eye, Alcohol Withdrawal).
 2. **Adaptive Data & Blueprint:** Enforced strict JSON output schema, English enum invariance across Indian scripts, mandatory red-flag escalation, and safety abstention rules on 400 balanced guideline-grounded clinical scenarios + Forge-extracted guideline rows.
-3. **Expand (India Localization):** Localized across 5 Indian languages (`IN:hi`, `IN:te`, `IN:ta`, `IN:bn`, `IN:mr`) to reach **400** adapted training rows.
+3. **Expand (India Localization):** Localized across 5 Indian languages (`IN:hi`, `IN:te`, `IN:ta`, `IN:bn`, `IN:mr`) to reach **3619** adapted training rows.
 4. **Visualize:** Audited class balance, language coverage, and safety abstention patterns.
 - **Adaption Visualize Collection:** https://arogyaedge-nhsrc-multilingual-clinical-triage-corpus.adaptionlabs.app/
 5. **Tiny AutoScientist:** Co-optimized LoRA recipe & training data on `Qwen/Qwen3.5-4B` (`instruction` SFT).

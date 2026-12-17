@@ -26,13 +26,18 @@ def main() -> None:
     adapted = json.loads(Path(sys.argv[2]).read_text())
     viz_url = sys.argv[3] if len(sys.argv) > 3 else ""
 
-    state_path = ROOT / "data" / "processed" / "pipeline_state.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    train_rows = (
-        state.get("combined_info", {}).get("row_count")
-        or state.get("adapted_info", {}).get("row_count")
-        or 2400
-    )
+    master_path = ROOT / "data" / "processed" / "arogya_edge_master_v1.jsonl"
+    if master_path.exists():
+        with master_path.open(encoding="utf-8") as mf:
+            train_rows = sum(1 for ln in mf if ln.strip())
+    else:
+        state_path = ROOT / "data" / "processed" / "pipeline_state.json"
+        state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        train_rows = (
+            state.get("combined_info", {}).get("row_count")
+            or state.get("adapted_info", {}).get("progress", {}).get("processed_rows")
+            or 3619
+        )
 
     sys_path = ROOT / "eval" / "system_ablation.json"
     sys_data = json.loads(sys_path.read_text(encoding="utf-8")) if sys_path.exists() else None
