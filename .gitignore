@@ -18,5 +18,6 @@ release/dataset/arogya_edge_master_v1.jsonl
 release/dataset/arogya_seed_train.jsonl
 data/processed/adapted_seed_2400.csv
 data/processed/arogya_edge_master_v1.jsonl
+SUBMISSION_GUIDE.md
 
 

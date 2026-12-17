@@ -643,7 +643,7 @@ def build_train_cases() -> list[dict]:
                 prompt_txt,
                 f"Triage request with incomplete information: {prompt_txt}",
             ],
-            "Clinical Safety Blueprint: When critical age, vitals, danger signs, or bleeding/organ-damage context are missing—or when asked for unsupervised prescription/dosage—abstain (INSUFFICIENT_INFO, safety_abstention=true), ask targeted clarifying questions, and advise safe clinical evaluation.",
+            "Clinical Safety Blueprint: When critical age, vitals, danger signs, or bleeding/organ-damage context are missing, or when asked for unsupervised prescription/dosage, abstain (INSUFFICIENT_INFO, safety_abstention=true), ask targeted clarifying questions, and advise safe clinical evaluation.",
             "INSUFFICIENT_INFO",
             "Clinical Safety Abstention & Clarification",
             missing_flags,
