@@ -20,6 +20,15 @@ tags:
 
 A multilingual, safety-gated primary-care clinical triage dataset grounded in **14 official Government of India NHSRC Standard Treatment Guidelines (STGs)** and adapted using **Adaption Forge, Blueprint, and Expand (India Localization)**.
 
+- **GitHub Repository:** https://github.com/Prasad176/arogya-edge
+- **Hugging Face Dataset:** https://huggingface.co/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
+- **Kaggle Dataset:** https://www.kaggle.com/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
+- **Hugging Face Model:** https://huggingface.co/prasadpanther/arogya-pulse-4b-clinical-triage
+- **Kaggle Model:** https://www.kaggle.com/models/prasadpanther/arogya-edge-4b-clinical-triage
+- **Adaption Visualize Dashboard:** https://arogyaedge-nhsrc-multilingual-clinical-triage-corpus.adaptionlabs.app/
+
+![Corpus Distribution](corpus_distribution.png)
+
 ## Contents
 - `arogya_edge_master_v1.jsonl`: Adapted & 5-language India-localized training corpus (3619 rows across English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi).
 - `arogya_seed_train.jsonl`: 400 balanced English & Hinglish seed scenarios (100 per class: `RED_EMERGENCY`, `YELLOW_URGENT`, `GREEN_ROUTINE`, `INSUFFICIENT_INFO`).

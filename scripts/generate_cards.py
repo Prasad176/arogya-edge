@@ -330,6 +330,10 @@ tags:
 
 A multilingual, safety-gated primary-care clinical triage dataset grounded in **14 official Government of India NHSRC Standard Treatment Guidelines (STGs)** and adapted using **Adaption Forge, Blueprint, and Expand (India Localization)**.
 
+{links_block}
+
+![Corpus Distribution](corpus_distribution.png)
+
 ## Contents
 - `arogya_edge_master_v1.jsonl`: Adapted & 5-language India-localized training corpus ({train_rows} rows across English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi).
 - `arogya_seed_train.jsonl`: 400 balanced English & Hinglish seed scenarios (100 per class: `RED_EMERGENCY`, `YELLOW_URGENT`, `GREEN_ROUTINE`, `INSUFFICIENT_INFO`).

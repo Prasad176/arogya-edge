@@ -58,24 +58,49 @@ def publish_kaggle_dataset(dataset_dir: Path) -> str:
     ds_stage = ROOT / "release" / "kaggle_dataset_stage"
     shutil.rmtree(ds_stage, ignore_errors=True)
     shutil.copytree(dataset_dir, ds_stage)
+
+    raw_card = (dataset_dir / "README.md").read_text(encoding="utf-8") if (dataset_dir / "README.md").exists() else ""
+    kaggle_ds_md = _prepare_kaggle_markdown(raw_card)
+    (ds_stage / "README.md").write_text(kaggle_ds_md, encoding="utf-8")
+
     ds_meta = {
         "title": "ArogyaPulse NHSRC Clinical Triage Data",
+        "subtitle": "3,619 safety-gated multilingual clinical triage cases grounded in India NHSRC guidelines",
+        "description": kaggle_ds_md,
         "id": f"{owner}/{DATASET_SLUG}",
+        "isPrivate": False,
         "licenses": [{"name": "CC-BY-SA-4.0"}],
+        "resources": [
+            {
+                "path": "arogya_edge_master_v1.jsonl",
+                "description": "3,619 pure-JSON training rows across English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi.",
+            },
+            {
+                "path": "arogya_seed_train.jsonl",
+                "description": "400 balanced English and Hinglish seed scenarios (100 per triage class).",
+            },
+            {
+                "path": "arogya_eval_bench.jsonl",
+                "description": "Strictly disjoint 80-case held-out benchmark across 6 language modes.",
+            },
+        ],
     }
     (ds_stage / "dataset-metadata.json").write_text(json.dumps(ds_meta, indent=2), encoding="utf-8")
     print(f"Publishing Kaggle Dataset: {owner}/{DATASET_SLUG}")
     try:
-        k.dataset_create_new(str(ds_stage), public=True, quiet=False, convert_to_csv=False, dir_mode="zip")
+        res = k.dataset_create_new(str(ds_stage), public=True, quiet=False, convert_to_csv=False, dir_mode="zip")
+        if getattr(res, "error", None):
+            raise RuntimeError(res.error)
     except Exception as e:
         print("dataset_create_new note (trying version update):", e)
         k.dataset_create_version(
             str(ds_stage),
-            version_notes="Updated ArogyaPulse NHSRC dataset and held-out benchmark",
+            version_notes="Update dataset card to ArogyaPulse NHSRC Clinical Triage Data",
             quiet=False,
             convert_to_csv=False,
             dir_mode="zip",
         )
+    k.dataset_metadata_update(f"{owner}/{DATASET_SLUG}", str(ds_stage))
     return f"https://www.kaggle.com/datasets/{owner}/{DATASET_SLUG}"
 
 
