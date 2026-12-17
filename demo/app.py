@@ -112,7 +112,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="ArogyaEdge Clinical Triage", version="1.1.0", lifespan=lifespan)
+app = FastAPI(title="ArogyaPulse-4B Clinical Triage", version="1.1.0", lifespan=lifespan)
 
 
 class TriageRequest(BaseModel):
@@ -218,7 +218,7 @@ def _postprocess(
         parsed, guard_status = apply_safety_guard(patient_note, parsed)
     tok_per_s = round(gen_tokens / max(latency_s, 0.05), 1)
     return {
-        "model": f"{BASE_MODEL_ID} (base)" if (disable_adapter or not _STATE["has_adapter"]) else "ArogyaEdge-4B (LoRA)",
+        "model": f"{BASE_MODEL_ID} (base)" if (disable_adapter or not _STATE["has_adapter"]) else "ArogyaPulse-4B (LoRA)",
         "device": device,
         "latency_s": round(latency_s, 2),
         "tokens_generated": gen_tokens,
@@ -363,7 +363,7 @@ async def stream_triage(req: TriageRequest, request: Request):
                     "slot": slot,
                     "token_budget": max_tokens,
                     "message": (
-                        "Streaming Base Qwen3.5-4B..." if disable else "Streaming ArogyaEdge-4B (LoRA)..."
+                        "Streaming Base Qwen3.5-4B..." if disable else "Streaming ArogyaPulse-4B (LoRA)..."
                     ),
                 },
             )

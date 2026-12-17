@@ -36,7 +36,7 @@ def plot_confusion_matrices(bench_path: Path, base_preds: Path, adap_preds: Path
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), dpi=180)
     for ax, mat, title in [
         (axes[0], m_base, "Base Qwen3.5-4B (Strict JSON Confusion)"),
-        (axes[1], m_adap, "ArogyaEdge-4B (Strict JSON Confusion)"),
+        (axes[1], m_adap, "ArogyaPulse-4B (Strict JSON Confusion)"),
     ]:
         ax.imshow(mat, cmap="Blues", vmin=0, vmax=20)
         ax.set_xticks(range(5))
@@ -81,10 +81,10 @@ def main() -> None:
     w = 0.36
     fig, ax = plt.subplots(figsize=(10, 5.2), dpi=180)
     rects1 = ax.bar(x - w / 2, b_vals, w, label="Base Qwen3.5-4B", color="#64748b")
-    rects2 = ax.bar(x + w / 2, a_vals, w, label="ArogyaEdge-4B (Adaption)", color="#0b57d0")
+    rects2 = ax.bar(x + w / 2, a_vals, w, label="ArogyaPulse-4B (Adaption)", color="#0b57d0")
 
     ax.set_ylabel("Score (%)")
-    ax.set_title("ArogyaEdge vs. Base Qwen3.5-4B on 80-Case Held-Out NHSRC Benchmark")
+    ax.set_title("ArogyaPulse-4B vs. Base Qwen3.5-4B on 80-Case Held-Out NHSRC Benchmark")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylim(0, 114)
@@ -115,7 +115,7 @@ def main() -> None:
     xl = np.arange(len(langs))
     fig, ax = plt.subplots(figsize=(10, 5.0), dpi=180)
     r1 = ax.bar(xl - w / 2, b_lang, w, label="Base Qwen3.5-4B", color="#64748b")
-    r2 = ax.bar(xl + w / 2, a_lang, w, label="ArogyaEdge-4B (Adaption)", color="#16a34a")
+    r2 = ax.bar(xl + w / 2, a_lang, w, label="ArogyaPulse-4B (Adaption)", color="#16a34a")
 
     ax.set_ylabel("Triage Accuracy (%)")
     ax.set_title("Multilingual Triage Accuracy Across Indian Languages & Hinglish")

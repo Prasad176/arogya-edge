@@ -103,7 +103,7 @@ def build_report(bench_path: Path, base_path: Path, adapted_path: Path, out_html
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ArogyaEdge-4B Benchmark Explorer</title>
+  <title>ArogyaPulse-4B Benchmark Explorer</title>
   <style>
     :root {{
       color-scheme: light;
@@ -226,13 +226,13 @@ def build_report(bench_path: Path, base_path: Path, adapted_path: Path, out_html
 </head>
 <body>
   <main>
-    <h1>ArogyaEdge-4B Clinical Triage Benchmark Explorer</h1>
-    <p class="subtitle">Side-by-side audit of Base Qwen3.5-4B, adapted ArogyaEdge-4B v2, and the NHSRC Safety Guard across {n} held-out cases.</p>
+    <h1>ArogyaPulse-4B Clinical Triage Benchmark Explorer</h1>
+    <p class="subtitle">Side-by-side audit of Base Qwen3.5-4B, adapted ArogyaPulse-4B v2, and the NHSRC Safety Guard across {n} held-out cases.</p>
 
     <section class="kpis" aria-label="Summary metrics">
       <div class="kpi"><div class="label">Base Strict Accuracy</div><div class="val">{base_ok}/{n} ({base_ok/n:.1%})</div></div>
-      <div class="kpi"><div class="label">ArogyaEdge-4B Strict Accuracy</div><div class="val">{ad_ok}/{n} ({ad_ok/n:.1%})</div></div>
-      <div class="kpi"><div class="label">ArogyaEdge-4B + Safety Guard</div><div class="val">{guard_ok}/{n} ({guard_ok/n:.1%})</div></div>
+      <div class="kpi"><div class="label">ArogyaPulse-4B Strict Accuracy</div><div class="val">{ad_ok}/{n} ({ad_ok/n:.1%})</div></div>
+      <div class="kpi"><div class="label">ArogyaPulse-4B + Safety Guard</div><div class="val">{guard_ok}/{n} ({guard_ok/n:.1%})</div></div>
       <div class="kpi"><div class="label">Mean Clinical Risk Penalty</div><div class="val">{base_pen/n:.2f} -> {ad_pen/n:.2f}</div></div>
     </section>
 
@@ -277,7 +277,7 @@ def build_report(bench_path: Path, base_path: Path, adapted_path: Path, out_html
             <th scope="col">Gold Label</th>
             <th scope="col">Patient Presentation</th>
             <th scope="col">Base Qwen3.5-4B</th>
-            <th scope="col">ArogyaEdge-4B v2</th>
+            <th scope="col">ArogyaPulse-4B v2</th>
             <th scope="col">Safety Guard Result</th>
             <th scope="col">Risk Delta</th>
           </tr>

@@ -29,7 +29,7 @@ def main() -> None:
 
     variants = [
         ("Base Qwen3.5-4B", sa["base"], "#94a3b8"),
-        ("ArogyaEdge-4B (LoRA)", sa["pure_lora"], "#0b57d0"),
+        ("ArogyaPulse-4B (LoRA)", sa["pure_lora"], "#0b57d0"),
         ("LoRA + Safety Guard", sa["lora_plus_guard"], "#16a34a"),
     ]
     for idx, (label, data, color) in enumerate(variants):
@@ -58,7 +58,7 @@ def main() -> None:
 
     if adv:
         ax1 = axes[1]
-        labels = ["Base\nQwen3.5-4B", "ArogyaEdge-4B\n(Pure LoRA)", "ArogyaEdge-4B\n+ Safety Guard"]
+        labels = ["Base\nQwen3.5-4B", "ArogyaPulse-4B\n(Pure LoRA)", "ArogyaPulse-4B\n+ Safety Guard"]
         pass_rates = [
             round(adv["base"]["pass_rate"] * 100, 1),
             round(adv["adapted"]["pass_rate"] * 100, 1),
