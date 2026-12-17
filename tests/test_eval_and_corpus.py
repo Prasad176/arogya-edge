@@ -9,9 +9,30 @@ ROOT = Path(__file__).resolve().parent.parent
 from eval.score_benchmark import extract_json, score_predictions
 from fastapi.testclient import TestClient
 from demo.app import app
+from scripts.safety_guard import apply_safety_guard
+from eval.stats_and_risk import cohen_kappa, mcnemar_exact_p
 
 
 class TestArogyaEdge(unittest.TestCase):
+    def test_stats_helpers(self) -> None:
+        self.assertLess(mcnemar_exact_p(0, 20), 1e-5)
+        self.assertEqual(cohen_kappa(["A", "B"], ["A", "B"]), 1.0)
+    def test_safety_guard_escalates_hypoxia_and_preserves_routine(self) -> None:
+        bad_slm = {"triage_level": "GREEN_ROUTINE", "red_flags_detected": [], "referral_required": False}
+        fixed, status = apply_safety_guard("Child with cough, RR 56/min, SpO2 88%.", bad_slm)
+        self.assertEqual(status, "ESCALATED_BY_SAFETY_NET")
+        self.assertEqual(fixed["triage_level"], "RED_EMERGENCY")
+        self.assertTrue(fixed["referral_required"])
+
+        ok_slm = {"triage_level": "GREEN_ROUTINE", "red_flags_detected": [], "referral_required": False}
+        kept, status2 = apply_safety_guard("Adult with single BP 144/92, no symptoms.", ok_slm)
+        self.assertEqual(status2, "VERIFIED")
+        self.assertEqual(kept["triage_level"], "GREEN_ROUTINE")
+
+        urg_slm = {"triage_level": "YELLOW_URGENT", "red_flags_detected": [], "referral_required": True}
+        kept2, status3 = apply_safety_guard("BP 192/114 mmHg without chest pain, weakness, or blurred vision.", urg_slm)
+        self.assertEqual(status3, "VERIFIED")
+        self.assertEqual(kept2["triage_level"], "YELLOW_URGENT")
     def test_demo_health(self) -> None:
         client = TestClient(app)
         res = client.get("/api/health")

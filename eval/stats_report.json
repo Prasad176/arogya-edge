@@ -1,0 +1,39 @@
+{
+  "n_cases": 80,
+  "base_strict_acc": 0.35,
+  "base_strict_ci95": [
+    0.25,
+    0.45
+  ],
+  "adapted_strict_acc": 0.85,
+  "adapted_strict_ci95": [
+    0.7625,
+    0.925
+  ],
+  "mcnemar_discordant": {
+    "base_only_ok": 3,
+    "adapted_only_ok": 43
+  },
+  "mcnemar_exact_p": 4.6219383875722997e-10,
+  "cohen_kappa": {
+    "base": 0.2518,
+    "adapted": 0.8088
+  },
+  "clinical_risk_penalty_mean": {
+    "base": 1.7188,
+    "adapted": 0.45,
+    "risk_reduction_pct": 73.8
+  },
+  "latency": {
+    "base": {
+      "mean_s": 32.9,
+      "p50_s": 30.24,
+      "p95_s": 46.27
+    },
+    "adapted": {
+      "mean_s": 38.55,
+      "p50_s": 29.43,
+      "p95_s": 71.77
+    }
+  }
+}

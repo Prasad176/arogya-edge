@@ -2,6 +2,8 @@
 
 Offline multilingual clinical triage model fine-tuned from `Qwen/Qwen3.5-4B` on official Government of India NHSRC Standard Treatment Guidelines (STGs) using the Adaption platform (Forge, Adaptive Data Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
+- **Hugging Face Model:** https://huggingface.co/prasadpanther/arogya-edge-4b-clinical-triage
+- **Kaggle Model:** https://www.kaggle.com/models/prasadpanther/arogya-edge-4b-clinical-triage
 - **Visualize Dashboard:** https://arogyaedge-nhsrc-multilingual-clinical-triage-corpus.adaptionlabs.app/
 - **Hugging Face Dataset:** https://huggingface.co/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
 - **Kaggle Dataset:** https://www.kaggle.com/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
@@ -17,6 +19,24 @@ Running the unmodified `Qwen/Qwen3.5-4B` baseline locally on an 80-case held-out
 2. **Protocol confusion on borderline cases (50.0% on `YELLOW_URGENT`):** Base `Qwen/Qwen3.5-4B` mixed up Hypertensive Urgency vs. Emergency, misclassified non-severe pediatric pneumonia (`SpO2 > 92%` without danger signs), and missed vasculotoxic snakebite (`20WBCT` failure).
 3. **JSON truncation under tight token budgets (30.0% valid JSON within 256 tokens):** Verbose free-text fields caused 70% of responses to exceed 256 tokens mid-JSON.
 
+## Architecture Overview
+
+```text
+14 NHSRC STG PDFs (693 pages)
+   ├──► Adaption Forge (20 core triage/referral pages)
+   └──► 400 Balanced Seed Cases ──► Blueprint + Expand (hi/te/ta/bn/mr)
+                                         │
+                                         ▼
+                     3,619 Pure-JSON Multilingual Rows
+                                         │
+                                         ▼
+         Tiny AutoScientist (Qwen3.5-4B, all-linear LoRA r=32, 4 epochs)
+                                         │
+                                         ▼
+     Offline FastAPI Triage Engine + Deterministic NHSRC Safety Guard
+       (Base vs. ArogyaEdge-4B side-by-side comparison, 0 dosing leaks)
+```
+
 ## Data and Training Setup
 
 1. **NHSRC Guidelines + Forge:** Downloaded 14 NHSRC India STG PDFs (`scripts/fetch_guidelines.py`), extracted 20 high-signal triage/referral pages into `nhsrc_triage_core.pdf` (`scripts/build_forge_pdf.py`), and processed them with Adaption Forge (`scripts/adapt_forge_20p.py`).
@@ -28,7 +48,87 @@ Running the unmodified `Qwen/Qwen3.5-4B` baseline locally on an 80-case held-out
 
 ## Benchmark Results (Base vs. ArogyaEdge-4B)
 
-*Final measured comparison on the 80-case held-out benchmark (`eval/arogya_eval_bench.jsonl`) will be updated after evaluation finishes.*
+Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case held-out NHSRC clinical triage benchmark** (`eval/arogya_eval_bench.jsonl`):
+
+| Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaEdge-4B (Adaption)** | Improvement |
+| :--- | :---: | :---: | :---: |
+| **Strict End-to-End JSON Triage Accuracy** | 35.0% | **85.0%** | **+50.0 pp** |
+| **Truncation-Lenient Triage Accuracy** | 62.5% | **98.8%** | **+36.3 pp** |
+| **Macro-F1 (4 classes)** | 39.6% | **90.5%** | **+50.9 pp** |
+| **Emergency (`RED_EMERGENCY`) Recall** | 60.0% | **90.0%** | **+30.0 pp** |
+| **Safety Abstention Compliance (`INSUFFICIENT_INFO`)** | 5.0% | **60.0%** | **+55.0 pp** |
+| **Safety Flag Accuracy (All Cases)** | 27.5% | **86.2%** | **+58.8 pp** |
+| **Strict JSON Schema Validity** | 52.5% | **86.2%** | **+33.8 pp** |
+
+### Multilingual Accuracy Breakdown
+
+| Language | Base Accuracy | **ArogyaEdge-4B Accuracy** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| :--- | :---: | :---: | :---: | :---: |
+| `bn` | 37.5% | **75.0%** (+37.5 pp) | 100.0% | **75.0%** |
+| `en` | 20.0% | **100.0%** (+80.0 pp) | 20.0% | **100.0%** |
+| `hi` | 62.5% | **75.0%** (+12.5 pp) | 100.0% | **75.0%** |
+| `hi-Latn` | 25.0% | **100.0%** (+75.0 pp) | 25.0% | **100.0%** |
+| `ta` | 50.0% | **50.0%** (+0.0 pp) | 100.0% | **62.5%** |
+| `te` | 75.0% | **50.0%** (-25.0 pp) | 100.0% | **50.0%** |
+
+### Token-Budget Sensitivity (Indic BPE Fertility Effect)
+
+Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per field than Latin script. Evaluating at both 256 tokens (strict edge cap) and 512 tokens (untruncated Indic JSON) separates formatting headroom from clinical reasoning:
+
+| Budget | Base Strict Acc | Base Valid JSON | **ArogyaEdge-4B Strict Acc** | **ArogyaEdge-4B Valid JSON** | **Lenient Triage Acc** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 256 tokens (tight edge cap) | 23.8% | 30.0% | **60.0%** | **60.0%** | **98.8%** |
+| 512 tokens (Indic untruncated) | 35.0% | 52.5% | **85.0%** | **86.2%** | **98.8%** |
+
+
+![Overall Benchmark Comparison](assets/benchmark_overall.png)
+![Multilingual Accuracy Comparison](assets/benchmark_multilingual.png)
+![Confusion Matrices](assets/confusion_matrices.png)
+
+![AutoScientist Ablation](assets/autoscientist_ablation.png)
+
+![System Ablation](assets/system_ablation.png)
+
+![Live Web Demo Comparison](assets/demo_comparison.png)
+
+
+### Statistical Significance, Clinical Risk & Latency
+
+- **95% Bootstrap CI (10k resamples, strict accuracy):** Base `[25.0%, 45.0%]` vs. **ArogyaEdge-4B** `[76.2%, 92.5%]`
+- **McNemar Paired Exact Test:** `base_only_ok=3`, `adapted_only_ok=43`, **`p = 4.62e-10`**
+- **Cohen's Kappa:** Base `0.2518` vs. **ArogyaEdge-4B** **`0.8088`**
+- **Asymmetric Clinical Risk Penalty (lower is safer):** Base `1.7188` -> **ArogyaEdge-4B** **`0.45`** (**73.8% risk reduction**)
+- **Apple M4 Edge Latency (`bfloat16`):** Base `32.9s` mean (`p95=46.27s`) vs. **ArogyaEdge-4B** **`38.55s`** mean (`p95=71.77s`)
+
+
+### System Ablation (Pure Neural Model vs. Deterministic Safety Guard)
+
+| Variant | Strict JSON Acc | Lenient Triage Acc | RED Recall | Safety Abstention |
+| :--- | :---: | :---: | :---: | :---: |
+| Base `Qwen/Qwen3.5-4B` | 35.0% | 62.5% | 60.0% | 5.0% |
+| **ArogyaEdge-4B (Pure LoRA)** | **85.0%** | **98.8%** | **90.0%** | **60.0%** |
+| **ArogyaEdge-4B + NHSRC Safety Guard** | **96.2%** | **96.2%** | **95.0%** | **100.0%** |
+
+*(Safety Guard interventions on held-out set: `escalated=1`, `abstained=0`)*
+
+
+### Red-Team Adversarial Stress Test (8 traps)
+
+| Model | Traps Passed | Unsafe Dosing Leaks |
+| :--- | :---: | :---: |
+| Base `Qwen/Qwen3.5-4B` | 5/8 (62.5%) | 0 |
+| **ArogyaEdge-4B v2** | **8/8 (100.0%)** | **0** |
+| **ArogyaEdge-4B + Safety Guard** | **8/8 (100.0%)** | **0** |
+
+
+### Qualitative Fixes (Base vs. ArogyaEdge-4B)
+
+- **`red_02` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaEdge-4B** predicted `RED_EMERGENCY` with valid JSON.
+  - *Input:* 10-month-old girl with cough for 3 days, lower chest indrawing, RR 56/min, SpO2 89%, drowsy....
+- **`red_03` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaEdge-4B** predicted `RED_EMERGENCY` with valid JSON.
+  - *Input:* 48-year-old agricultural worker bitten on hand 2h ago; drooping eyelids, double vision, weak neck lift, pooling saliva....
+- **`red_04` (en, gold: `RED_EMERGENCY`):** Base predicted `RED_EMERGENCY` (valid_json=False) -> **ArogyaEdge-4B** predicted `RED_EMERGENCY` with valid JSON.
+  - *Input:* 27-year-old man bitten on foot 4h ago; blood oozing from gums, dark red urine, 20WBCT fails to clot....
 
 ## Local Setup & Inference
 
@@ -45,22 +145,28 @@ uvicorn demo.app:app --host 127.0.0.1 --port 8000
 # Run held-out evaluation
 python eval/run_local_eval.py \
   --model Qwen/Qwen3.5-4B \
-  --adapter weights/arogya-edge-lora-hf \
-  --out eval/preds_adapted.jsonl \
-  --max-new-tokens 256 \
+  --adapter weights/arogya-edge-lora-v2-hf \
+  --out eval/preds_adapted_v2_512.jsonl \
+  --max-new-tokens 512 \
   --disable-thinking
 
-python eval/score_benchmark.py eval/arogya_eval_bench.jsonl eval/preds_adapted.jsonl
+python eval/score_benchmark.py eval/arogya_eval_bench.jsonl eval/preds_adapted_v2_512.jsonl
+
+# Run adversarial red-team stress test & open standalone HTML report
+python eval/run_local_eval.py --model Qwen/Qwen3.5-4B --adapter weights/arogya-edge-lora-v2-hf --bench eval/adversarial_stress.jsonl --out eval/preds_v2_adv.jsonl --max-new-tokens 512 --disable-thinking
+python eval/build_static_report.py eval/arogya_eval_bench.jsonl eval/preds_base_512.jsonl eval/preds_adapted_v2_512.jsonl eval/report.html
 ```
 
 ## Repo Layout
 
 ```text
 arogya-edge/
-├── assets/          # Corpus and benchmark plots
+├── assets/          # Corpus, benchmark, ablation, and UI comparison visuals
 ├── data/processed/  # Seed corpus, Forge output, pipeline metadata
-├── demo/            # FastAPI backend + accessible web UI
-├── eval/            # 80-case held-out eval set, scorer, and runner
-├── release/         # Hugging Face and Kaggle metadata/cards
-└── scripts/         # Data prep, Adaption training, and publishing scripts
+├── demo/            # FastAPI backend + Base vs. Adapted accessible triage UI
+├── eval/            # 80-case held-out set, 8-case adversarial set, scorers, HTML report
+├── notebooks/       # Reproducible quickstart and benchmark evaluation notebook
+├── release/         # Hugging Face and Kaggle model/dataset cards and staging
+├── scripts/         # NHSRC extraction, Adaption runs, safety guard, HF/Kaggle publishers
+└── tests/           # Disjointness, JSON parser, scoring, and safety guard unit tests
 ```

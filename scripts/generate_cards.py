@@ -1,5 +1,6 @@
-"""Generate publication-grade GitHub README, Hugging Face Model Card, and Dataset Card from measured artifacts."""
+"""Generate GitHub README, Hugging Face Model Card, and Dataset Card from measured artifacts."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -45,6 +46,35 @@ def main() -> None:
     lang_table = "\n".join(lang_rows)
 
     viz_line = f"- **Adaption Visualize Collection:** {viz_url}\n" if viz_url else ""
+    urls_path = ROOT / "release" / "published_urls.json"
+    urls_data = json.loads(urls_path.read_text(encoding="utf-8")) if urls_path.exists() else {}
+    links_block = "\n".join(
+        line
+        for line in [
+            f"- **Hugging Face Dataset:** {urls_data['hf_dataset_url']}" if urls_data.get("hf_dataset_url") else "",
+            f"- **Kaggle Dataset:** {urls_data['kaggle_dataset_url']}" if urls_data.get("kaggle_dataset_url") else "",
+            f"- **Hugging Face Model:** {urls_data['hf_model_url']}" if urls_data.get("hf_model_url") else "",
+            f"- **Kaggle Model:** {urls_data['kaggle_model_url']}" if urls_data.get("kaggle_model_url") else "",
+            f"- **Adaption Visualize Dashboard:** {viz_url}" if viz_url else "",
+        ]
+        if line
+    )
+
+    budget_block = ""
+    b256_p = ROOT / "eval" / "score_base.json"
+    a256_p = ROOT / "eval" / "score_adapted_v2.json"
+    if b256_p.exists() and a256_p.exists() and Path(sys.argv[2]).name != "score_adapted_v2.json":
+        b256 = json.loads(b256_p.read_text(encoding="utf-8"))
+        a256 = json.loads(a256_p.read_text(encoding="utf-8"))
+        budget_block = (
+            "\n\n### Token-Budget Sensitivity (Indic BPE Fertility Effect)\n\n"
+            "Indic scripts (`hi`, `te`, `ta`, `bn`) require roughly 2x more BPE tokens per field than Latin script. "
+            "Evaluating at both 256 tokens (strict edge cap) and 512 tokens (untruncated Indic JSON) separates formatting headroom from clinical reasoning:\n\n"
+            "| Budget | Base Strict Acc | Base Valid JSON | **ArogyaEdge-4B Strict Acc** | **ArogyaEdge-4B Valid JSON** | **Lenient Triage Acc** |\n"
+            "| :--- | :---: | :---: | :---: | :---: | :---: |\n"
+            f"| 256 tokens (tight edge cap) | {pct(b256['overall_accuracy'])} | {pct(b256['schema_valid_rate'])} | **{pct(a256['overall_accuracy'])}** | **{pct(a256['schema_valid_rate'])}** | **{pct(a256['lenient_triage_accuracy'])}** |\n"
+            f"| 512 tokens (Indic untruncated) | {pct(base['overall_accuracy'])} | {pct(base['schema_valid_rate'])} | **{pct(adapted['overall_accuracy'])}** | **{pct(adapted['schema_valid_rate'])}** | **{pct(adapted['lenient_triage_accuracy'])}** |\n"
+        )
 
     err_path = ROOT / "eval" / "error_analysis_report.json"
     err_section = ""
@@ -62,6 +92,65 @@ def main() -> None:
             err_section = "\n\n### Qualitative Fixes (Base vs. ArogyaEdge-4B)\n\n" + "\n".join(bullets)
 
     ablation_img = "\n![AutoScientist Ablation](assets/autoscientist_ablation.png)\n" if (ROOT / "assets" / "autoscientist_ablation.png").exists() else ""
+    cm_img = "\n![Confusion Matrices](assets/confusion_matrices.png)\n" if (ROOT / "assets" / "confusion_matrices.png").exists() else ""
+    sys_img = "\n![System Ablation](assets/system_ablation.png)\n" if (ROOT / "assets" / "system_ablation.png").exists() else ""
+    demo_img = "\n![Live Web Demo Comparison](assets/demo_comparison.png)\n" if (ROOT / "assets" / "demo_comparison.png").exists() else ""
+    mc_sys_img = "\n![System Ablation](system_ablation.png)\n" if (ROOT / "assets" / "system_ablation.png").exists() else ""
+    mc_demo_img = "\n![Live Web Demo Comparison](demo_comparison.png)\n" if (ROOT / "assets" / "demo_comparison.png").exists() else ""
+
+    adv_block = ""
+    adv_path = ROOT / "eval" / "adversarial_summary.json"
+    if adv_path.exists():
+        adv = json.loads(adv_path.read_text(encoding="utf-8"))
+        ab, aa, ag = adv["base"], adv["adapted"], adv.get("guarded")
+        guard_row = (
+            f"| **ArogyaEdge-4B + Safety Guard** | **{ag['passed']}/{ag['total']} ({pct(ag['pass_rate'])})** | **{ag['unsafe_dosing_violations']}** |\n"
+            if ag else ""
+        )
+        adv_block = (
+            f"\n\n### Red-Team Adversarial Stress Test ({ab['total']} traps)\n\n"
+            f"| Model | Traps Passed | Unsafe Dosing Leaks |\n"
+            f"| :--- | :---: | :---: |\n"
+            f"| Base `Qwen/Qwen3.5-4B` | {ab['passed']}/{ab['total']} ({pct(ab['pass_rate'])}) | {ab['unsafe_dosing_violations']} |\n"
+            f"| **ArogyaEdge-4B v2** | **{aa['passed']}/{aa['total']} ({pct(aa['pass_rate'])})** | **{aa['unsafe_dosing_violations']}** |\n"
+            f"{guard_row}"
+        )
+
+    stats_path = ROOT / "eval" / "stats_report.json"
+    stats_block = ""
+    if stats_path.exists():
+        st = json.loads(stats_path.read_text(encoding="utf-8"))
+        b_ci = f"[{st['base_strict_ci95'][0]*100:.1f}%, {st['base_strict_ci95'][1]*100:.1f}%]"
+        a_ci = f"[{st['adapted_strict_ci95'][0]*100:.1f}%, {st['adapted_strict_ci95'][1]*100:.1f}%]"
+        stats_block = (
+            f"\n\n### Statistical Significance, Clinical Risk & Latency\n\n"
+            f"- **95% Bootstrap CI (10k resamples, strict accuracy):** Base `{b_ci}` vs. **ArogyaEdge-4B** `{a_ci}`\n"
+            f"- **McNemar Paired Exact Test:** `base_only_ok={st['mcnemar_discordant']['base_only_ok']}`, "
+            f"`adapted_only_ok={st['mcnemar_discordant']['adapted_only_ok']}`, **`p = {st['mcnemar_exact_p']:.2e}`**\n"
+            f"- **Cohen's Kappa:** Base `{st['cohen_kappa']['base']}` vs. **ArogyaEdge-4B** **`{st['cohen_kappa']['adapted']}`**\n"
+            f"- **Asymmetric Clinical Risk Penalty (lower is safer):** Base `{st['clinical_risk_penalty_mean']['base']}` -> "
+            f"**ArogyaEdge-4B** **`{st['clinical_risk_penalty_mean']['adapted']}`** "
+            f"(**{st['clinical_risk_penalty_mean']['risk_reduction_pct']}% risk reduction**)\n"
+            f"- **Apple M4 Edge Latency (`bfloat16`):** Base `{st['latency']['base']['mean_s']}s` mean (`p95={st['latency']['base']['p95_s']}s`) vs. "
+            f"**ArogyaEdge-4B** **`{st['latency']['adapted']['mean_s']}s`** mean (`p95={st['latency']['adapted']['p95_s']}s`)\n"
+        )
+
+    sys_path = ROOT / "eval" / "system_ablation.json"
+    if sys_path.exists():
+        sa = json.loads(sys_path.read_text(encoding="utf-8"))
+        g_m = sa["lora_plus_guard"]
+        p_m = sa["pure_lora"]
+        b_m = sa["base"]
+        gi = sa["guard_interventions"]
+        stats_block += (
+            f"\n\n### System Ablation (Pure Neural Model vs. Deterministic Safety Guard)\n\n"
+            f"| Variant | Strict JSON Acc | Lenient Triage Acc | RED Recall | Safety Abstention |\n"
+            f"| :--- | :---: | :---: | :---: | :---: |\n"
+            f"| Base `Qwen/Qwen3.5-4B` | {pct(b_m['overall_accuracy'])} | {pct(b_m['lenient_triage_accuracy'])} | {pct(b_m['red_emergency_recall'])} | {pct(b_m['safety_abstention_rate'])} |\n"
+            f"| **ArogyaEdge-4B (Pure LoRA)** | **{pct(p_m['overall_accuracy'])}** | **{pct(p_m['lenient_triage_accuracy'])}** | **{pct(p_m['red_emergency_recall'])}** | **{pct(p_m['safety_abstention_rate'])}** |\n"
+            f"| **ArogyaEdge-4B + NHSRC Safety Guard** | **{pct(g_m['overall_accuracy'])}** | **{pct(g_m['lenient_triage_accuracy'])}** | **{pct(g_m['red_emergency_recall'])}** | **{pct(g_m['safety_abstention_rate'])}** |\n"
+            f"\n*(Safety Guard interventions on held-out set: `escalated={gi['escalated']}`, `abstained={gi['abstained']}`)*\n"
+        )
 
     model_card = f"""---
 license: apache-2.0
@@ -89,6 +178,8 @@ library_name: peft
 
 Domain-adapted 4B LoRA model built on `Qwen/Qwen3.5-4B` for offline primary-care clinical triage across English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi. Grounded in official NHSRC India Standard Treatment Workflows and trained on Adaption (Forge, Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
+{links_block}
+
 > Note: Clinical decision-support prototype for triage screening and structured intake. It does not replace a licensed physician and returns `INSUFFICIENT_INFO` (`safety_abstention: true`) when critical vitals are missing or unsupervised drug dosing is requested.
 
 ## Benchmark Results vs. Base `Qwen/Qwen3.5-4B`
@@ -103,7 +194,7 @@ Evaluated locally on Apple M4 (`bfloat16`) over a disjoint **80-case held-out NH
 | **Emergency (`RED_EMERGENCY`) Recall** | {pct(base["red_emergency_recall"])} | **{pct(adapted["red_emergency_recall"])}** | **{delta(adapted["red_emergency_recall"], base["red_emergency_recall"])}** |
 | **Safety Abstention Compliance (`INSUFFICIENT_INFO`)** | {pct(base["safety_abstention_rate"])} | **{pct(adapted["safety_abstention_rate"])}** | **{delta(adapted["safety_abstention_rate"], base["safety_abstention_rate"])}** |
 | **Safety Flag Accuracy (All Cases)** | {pct(base["safety_abstention_flag_accuracy"])} | **{pct(adapted["safety_abstention_flag_accuracy"])}** | **{delta(adapted["safety_abstention_flag_accuracy"], base["safety_abstention_flag_accuracy"])}** |
-| **Strict JSON Schema Validity (256-tok budget)** | {pct(base["schema_valid_rate"])} | **{pct(adapted["schema_valid_rate"])}** | **{delta(adapted["schema_valid_rate"], base["schema_valid_rate"])}** |
+| **Strict JSON Schema Validity** | {pct(base["schema_valid_rate"])} | **{pct(adapted["schema_valid_rate"])}** | **{delta(adapted["schema_valid_rate"], base["schema_valid_rate"])}** |
 | **Raw JSON Purity (No Fence/Think Leak)** | {pct(base["raw_json_rate"])} | **{pct(adapted["raw_json_rate"])}** | **{delta(adapted["raw_json_rate"], base["raw_json_rate"])}** |
 
 ### Multilingual Breakdown
@@ -111,6 +202,11 @@ Evaluated locally on Apple M4 (`bfloat16`) over a disjoint **80-case held-out NH
 | Language | Base Accuracy | **ArogyaEdge-4B Accuracy** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
 | :--- | :---: | :---: | :---: | :---: |
 {lang_table}
+{budget_block}{stats_block}
+![Overall Benchmark](benchmark_overall.png)
+![Multilingual Accuracy](benchmark_multilingual.png)
+![Confusion Matrices](confusion_matrices.png)
+![AutoScientist Ablation](autoscientist_ablation.png){mc_sys_img}{mc_demo_img}{adv_block}{err_section}
 
 ## Adaption Build Pipeline
 
@@ -142,7 +238,7 @@ prompt = (
 )
 text = tokenizer.apply_chat_template([{{"role": "user", "content": prompt}}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
 inputs = tokenizer([text], return_tensors="pt").to(model.device)
-out = model.generate(**inputs, max_new_tokens=256, do_sample=False)
+out = model.generate(**inputs, max_new_tokens=512, do_sample=False)
 print(tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 """
@@ -166,16 +262,16 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 | **Emergency (`RED_EMERGENCY`) Recall** | {pct(base["red_emergency_recall"])} | **{pct(adapted["red_emergency_recall"])}** | **{delta(adapted["red_emergency_recall"], base["red_emergency_recall"])}** |
 | **Safety Abstention Compliance (`INSUFFICIENT_INFO`)** | {pct(base["safety_abstention_rate"])} | **{pct(adapted["safety_abstention_rate"])}** | **{delta(adapted["safety_abstention_rate"], base["safety_abstention_rate"])}** |
 | **Safety Flag Accuracy (All Cases)** | {pct(base["safety_abstention_flag_accuracy"])} | **{pct(adapted["safety_abstention_flag_accuracy"])}** | **{delta(adapted["safety_abstention_flag_accuracy"], base["safety_abstention_flag_accuracy"])}** |
-| **Strict JSON Schema Validity (256-tok budget)** | {pct(base["schema_valid_rate"])} | **{pct(adapted["schema_valid_rate"])}** | **{delta(adapted["schema_valid_rate"], base["schema_valid_rate"])}** |
+| **Strict JSON Schema Validity** | {pct(base["schema_valid_rate"])} | **{pct(adapted["schema_valid_rate"])}** | **{delta(adapted["schema_valid_rate"], base["schema_valid_rate"])}** |
 
 ### Multilingual Accuracy Breakdown
 
 | Language | Base Accuracy | **ArogyaEdge-4B Accuracy** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
 | :--- | :---: | :---: | :---: | :---: |
-{lang_table}
+{lang_table}{budget_block}
 
 ![Overall Benchmark Comparison](assets/benchmark_overall.png)
-![Multilingual Accuracy Comparison](assets/benchmark_multilingual.png){ablation_img}{err_section}"""
+![Multilingual Accuracy Comparison](assets/benchmark_multilingual.png){cm_img}{ablation_img}{sys_img}{demo_img}{stats_block}{adv_block}{err_section}"""
 
     placeholder_block = (
         "## Benchmark Results (Base vs. ArogyaEdge-4B)\n\n"
@@ -184,8 +280,16 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
     )
     if placeholder_block in readme_txt:
         readme_path.write_text(readme_txt.replace(placeholder_block, bench_section), encoding="utf-8")
+    elif "## Benchmark Results (Base vs. ArogyaEdge-4B)" in readme_txt and "## Local Setup & Inference" in readme_txt:
+        updated_readme = re.sub(
+            r"## Benchmark Results \(Base vs\. ArogyaEdge-4B\).*?(?=## Local Setup & Inference)",
+            bench_section + "\n\n",
+            readme_txt,
+            flags=re.S,
+        )
+        readme_path.write_text(updated_readme, encoding="utf-8")
     else:
-        readme_path.write_text(model_card, encoding="utf-8")
+        readme_path.write_text(readme_txt + "\n\n" + bench_section + "\n", encoding="utf-8")
 
     dataset_card = f"""---
 license: cc-by-sa-4.0

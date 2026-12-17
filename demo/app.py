@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
+from scripts.safety_guard import apply_safety_guard
 
 STATIC_HTML = Path(__file__).resolve().parent / "static" / "index.html"
 BASE_MODEL_ID = os.environ.get("AROGYA_BASE_MODEL", "Qwen/Qwen3.5-4B")
@@ -100,16 +101,21 @@ def _generate_one(patient_note: str, disable_adapter: bool = False) -> dict:
     with ctx, torch.no_grad():
         gen_ids = mdl.generate(
             **inputs,
-            max_new_tokens=256,
+            max_new_tokens=512,
             do_sample=False,
             pad_token_id=tok.eos_token_id,
         )
     raw = tok.decode(gen_ids[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip()
+    parsed = _extract_json(raw)
+    guard_status = "UNPARSED"
+    if not disable_adapter:
+        parsed, guard_status = apply_safety_guard(patient_note, parsed)
     return {
         "model": f"{BASE_MODEL_ID} (base)" if (disable_adapter or not _STATE["has_adapter"]) else "ArogyaEdge-4B (LoRA)",
         "device": device,
         "latency_s": round(time.time() - t0, 2),
-        "parsed": _extract_json(raw),
+        "guardrail_status": guard_status,
+        "parsed": parsed,
         "raw_output": raw,
     }
 

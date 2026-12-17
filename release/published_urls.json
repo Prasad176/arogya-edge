@@ -1,4 +1,6 @@
 {
   "hf_dataset_url": "https://huggingface.co/datasets/prasadpanther/arogya-edge-nhsrc-triage-data",
-  "kaggle_dataset_url": "https://www.kaggle.com/datasets/prasadpanther/arogya-edge-nhsrc-triage-data"
+  "kaggle_dataset_url": "https://www.kaggle.com/datasets/prasadpanther/arogya-edge-nhsrc-triage-data",
+  "hf_model_url": "https://huggingface.co/prasadpanther/arogya-edge-4b-clinical-triage",
+  "kaggle_model_url": "https://www.kaggle.com/models/prasadpanther/arogya-edge-4b-clinical-triage"
 }

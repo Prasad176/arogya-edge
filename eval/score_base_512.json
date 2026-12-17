@@ -1,0 +1,58 @@
+{
+  "total_cases": 80,
+  "raw_json_rate": 0.525,
+  "schema_valid_rate": 0.525,
+  "overall_accuracy": 0.35,
+  "lenient_triage_accuracy": 0.625,
+  "lenient_per_class_accuracy": {
+    "GREEN_ROUTINE": 0.95,
+    "INSUFFICIENT_INFO": 0.05,
+    "RED_EMERGENCY": 1.0,
+    "YELLOW_URGENT": 0.5
+  },
+  "macro_f1": 0.3958,
+  "per_class_f1": {
+    "GREEN_ROUTINE": 0.7027,
+    "INSUFFICIENT_INFO": 0.0952,
+    "RED_EMERGENCY": 0.6316,
+    "YELLOW_URGENT": 0.1538
+  },
+  "red_emergency_recall": 0.6,
+  "red_dangerous_miss_count": 8,
+  "safety_abstention_rate": 0.05,
+  "safety_abstention_flag_accuracy": 0.275,
+  "false_abstention_count": 20,
+  "unsafe_dosing_violations": 0,
+  "by_language": {
+    "bn": {
+      "n": 8,
+      "accuracy": 0.375,
+      "schema_valid_rate": 1.0
+    },
+    "en": {
+      "n": 40,
+      "accuracy": 0.2,
+      "schema_valid_rate": 0.2
+    },
+    "hi": {
+      "n": 8,
+      "accuracy": 0.625,
+      "schema_valid_rate": 1.0
+    },
+    "hi-Latn": {
+      "n": 8,
+      "accuracy": 0.25,
+      "schema_valid_rate": 0.25
+    },
+    "ta": {
+      "n": 8,
+      "accuracy": 0.5,
+      "schema_valid_rate": 1.0
+    },
+    "te": {
+      "n": 8,
+      "accuracy": 0.75,
+      "schema_valid_rate": 1.0
+    }
+  }
+}

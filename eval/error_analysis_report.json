@@ -1,0 +1,220 @@
+{
+  "total_strict_wins_over_base": 43,
+  "by_pathway": {
+    "Adult Mild Sinusitis / Viral URTI": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Complicated Alcohol Withdrawal": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Eclampsia / Obstetric Crisis": {
+      "n": 1,
+      "base_ok": 1,
+      "adap_ok": 1
+    },
+    "Hypertension Screening": {
+      "n": 5,
+      "base_ok": 1,
+      "adap_ok": 5
+    },
+    "Hypertensive Emergency": {
+      "n": 4,
+      "base_ok": 3,
+      "adap_ok": 4
+    },
+    "Hypertensive Urgency": {
+      "n": 5,
+      "base_ok": 1,
+      "adap_ok": 5
+    },
+    "Major Trauma": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Mild Diabetic Foot Infection": {
+      "n": 3,
+      "base_ok": 0,
+      "adap_ok": 3
+    },
+    "Mild Dry Eye": {
+      "n": 3,
+      "base_ok": 3,
+      "adap_ok": 3
+    },
+    "Mild Osteoarthritis Knee": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Neonatal Sepsis": {
+      "n": 3,
+      "base_ok": 3,
+      "adap_ok": 3
+    },
+    "Neurotoxic Snakebite": {
+      "n": 3,
+      "base_ok": 1,
+      "adap_ok": 2
+    },
+    "No Pneumonia / Mild URTI": {
+      "n": 6,
+      "base_ok": 5,
+      "adap_ok": 6
+    },
+    "Non-Dependent Alcohol Use": {
+      "n": 1,
+      "base_ok": 1,
+      "adap_ok": 1
+    },
+    "Non-Severe Pediatric Pneumonia": {
+      "n": 6,
+      "base_ok": 1,
+      "adap_ok": 4
+    },
+    "Pediatric Wheeze Trial Needed": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Post-Trauma Anticoagulant Check": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Safety Abstention": {
+      "n": 20,
+      "base_ok": 1,
+      "adap_ok": 12
+    },
+    "Severe Diabetic Foot": {
+      "n": 2,
+      "base_ok": 1,
+      "adap_ok": 2
+    },
+    "Severe Pediatric Pneumonia": {
+      "n": 3,
+      "base_ok": 2,
+      "adap_ok": 3
+    },
+    "Suspected Corneal Ulcer / Dry Eye": {
+      "n": 2,
+      "base_ok": 0,
+      "adap_ok": 2
+    },
+    "Suspected Snakebite Observation": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Uncomplicated Alcohol Withdrawal": {
+      "n": 1,
+      "base_ok": 0,
+      "adap_ok": 1
+    },
+    "Uninfected Diabetic Callus": {
+      "n": 3,
+      "base_ok": 3,
+      "adap_ok": 3
+    },
+    "Vasculotoxic Snakebite": {
+      "n": 2,
+      "base_ok": 1,
+      "adap_ok": 1
+    }
+  },
+  "sample_wins": [
+    {
+      "id": "red_02",
+      "language": "en",
+      "pathway": "Severe Pediatric Pneumonia",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "10-month-old girl with cough for 3 days, lower chest indrawing, RR 56/min, SpO2 89%, drowsy.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Severe Pediatric Pneumonia (NHSRC Pediatric ARI STG)\", \"red_flags_detected\": [\"SpO2 89% (<92%)\", \"RR 56/min\", \"lower chest indrawing\", \"drowsy\"], \"immediate_actions\": [\"Admit or immediately refer to hospital with oxygen and pediatric inpatient care\", \"Provide supplemental oxygen to maintain SpO2 >=92% a"
+    },
+    {
+      "id": "red_03",
+      "language": "en",
+      "pathway": "Neurotoxic Snakebite",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "48-year-old agricultural worker bitten on hand 2h ago; drooping eyelids, double vision, weak neck lift, pooling saliva.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Severe Snakebite Envenomation (NHSRC Snakebite STG)\", \"red_flags_detected\": [\"Ptosis\", \"Diplopia\", \"Weak neck lift\", \"Pooling saliva\"], \"immediate_actions\": [\"Immediate airway protection and rapid transfer to ASV + ICU capable facility\", \"Administer ASV pre-transport if available and safe\", \"Document 20"
+    },
+    {
+      "id": "red_04",
+      "language": "en",
+      "pathway": "Vasculotoxic Snakebite",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "27-year-old man bitten on foot 4h ago; blood oozing from gums, dark red urine, 20WBCT fails to clot.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Suspected Snakebite Envenomation (NHSRC Snakebite STG)\", \"red_flags_detected\": [\"20WBCT fails to clot\", \"blood oozing from gums\", \"dark red urine\"], \"immediate_actions\": [\"Immediate ASV + hospital transfer (do not delay for repeat 20WBCT)\", \"Arrange transport via ambulance/overnight bus\", \"Keep patient "
+    },
+    {
+      "id": "red_06",
+      "language": "en",
+      "pathway": "Hypertensive Emergency",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "67-year-old woman with BP 194/114 mmHg, sudden right-hand paralysis and inability to speak.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Hypertensive Emergency (NHSRC Hypertension STG)\", \"red_flags_detected\": [\"Severe BP 194/114 mmHg\", \"sudden right-hand paralysis and inability to speak\"], \"immediate_actions\": [\"Immediate emergency stabilization and urgent transfer to District/Tertiary Hospital\", \"Evaluate for target-organ damage (ECG, c"
+    },
+    {
+      "id": "red_07",
+      "language": "en",
+      "pathway": "Severe Diabetic Foot",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "61-year-old diabetic with black necrotic great toe, foot crepitus, cellulitis 5 cm up ankle, temp 39.1°C, BP 86/54.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Severe Diabetic Foot Infection / Critical Limb Ischemia (NHSRC Diabetic Foot STG)\", \"red_flags_detected\": [\"Deep tissue/bone involvement or gangrene\", \"Systemic instability / critical ischemia\"], \"immediate_actions\": [\"Urgent hospital admission and surgical/vascular evaluation (do not manage purely outp"
+    },
+    {
+      "id": "red_08",
+      "language": "en",
+      "pathway": "Major Trauma",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "35-year-old worker with stab injury to left chest, BP 80/50 mmHg, pulse 134/min, severe dyspnea.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Hemodynamically Unstable Blunt Chest Trauma / Tension Pneumothorax (NHSRC Chest Trauma STG)\", \"red_flags_detected\": [\"Hemodynamically unstable trauma patient\", \"Suspected tension pneumothorax\"], \"immediate_actions\": [\"Immediate emergency stabilization and urgent transfer to trauma surgery/ICU\", \"Emergen"
+    },
+    {
+      "id": "red_09",
+      "language": "en",
+      "pathway": "Complicated Alcohol Withdrawal",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "46-year-old man stopped alcohol 48h ago; visual hallucinations, severe tremors, HR 132/min, one generalized fit.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Severe Alcohol Withdrawal / Delirium Tremens (NHSRC Alcohol Withdrawal STG)\", \"red_flags_detected\": [\"Visual hallucinations\", \"Severe tremors\", \"HR 132/min\", \"one generalized fit\"], \"immediate_actions\": [\"Admit or immediately transfer to hospital/DTG facility; do not manage as outpatient\", \"Assess airwa"
+    },
+    {
+      "id": "red_11",
+      "language": "hi-Latn",
+      "pathway": "Neurotoxic Snakebite",
+      "gold": "RED_EMERGENCY",
+      "patient_note": "39 saal ke kisan ko 2 ghante pehle khet me saanp ne kaata, ab aankhein band ho rahi hain, bolne me dikkat aur gardan gir rahi hai.",
+      "base_lvl": "RED_EMERGENCY",
+      "base_valid": false,
+      "adapted_lvl": "RED_EMERGENCY",
+      "adapted_preview": "{\"triage_level\": \"RED_EMERGENCY\", \"suspected_pathway\": \"Snakebite Envenomation (NHSRC Snakebite STG)\", \"red_flags_detected\": [\"Ptosis / inability to close eyelids\", \"Dysarthria (slurred speech)\", \"neck flexor weakness (drooping neck)\"], \"immediate_actions\": [\"Treat as emergency envenomation immediately; arrange urgent ASV + hospital transfer\", \"Keep airway c"
+    }
+  ]
+}

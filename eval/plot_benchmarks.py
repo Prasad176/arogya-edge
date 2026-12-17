@@ -1,9 +1,58 @@
 """Generate benchmark comparison charts from scored Base vs ArogyaEdge evaluation JSONs."""
 import json
+import os
 import sys
 from pathlib import Path
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_cache")
 import matplotlib.pyplot as plt
 import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from eval.score_benchmark import VALID_LEVELS, extract_json
+
+
+def build_confusion(bench_path: Path, pred_path: Path) -> np.ndarray:
+    labels = ["RED_EMERGENCY", "YELLOW_URGENT", "GREEN_ROUTINE", "INSUFFICIENT_INFO"]
+    idx = {l: i for i, l in enumerate(labels)}
+    mat = np.zeros((4, 5), dtype=int)  # 4 gold x (4 predicted + INVALID/TRUNCATED)
+    gold = {r["id"]: r["gold_triage_level"] for r in map(json.loads, bench_path.open(encoding="utf-8"))}
+    preds = {r["id"]: r["prediction"] for r in map(json.loads, pred_path.open(encoding="utf-8"))}
+    for cid, gl in gold.items():
+        obj, _ = extract_json(preds.get(cid, ""))
+        pl = obj.get("triage_level") if obj and obj.get("triage_level") in VALID_LEVELS else "INVALID"
+        col = idx[pl] if pl in idx else 4
+        mat[idx[gl], col] += 1
+    return mat
+
+
+def plot_confusion_matrices(bench_path: Path, base_preds: Path, adap_preds: Path, out_dir: Path) -> None:
+    m_base = build_confusion(bench_path, base_preds)
+    m_adap = build_confusion(bench_path, adap_preds)
+    y_lbls = ["RED", "YELLOW", "GREEN", "ABSTAIN"]
+    x_lbls = ["RED", "YELLOW", "GREEN", "ABSTAIN", "INVALID"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), dpi=180)
+    for ax, mat, title in [
+        (axes[0], m_base, "Base Qwen3.5-4B (Strict JSON Confusion)"),
+        (axes[1], m_adap, "ArogyaEdge-4B (Strict JSON Confusion)"),
+    ]:
+        ax.imshow(mat, cmap="Blues", vmin=0, vmax=20)
+        ax.set_xticks(range(5))
+        ax.set_xticklabels(x_lbls, fontsize=8.5)
+        ax.set_yticks(range(4))
+        ax.set_yticklabels(y_lbls, fontsize=8.5)
+        ax.set_xlabel("Predicted")
+        ax.set_ylabel("Gold Class")
+        ax.set_title(title)
+        for r in range(4):
+            for c in range(5):
+                val = mat[r, c]
+                ax.text(c, r, str(val), ha="center", va="center", color="white" if val > 10 else "black", fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(out_dir / "confusion_matrices.png")
+    plt.close(fig)
 
 
 def main() -> None:
@@ -91,6 +140,9 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(out_dir / "benchmark_multilingual.png")
     plt.close(fig)
+
+    if len(sys.argv) >= 7:
+        plot_confusion_matrices(Path(sys.argv[4]), Path(sys.argv[5]), Path(sys.argv[6]), out_dir)
     print("Saved charts to", out_dir)
 
 

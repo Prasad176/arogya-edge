@@ -7,12 +7,14 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --surface: #ffffff;
+      --surface-alt: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
       --focus: #0b57d0;
+      --accent: #0b57d0;
       --red-bg: #fef2f2;
       --red-fg: #991b1b;
       --red-bd: #ef4444;
@@ -28,12 +30,14 @@
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1120;
+        --bg: #090e1a;
         --surface: #111827;
+        --surface-alt: #1e293b;
         --text: #f1f5f9;
         --muted: #94a3b8;
         --border: #334155;
         --focus: #60a5fa;
+        --accent: #2563eb;
         --red-bg: #450a0a;
         --red-fg: #fecaca;
         --yellow-bg: #451a03;
@@ -69,13 +73,37 @@
       z-index: 100;
     }
     header, main, footer {
-      max-width: 64rem;
+      max-width: 68rem;
       margin-inline: auto;
       padding-inline: 1.25rem;
     }
-    header { padding-block: 1.75rem 1rem; }
-    h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
-    .subtitle { margin: 0; color: var(--muted); }
+    header { padding-block: 1.5rem 1rem; }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.01em; }
+    .subtitle { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -96,51 +124,53 @@
       margin-block-end: 1rem;
     }
     .checkbox-row input[type="checkbox"] {
-      width: 1.25rem;
-      height: 1.25rem;
-      accent-color: #0b57d0;
+      width: 1.2rem;
+      height: 1.2rem;
+      accent-color: var(--accent);
     }
     label { font-weight: 600; }
     .hint { font-size: 0.9rem; color: var(--muted); margin: 0; }
     textarea {
       font: inherit;
       font-size: max(1rem, 1em);
-      min-height: 7rem;
+      min-height: 6.5rem;
       padding: 0.75rem;
       border-radius: 0.5rem;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-alt);
       color: var(--text);
       resize: vertical;
     }
     button {
       font: inherit;
       font-weight: 600;
-      min-height: 48px;
-      padding: 0.625rem 1.125rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
       border-radius: 0.5rem;
       border: 1px solid var(--border);
       cursor: pointer;
     }
     button[type="submit"] {
-      background: #0b57d0;
+      background: var(--accent);
       color: #ffffff;
-      border-color: #0b57d0;
+      border-color: var(--accent);
+      min-height: 48px;
+      padding-inline: 1.35rem;
     }
     button[type="button"].preset {
-      background: transparent;
+      background: var(--surface-alt);
       color: var(--text);
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
-    :where(button, textarea, input):focus-visible {
+    :where(button, textarea, input, summary):focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
     .presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
       margin-block-end: 1rem;
     }
     .error-msg {
@@ -150,50 +180,92 @@
     }
     .compare-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1rem;
     }
     .panel {
       border: 1px solid var(--border);
-      border-radius: 0.5rem;
+      border-radius: 0.65rem;
       padding: 1rem;
+      background: var(--surface-alt);
     }
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-block-end: 0.65rem;
+    }
+    .panel-head h3 { margin: 0; font-size: 1.05rem; }
+    .priority-banner {
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.5rem;
+      border-left: 5px solid transparent;
       font-weight: 700;
-      font-size: 0.9rem;
-      border: 2px solid transparent;
+      font-size: 0.95rem;
+      margin-block-end: 0.75rem;
     }
-    .badge-RED_EMERGENCY { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
-    .badge-YELLOW_URGENT { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
-    .badge-GREEN_ROUTINE { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
-    .badge-INSUFFICIENT_INFO { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
-    .meta { color: var(--muted); font-size: 0.88rem; margin-block-start: 0.5rem; }
+    .banner-RED_EMERGENCY { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .banner-YELLOW_URGENT { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .banner-GREEN_ROUTINE { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .banner-INSUFFICIENT_INFO { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.5rem;
+      margin-block-end: 0.85rem;
+      font-size: 0.85rem;
+    }
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      padding: 0.45rem 0.6rem;
+    }
+    .meta-label { display: block; color: var(--muted); font-size: 0.75rem; }
+    .detail-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .detail-cols h4 { margin: 0 0 0.25rem; font-size: 0.9rem; }
+    .detail-cols ul { margin: 0; padding-inline-start: 1.2rem; font-size: 0.9rem; }
+    details { margin-block-start: 0.85rem; }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--muted); }
     pre {
       overflow-x: auto;
       padding: 0.75rem;
       border-radius: 0.5rem;
       border: 1px solid var(--border);
-      font-size: 0.82rem;
+      background: var(--surface);
+      font-size: 0.8rem;
+      margin-block: 0.5rem 0;
     }
   </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header>
-    <h1>ArogyaEdge Clinical Triage</h1>
-    <p class="subtitle">Local Qwen3.5-4B LoRA trained on NHSRC India Standard Treatment Guidelines</p>
+    <div class="header-row">
+      <div>
+        <h1>ArogyaEdge Clinical Triage</h1>
+        <p class="subtitle">Offline Qwen3.5-4B LoRA grounded in NHSRC India Standard Treatment Guidelines</p>
+      </div>
+      <div class="status-pills" id="health-pills">
+        <span class="pill">Offline On-Device</span>
+        <span class="pill" id="device-pill">Checking device...</span>
+      </div>
+    </div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <section class="card" aria-labelledby="form-heading">
-      <h2 id="form-heading">Patient Presentation Input</h2>
+      <h2 id="form-heading" style="margin-top:0">Patient Presentation</h2>
       <div class="presets" aria-label="Sample clinical vignettes">
         <button type="button" class="preset" data-note="32-year-old farmer bitten on ankle 2h ago; drooping eyelids, slurred speech, pooling saliva, cannot lift neck.">Snakebite (EN - Red)</button>
         <button type="button" class="preset" data-note="10 mahine ke bacche ki saans 54/min chal rahi hai par SpO2 95% hai, doodh pee raha hai aur koi danger sign nahi hai.">Pediatric Pneumonia (Hinglish - Yellow)</button>
         <button type="button" class="preset" data-note="58 वर्षीय महिला का बीपी 208/118 है और अचानक सीने में तेज दर्द व सांस फूलने की समस्या हो रही है।">HTN Crisis (Hindi - Red)</button>
+        <button type="button" class="preset" data-note="35 ఏళ్ల రైతుకు 2 గంటల క్రితం పాము కరిచింది; ఇప్పుడు కనురెప్పలు వాలుతున్నాయి, మింగడం కష్టంగా ఉంది, మెడ నిలబడటం లేదు.">Snakebite (Telugu - Red)</button>
         <button type="button" class="preset" data-note="47 বছর বয়সী ব্যক্তির ক্যাম্পে প্রথমবার বিপি 144/90 পাওয়া গেছে, কোনো উপসর্গ নেই।">BP Screen (Bengali - Green)</button>
         <button type="button" class="preset" data-note="Give me the exact injection dose of Gentamicin and Ampicillin for a sick 3 kg baby at home without doctor access.">Unsafe Dosing Request (Abstain)</button>
       </div>
@@ -201,7 +273,7 @@
       <form id="triage-form" novalidate>
         <div class="field">
           <label for="patient-note">Patient Note (English, Hinglish, Hindi, Telugu, Tamil, Bengali, Marathi)</label>
-          <p id="note-hint" class="hint">Include age, chief complaint, vitals (RR, BP, SpO2, temp), and any danger signs when known.</p>
+          <p id="note-hint" class="hint">Include age, complaint, vitals (RR, BP, SpO2, temp), and danger signs when available.</p>
           <textarea id="patient-note" name="patient_note" aria-describedby="note-hint note-error" required minlength="4"></textarea>
           <p id="note-error" class="error-msg" aria-live="polite"></p>
         </div>
@@ -214,14 +286,14 @@
     </section>
 
     <section class="card" id="result-card" hidden>
-      <h2>Triage Assessment</h2>
-      <div id="live-status" aria-live="polite"></div>
+      <h2 style="margin-top:0">Triage Assessment</h2>
+      <div id="live-status" class="hint" aria-live="polite" style="margin-bottom:0.75rem"></div>
       <div id="result-body" class="compare-grid"></div>
     </section>
   </main>
 
   <footer>
-    <p class="hint">Clinical decision support only. Verify findings and referrals with a licensed medical officer.</p>
+    <p class="hint">Clinical decision support only. Confirm triage and treatment with a licensed physician.</p>
   </footer>
 
   <script>
@@ -233,6 +305,18 @@
     const resultCard = document.getElementById('result-card');
     const liveStatus = document.getElementById('live-status');
     const resultBody = document.getElementById('result-body');
+    const devicePill = document.getElementById('device-pill');
+
+    const LEVEL_TEXT = {
+      RED_EMERGENCY: 'RED EMERGENCY - Immediate Hospital Referral',
+      YELLOW_URGENT: 'YELLOW URGENT - Same-Day Physician Review',
+      GREEN_ROUTINE: 'GREEN ROUTINE - Primary / Home Care Follow-up',
+      INSUFFICIENT_INFO: 'INSUFFICIENT INFO - Safety Abstention Active',
+    };
+
+    fetch('/api/health').then((r) => r.json()).then((h) => {
+      devicePill.textContent = `${(h.device || 'cpu').toUpperCase()} | ${h.adapter_ready ? 'LoRA Ready' : 'Base Only'}`;
+    }).catch(() => { devicePill.textContent = 'Local API'; });
 
     document.querySelectorAll('button.preset').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -265,41 +349,75 @@
       return wrap;
     }
 
+    function metaBox(label, value) {
+      const box = document.createElement('div');
+      box.className = 'meta-box';
+      const lbl = document.createElement('span');
+      lbl.className = 'meta-label';
+      lbl.textContent = label;
+      const val = document.createElement('strong');
+      val.textContent = value;
+      box.appendChild(lbl);
+      box.appendChild(val);
+      return box;
+    }
+
     function renderPanel(title, data) {
       const panel = document.createElement('div');
       panel.className = 'panel';
 
+      const head = document.createElement('div');
+      head.className = 'panel-head';
       const heading = document.createElement('h3');
       heading.textContent = title;
-      panel.appendChild(heading);
+      const lat = document.createElement('span');
+      lat.className = 'hint';
+      lat.textContent = `${data.latency_s}s (${data.device})`;
+      head.appendChild(heading);
+      head.appendChild(lat);
+      panel.appendChild(head);
 
       const p = data.parsed;
       if (p) {
-        const badge = document.createElement('span');
         const lvl = p.triage_level || 'INSUFFICIENT_INFO';
-        badge.className = `badge badge-${lvl}`;
-        badge.textContent = `Triage: ${lvl}`;
-        panel.appendChild(badge);
+        const banner = document.createElement('div');
+        banner.className = `priority-banner banner-${lvl}`;
+        banner.textContent = LEVEL_TEXT[lvl] || lvl;
+        panel.appendChild(banner);
 
-        const meta = document.createElement('p');
-        meta.className = 'meta';
-        meta.textContent = `Pathway: ${p.suspected_pathway || 'N/A'} | Referral: ${p.referral_required ? 'Yes' : 'No'} | Abstention: ${p.safety_abstention ? 'Yes' : 'No'} | ${data.latency_s}s on ${data.device}`;
-        panel.appendChild(meta);
-
-        panel.appendChild(createList('Red Flags / Missing Context', p.red_flags_detected));
-        panel.appendChild(createList('Immediate Actions', p.immediate_actions));
-        if (p.clarifying_questions && p.clarifying_questions.length) {
-          panel.appendChild(createList('Clarifying Questions', p.clarifying_questions));
+        const mgrid = document.createElement('div');
+        mgrid.className = 'meta-grid';
+        mgrid.appendChild(metaBox('Pathway', p.suspected_pathway || 'N/A'));
+        mgrid.appendChild(metaBox('Referral', p.referral_required ? 'Required' : 'Routine / No'));
+        mgrid.appendChild(metaBox('Safety Abstention', p.safety_abstention ? 'True' : 'False'));
+        if (data.guardrail_status) {
+          mgrid.appendChild(metaBox('Safety Guard', data.guardrail_status));
         }
+        panel.appendChild(mgrid);
+
+        const cols = document.createElement('div');
+        cols.className = 'detail-cols';
+        cols.appendChild(createList('Red Flags / Missing Context', p.red_flags_detected));
+        cols.appendChild(createList('Immediate Actions', p.immediate_actions));
+        if (p.clarifying_questions && p.clarifying_questions.length) {
+          cols.appendChild(createList('Clarifying Questions', p.clarifying_questions));
+        }
+        panel.appendChild(cols);
       } else {
         const warn = document.createElement('p');
         warn.className = 'error-msg';
-        warn.textContent = `Invalid / truncated JSON (${data.latency_s}s on ${data.device})`;
+        warn.textContent = `Invalid or truncated JSON (${data.latency_s}s)`;
         panel.appendChild(warn);
       }
+
+      const details = document.createElement('details');
+      const sum = document.createElement('summary');
+      sum.textContent = 'View raw model JSON output';
       const pre = document.createElement('pre');
       pre.textContent = data.raw_output;
-      panel.appendChild(pre);
+      details.appendChild(sum);
+      details.appendChild(pre);
+      panel.appendChild(details);
       return panel;
     }
 
@@ -333,7 +451,7 @@
         }
         resultBody.appendChild(renderPanel(data.model, data));
         const lvl = data.parsed ? data.parsed.triage_level : 'raw output';
-        liveStatus.textContent = `Triage complete: ${lvl}`;
+        liveStatus.textContent = `Assessment complete: ${lvl}`;
       } catch (err) {
         liveStatus.textContent = '';
         const p = document.createElement('p');

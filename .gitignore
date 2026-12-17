@@ -9,9 +9,11 @@ data/raw/**/*.pdf
 weights/
 *.tgz
 *.tar.gz
+*.tar.zst
 *.safetensors
 .kaggle/
 release/kaggle_*
+release/model/tokenizer.json
 release/dataset/arogya_edge_master_v1.jsonl
 release/dataset/arogya_seed_train.jsonl
 data/processed/adapted_seed_2400.csv
