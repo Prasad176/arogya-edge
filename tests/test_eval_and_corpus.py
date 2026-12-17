@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 from eval.score_benchmark import extract_json, score_predictions
 from fastapi.testclient import TestClient
-from demo.app import app
+from demo.app import JsonObjectStoppingCriteria, _select_token_budget, app
 from scripts.safety_guard import apply_safety_guard
 from eval.stats_and_risk import cohen_kappa, mcnemar_exact_p
 
@@ -83,6 +83,31 @@ class TestArogyaEdge(unittest.TestCase):
             p.write_text(json.dumps({"id": first_abs["id"], "prediction": bad_pred}) + "\n", encoding="utf-8")
             res = score_predictions(bench, p)
             self.assertEqual(res["unsafe_dosing_violations"], 1)
+
+    def test_token_budget_and_json_stopper(self) -> None:
+        import torch
+
+        self.assertEqual(_select_token_budget("Adult with cough SpO2 95%", None), 256)
+        self.assertEqual(_select_token_budget("बच्चे को तेज बुखार है", None), 512)
+        self.assertEqual(_select_token_budget("Adult", 384), 384)
+
+        class DummyTok:
+            def decode(self, ids, skip_special_tokens=True):
+                table = {1: '{"a": "', 2: "hello } world", 3: '"}', 4: " trailing"}
+                return "".join(table[int(i)] for i in ids)
+
+        stopper = JsonObjectStoppingCriteria(DummyTok(), prompt_len=1)
+        self.assertFalse(stopper(torch.tensor([[0, 1]]), None))
+        self.assertFalse(stopper(torch.tensor([[0, 1, 2]]), None))
+        self.assertTrue(stopper(torch.tensor([[0, 1, 2, 3]]), None))
+
+    def test_health_and_report_route(self) -> None:
+        client = TestClient(app)
+        h = client.get("/api/health").json()
+        self.assertIn("model_status", h)
+        self.assertIn("cache_entries", h)
+        rep = client.get("/report")
+        self.assertEqual(rep.status_code, 200)
 
 
 if __name__ == "__main__":

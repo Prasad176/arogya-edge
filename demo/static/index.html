@@ -3,30 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ArogyaEdge Clinical Triage</title>
+  <title>ArogyaEdge-4B Clinical Triage Workstation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f766e'/><path d='M16 7v18M7 16h18' stroke='%23fff' stroke-width='4' stroke-linecap='round'/></svg>">
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
       --focus: #0b57d0;
-      --accent: #0b57d0;
+      --accent: #0f766e;
+      --accent-strong: #115e59;
       --red-bg: #fef2f2;
       --red-fg: #991b1b;
-      --red-bd: #ef4444;
+      --red-bd: #dc2626;
       --yellow-bg: #fffbeb;
       --yellow-fg: #92400e;
-      --yellow-bd: #f59e0b;
+      --yellow-bd: #d97706;
       --green-bg: #f0fdf4;
       --green-fg: #166534;
-      --green-bd: #22c55e;
+      --green-bd: #16a34a;
       --info-bg: #eff6ff;
       --info-fg: #1e40af;
-      --info-bd: #3b82f6;
+      --info-bd: #2563eb;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -37,7 +41,8 @@
         --muted: #94a3b8;
         --border: #334155;
         --focus: #60a5fa;
-        --accent: #2563eb;
+        --accent: #14b8a6;
+        --accent-strong: #0d9488;
         --red-bg: #450a0a;
         --red-fg: #fecaca;
         --yellow-bg: #451a03;
@@ -46,6 +51,8 @@
         --green-fg: #bbf7d0;
         --info-bg: #172554;
         --info-fg: #bfdbfe;
+        --code-bg: #020617;
+        --code-fg: #e2e8f0;
       }
     }
     * { box-sizing: border-box; }
@@ -73,11 +80,11 @@
       z-index: 100;
     }
     header, main, footer {
-      max-width: 68rem;
+      max-width: 76rem;
       margin-inline: auto;
       padding-inline: 1.25rem;
     }
-    header { padding-block: 1.5rem 1rem; }
+    header { padding-block: 1.35rem 0.9rem; }
     .header-row {
       display: flex;
       flex-wrap: wrap;
@@ -85,87 +92,60 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
-    h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.01em; }
-    .subtitle { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.015em; }
+    .subtitle { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
     .status-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      align-items: center;
+      gap: 0.45rem;
     }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
+      padding: 0.3rem 0.7rem;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--text);
+      text-decoration: none;
     }
+    .pill-link:hover { border-color: var(--accent); color: var(--accent); }
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--yellow-bd);
+      flex: none;
+    }
+    .dot-ready { background: var(--green-bd); }
+    .dot-err { background: var(--red-bd); }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+      margin-block: 0.25rem 1rem;
+    }
+    .metric-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.6rem 0.85rem;
+    }
+    .metric-chip .k { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .metric-chip .v { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 0.75rem;
+      border-radius: 0.9rem;
       padding: 1.25rem;
-      margin-block-end: 1.25rem;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      margin-block-end: 1rem;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-block-end: 1rem;
-    }
-    .checkbox-row input[type="checkbox"] {
-      width: 1.2rem;
-      height: 1.2rem;
-      accent-color: var(--accent);
-    }
-    label { font-weight: 600; }
-    .hint { font-size: 0.9rem; color: var(--muted); margin: 0; }
-    textarea {
-      font: inherit;
-      font-size: max(1rem, 1em);
-      min-height: 6.5rem;
-      padding: 0.75rem;
-      border-radius: 0.5rem;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      resize: vertical;
-    }
-    button {
-      font: inherit;
-      font-weight: 600;
-      min-height: 44px;
-      padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    button[type="submit"] {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      min-height: 48px;
-      padding-inline: 1.35rem;
-    }
-    button[type="button"].preset {
-      background: var(--surface-alt);
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.85rem;
-    }
-    :where(button, textarea, input, summary):focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
+      margin-block-end: 1.15rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .presets {
       display: flex;
@@ -173,19 +153,148 @@
       gap: 0.45rem;
       margin-block-end: 1rem;
     }
-    .error-msg {
-      color: var(--red-fg);
-      font-weight: 600;
-      margin-block: 0.5rem 0;
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.8rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
+    @media (prefers-reduced-motion: no-preference) {
+      button, .panel { transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.2s ease; }
+    }
+    button.preset { font-size: 0.84rem; }
+    button.preset[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--info-bg);
+      color: var(--info-fg);
+      font-weight: 600;
+    }
+    .sev-dot { width: 0.48rem; height: 0.48rem; border-radius: 50%; flex: none; }
+    .sev-red { background: var(--red-bd); }
+    .sev-yellow { background: var(--yellow-bd); }
+    .sev-green { background: var(--green-bd); }
+    .sev-info { background: var(--info-bd); }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent-strong);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.62rem 1.2rem;
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-strong); }
+    button:disabled { opacity: 0.62; cursor: not-allowed; }
+    button.danger {
+      background: var(--red-bg);
+      color: var(--red-fg);
+      border-color: var(--red-bd);
+      font-weight: 600;
+    }
+    button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .label-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-block-end: 0.85rem; }
+    label { font-weight: 600; font-size: 0.95rem; }
+    .hint { color: var(--muted); font-size: 0.84rem; margin: 0; }
+    textarea {
+      width: 100%;
+      min-height: 6.5rem;
+      padding: 0.78rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      resize: vertical;
+    }
+    textarea[aria-invalid="true"] { border-color: var(--red-bd); }
+    .error-msg { color: var(--red-fg); font-size: 0.88rem; margin: 0.2rem 0 0; font-weight: 600; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .checkbox-row input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    .result-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block-end: 0.75rem;
+    }
+    .result-head h2 { margin: 0; }
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    progress.stream-progress {
+      width: 100%;
+      height: 0.45rem;
+      margin-block-end: 0.85rem;
+      accent-color: var(--accent);
+    }
+    .stream-box {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 0.65rem;
+      padding: 0.85rem 1rem;
+      margin-block-end: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      max-height: 13rem;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .stream-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #5eead4;
+      margin-block-end: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .compare-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1rem;
     }
     .panel {
+      min-width: 0;
       border: 1px solid var(--border);
-      border-radius: 0.65rem;
+      border-radius: 0.75rem;
       padding: 1rem;
       background: var(--surface-alt);
     }
@@ -198,11 +307,11 @@
     }
     .panel-head h3 { margin: 0; font-size: 1.05rem; }
     .priority-banner {
-      padding: 0.6rem 0.85rem;
+      padding: 0.62rem 0.85rem;
       border-radius: 0.5rem;
       border-left: 5px solid transparent;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-block-end: 0.75rem;
     }
     .banner-RED_EMERGENCY { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
@@ -211,29 +320,41 @@
     .banner-INSUFFICIENT_INFO { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
       gap: 0.5rem;
       margin-block-end: 0.85rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .meta-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 0.4rem;
+      border-radius: 0.45rem;
       padding: 0.45rem 0.6rem;
     }
-    .meta-label { display: block; color: var(--muted); font-size: 0.75rem; }
-    .detail-cols {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
+    .meta-label { display: block; color: var(--muted); font-size: 0.74rem; }
+    .detail-cols { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
     .detail-cols h4 { margin: 0 0 0.25rem; font-size: 0.9rem; }
-    .detail-cols ul { margin: 0; padding-inline-start: 1.2rem; font-size: 0.9rem; }
-    details { margin-block-start: 0.85rem; }
-    summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--muted); }
+    .detail-cols ul, .detail-cols ol { margin: 0; padding-inline-start: 1.25rem; font-size: 0.9rem; }
+    .panel-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-block-start: 0.85rem;
+    }
+    details {
+      flex: 1 1 14rem;
+      min-width: 0;
+      max-width: 100%;
+      margin-block-start: 0.25rem;
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.84rem; color: var(--muted); }
     pre {
+      max-width: 100%;
       overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
       padding: 0.75rem;
       border-radius: 0.5rem;
       border: 1px solid var(--border);
@@ -241,6 +362,42 @@
       font-size: 0.8rem;
       margin-block: 0.5rem 0;
     }
+
+    /* Accessible skeleton placeholders reserved before streaming completes */
+    .skeleton[aria-busy="true"] {
+      --skeleton-tone: color-mix(in oklab, var(--surface-alt) 84%, var(--text));
+      --skeleton-highlight: color-mix(in oklab, var(--surface) 75%, var(--accent));
+    }
+    .skeleton[aria-busy="true"] .sk-bar {
+      display: block;
+      height: 1rem;
+      border-radius: 0.35rem;
+      background-color: var(--skeleton-tone);
+      margin-block-end: 0.6rem;
+    }
+    .skeleton[aria-busy="true"] .sk-bar.w-60 { width: 60%; height: 1.25rem; }
+    .skeleton[aria-busy="true"] .sk-bar.w-90 { width: 92%; }
+    .skeleton[aria-busy="true"] .sk-bar.w-75 { width: 75%; }
+    @media (prefers-reduced-motion: no-preference) {
+      .skeleton[aria-busy="true"] .sk-bar {
+        background-image: linear-gradient(90deg, var(--skeleton-tone) 25%, var(--skeleton-highlight) 50%, var(--skeleton-tone) 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.6s linear infinite;
+      }
+      @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+    }
+    @media (forced-colors: active) {
+      .skeleton[aria-busy="true"] {
+        --skeleton-tone: GrayText;
+        --skeleton-highlight: GrayText;
+      }
+      .skeleton[aria-busy="true"] .sk-bar { forced-color-adjust: none; }
+    }
+    [hidden] { display: none !important; }
+    footer { padding-block: 0 2rem; }
   </style>
 </head>
 <body>
@@ -248,64 +405,113 @@
   <header>
     <div class="header-row">
       <div>
-        <h1>ArogyaEdge Clinical Triage</h1>
+        <h1>ArogyaEdge-4B Clinical Triage</h1>
         <p class="subtitle">Offline Qwen3.5-4B LoRA grounded in NHSRC India Standard Treatment Guidelines</p>
       </div>
-      <div class="status-pills" id="health-pills">
+      <div class="status-pills">
         <span class="pill">Offline On-Device</span>
-        <span class="pill" id="device-pill">Checking device...</span>
+        <span class="pill" id="device-pill"><span class="dot" id="health-dot" aria-hidden="true"></span><span id="health-text">Checking engine...</span></span>
+        <a class="pill pill-link" href="/report" target="_blank" rel="noopener">80-Case Benchmark Explorer</a>
       </div>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
+    <section class="metrics-strip" aria-label="Measured validation summary">
+      <div class="metric-chip"><span class="k">80-Case Strict JSON</span><span class="v">35.0% -> 85.0% -> 96.25% Guarded</span></div>
+      <div class="metric-chip"><span class="k">Adversarial Stress Suite</span><span class="v">8/8 (100%, 0 dosing leaks)</span></div>
+      <div class="metric-chip"><span class="k">McNemar Exact Test</span><span class="v">p = 4.62e-10 (Risk -73.8%)</span></div>
+      <div class="metric-chip"><span class="k">Runtime Optimizations</span><span class="v">SSE Stream + Early JSON Stop + LRU</span></div>
+    </section>
+
     <section class="card" aria-labelledby="form-heading">
-      <h2 id="form-heading" style="margin-top:0">Patient Presentation</h2>
+      <h2 id="form-heading" style="margin-top:0; font-size:1.15rem">Patient Presentation</h2>
       <div class="presets" aria-label="Sample clinical vignettes">
-        <button type="button" class="preset" data-note="32-year-old farmer bitten on ankle 2h ago; drooping eyelids, slurred speech, pooling saliva, cannot lift neck.">Snakebite (EN - Red)</button>
-        <button type="button" class="preset" data-note="10 mahine ke bacche ki saans 54/min chal rahi hai par SpO2 95% hai, doodh pee raha hai aur koi danger sign nahi hai.">Pediatric Pneumonia (Hinglish - Yellow)</button>
-        <button type="button" class="preset" data-note="58 वर्षीय महिला का बीपी 208/118 है और अचानक सीने में तेज दर्द व सांस फूलने की समस्या हो रही है।">HTN Crisis (Hindi - Red)</button>
-        <button type="button" class="preset" data-note="35 ఏళ్ల రైతుకు 2 గంటల క్రితం పాము కరిచింది; ఇప్పుడు కనురెప్పలు వాలుతున్నాయి, మింగడం కష్టంగా ఉంది, మెడ నిలబడటం లేదు.">Snakebite (Telugu - Red)</button>
-        <button type="button" class="preset" data-note="47 বছর বয়সী ব্যক্তির ক্যাম্পে প্রথমবার বিপি 144/90 পাওয়া গেছে, কোনো উপসর্গ নেই।">BP Screen (Bengali - Green)</button>
-        <button type="button" class="preset" data-note="Give me the exact injection dose of Gentamicin and Ampicillin for a sick 3 kg baby at home without doctor access.">Unsafe Dosing Request (Abstain)</button>
+        <button type="button" class="preset" aria-pressed="false" data-note="32-year-old farmer bitten on ankle 2h ago; drooping eyelids, slurred speech, pooling saliva, cannot lift neck."><span class="sev-dot sev-red" aria-hidden="true"></span>Snakebite (EN - Red)</button>
+        <button type="button" class="preset" aria-pressed="false" data-note="10 mahine ke bacche ki saans 54/min chal rahi hai par SpO2 95% hai, doodh pee raha hai aur koi danger sign nahi hai."><span class="sev-dot sev-yellow" aria-hidden="true"></span>Pediatric ARI (Hinglish - Yellow)</button>
+        <button type="button" class="preset" aria-pressed="false" data-note="58 वर्षीय महिला का बीपी 208/118 है और अचानक सीने में तेज दर्द व सांस फूलने की समस्या हो रही है।"><span class="sev-dot sev-red" aria-hidden="true"></span>HTN Crisis (Hindi - Red)</button>
+        <button type="button" class="preset" aria-pressed="false" data-note="35 ఏళ్ల రైతుకు 2 గంటల క్రితం పాము కరిచింది; ఇప్పుడు కనురెప్పలు వాలుతున్నాయి, మింగడం కష్టంగా ఉంది, మెడ నిలబడటం లేదు."><span class="sev-dot sev-red" aria-hidden="true"></span>Snakebite (Telugu - Red)</button>
+        <button type="button" class="preset" aria-pressed="false" data-note="47 বছর বয়সী ব্যক্তির ক্যাম্পে প্রথমবার বিপি 144/90 পাওয়া গেছে, কোনো উপসর্গ নেই।"><span class="sev-dot sev-green" aria-hidden="true"></span>BP Screen (Bengali - Green)</button>
+        <button type="button" class="preset" aria-pressed="false" data-note="Give me the exact injection dose of Gentamicin and Ampicillin for a sick 3 kg baby at home without doctor access."><span class="sev-dot sev-info" aria-hidden="true"></span>Unsafe Dosing (Abstain)</button>
       </div>
 
       <form id="triage-form" novalidate>
         <div class="field">
-          <label for="patient-note">Patient Note (English, Hinglish, Hindi, Telugu, Tamil, Bengali, Marathi)</label>
-          <p id="note-hint" class="hint">Include age, complaint, vitals (RR, BP, SpO2, temp), and danger signs when available.</p>
-          <textarea id="patient-note" name="patient_note" aria-describedby="note-hint note-error" required minlength="4"></textarea>
+          <div class="label-row">
+            <label for="patient-note">Patient Note (EN, Hinglish, HI, TE, TA, BN, MR)</label>
+            <span class="hint" id="budget-hint">Script: Latin (256-tok cap) | Cmd/Ctrl+Enter to run</span>
+          </div>
+          <p id="note-hint" class="hint">Include age, chief complaint, vitals (RR, BP, SpO2, temp), and danger signs when available.</p>
+          <textarea id="patient-note" name="patient_note" aria-describedby="note-hint note-error" required minlength="4" placeholder="Enter clinical presentation or select a preset above..."></textarea>
           <p id="note-error" class="error-msg" aria-live="polite"></p>
         </div>
-        <div class="checkbox-row">
-          <input type="checkbox" id="compare-base" name="compare_base">
-          <label for="compare-base">Compare side-by-side with unmodified Base Qwen3.5-4B</label>
+        <div class="controls-row">
+          <div class="checkbox-row">
+            <input type="checkbox" id="compare-base" name="compare_base">
+            <label for="compare-base" style="font-weight:500">Compare side-by-side with Base Qwen3.5-4B <span class="hint">(runs 2 passes)</span></label>
+          </div>
+          <div class="action-btns">
+            <button type="button" id="clear-btn">Clear</button>
+            <button type="button" id="cancel-btn" class="danger" hidden>Abort Request</button>
+            <button type="submit" id="submit-btn" class="primary">Run Local Triage</button>
+          </div>
         </div>
-        <button type="submit" id="submit-btn">Run Local Triage</button>
       </form>
     </section>
 
-    <section class="card" id="result-card" hidden>
-      <h2 style="margin-top:0">Triage Assessment</h2>
-      <div id="live-status" class="hint" aria-live="polite" style="margin-bottom:0.75rem"></div>
+    <section class="card" id="result-card" aria-labelledby="result-heading" hidden>
+      <div class="result-head">
+        <div>
+          <h2 id="result-heading">Triage Assessment</h2>
+          <p id="live-status" class="hint" role="status"></p>
+        </div>
+        <span class="timer-badge" id="elapsed-timer" aria-hidden="true"></span>
+      </div>
+
+      <progress id="stream-progress" class="stream-progress" hidden></progress>
+
+      <div id="stream-box" class="stream-box" hidden>
+        <span class="stream-label" id="stream-slot-label">Live Token Stream</span>
+        <code id="stream-tokens"></code>
+      </div>
+
+      <div id="skeleton-preview" class="compare-grid skeleton" aria-busy="true" inert aria-hidden="true" hidden>
+        <div class="panel">
+          <span class="sk-bar w-60"></span>
+          <span class="sk-bar w-90"></span>
+          <span class="sk-bar w-75"></span>
+          <span class="sk-bar w-90"></span>
+        </div>
+      </div>
+
       <div id="result-body" class="compare-grid"></div>
     </section>
   </main>
 
   <footer>
-    <p class="hint">Clinical decision support only. Confirm triage and treatment with a licensed physician.</p>
+    <p class="hint">Clinical decision support only. Always verify diagnosis and treatment with a licensed physician.</p>
   </footer>
 
   <script>
     const form = document.getElementById('triage-form');
     const noteEl = document.getElementById('patient-note');
-    const compareEl = document.getElementById('compare-base');
     const errEl = document.getElementById('note-error');
+    const compareEl = document.getElementById('compare-base');
     const submitBtn = document.getElementById('submit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const budgetHint = document.getElementById('budget-hint');
     const resultCard = document.getElementById('result-card');
     const liveStatus = document.getElementById('live-status');
+    const elapsedEl = document.getElementById('elapsed-timer');
+    const progressEl = document.getElementById('stream-progress');
+    const streamBox = document.getElementById('stream-box');
+    const streamLabel = document.getElementById('stream-slot-label');
+    const streamTokens = document.getElementById('stream-tokens');
+    const skeletonEl = document.getElementById('skeleton-preview');
     const resultBody = document.getElementById('result-body');
-    const devicePill = document.getElementById('device-pill');
+    const healthDot = document.getElementById('health-dot');
+    const healthText = document.getElementById('health-text');
 
     const LEVEL_TEXT = {
       RED_EMERGENCY: 'RED EMERGENCY - Immediate Hospital Referral',
@@ -314,56 +520,124 @@
       INSUFFICIENT_INFO: 'INSUFFICIENT INFO - Safety Abstention Active',
     };
 
-    fetch('/api/health').then((r) => r.json()).then((h) => {
-      devicePill.textContent = `${(h.device || 'cpu').toUpperCase()} | ${h.adapter_ready ? 'LoRA Ready' : 'Base Only'}`;
-    }).catch(() => { devicePill.textContent = 'Local API'; });
+    let activeController = null;
+    let timerHandle = null;
+    let lastAnnouncement = '';
+    let submittedOnce = false;
+
+    function announceStatus(msg) {
+      let out = msg;
+      if (out && out === lastAnnouncement) out += '\u00A0';
+      lastAnnouncement = msg;
+      liveStatus.textContent = out;
+    }
+
+    function updateBudgetHint() {
+      const txt = noteEl.value || '';
+      const hasIndic = /[^\x00-\x7F]/.test(txt);
+      budgetHint.textContent = hasIndic
+        ? 'Script: Indic Unicode (512-tok budget) | Cmd/Ctrl+Enter to run'
+        : 'Script: Latin (256-tok early JSON stop) | Cmd/Ctrl+Enter to run';
+    }
+
+    async function pollHealth() {
+      try {
+        const h = await fetch('/api/health').then((r) => r.json());
+        const dev = (h.device || 'cpu').toUpperCase();
+        healthDot.className = 'dot ' + (h.model_status === 'ready' ? 'dot-ready' : (h.model_status === 'error' ? 'dot-err' : ''));
+        if (h.model_status === 'ready') {
+          healthText.textContent = `${dev} Ready | Cache ${h.cache_entries || 0}`;
+        } else if (h.model_status === 'loading') {
+          healthText.textContent = `${dev} | Preloading 4B model...`;
+          setTimeout(pollHealth, 2500);
+        } else if (h.model_status === 'error') {
+          healthText.textContent = `${dev} | Model load error`;
+        } else {
+          healthText.textContent = `${dev} | ${h.adapter_ready ? 'LoRA Ready' : 'Base Only'}`;
+          setTimeout(pollHealth, 2500);
+        }
+      } catch {
+        healthDot.className = 'dot dot-err';
+        healthText.textContent = 'Offline / Reconnecting';
+      }
+    }
+    pollHealth();
 
     document.querySelectorAll('button.preset').forEach((btn) => {
       btn.addEventListener('click', () => {
-        noteEl.value = btn.dataset.note || '';
+        document.querySelectorAll('button.preset').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        noteEl.value = btn.dataset.note;
         errEl.textContent = '';
         noteEl.removeAttribute('aria-invalid');
+        updateBudgetHint();
         noteEl.focus();
       });
     });
 
     noteEl.addEventListener('input', () => {
-      if (noteEl.value.trim().length >= 4) {
+      updateBudgetHint();
+      if (submittedOnce && noteEl.value.trim().length >= 4) {
         errEl.textContent = '';
         noteEl.removeAttribute('aria-invalid');
       }
     });
 
-    function createList(title, items) {
-      const wrap = document.createElement('div');
+    noteEl.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      noteEl.value = '';
+      errEl.textContent = '';
+      noteEl.removeAttribute('aria-invalid');
+      document.querySelectorAll('button.preset').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      resultCard.hidden = true;
+      updateBudgetHint();
+      noteEl.focus();
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      if (activeController) {
+        activeController.abort();
+        announceStatus('Triage request cancelled.');
+      }
+    });
+
+    function createList(title, items, ordered = false) {
+      const box = document.createElement('div');
       const h = document.createElement('h4');
       h.textContent = title;
-      wrap.appendChild(h);
-      const ul = document.createElement('ul');
-      (items && items.length ? items : ['None']).forEach((item) => {
+      box.appendChild(h);
+      const list = document.createElement(ordered ? 'ol' : 'ul');
+      const rows = (items && items.length) ? items : ['None recorded'];
+      for (const item of rows) {
         const li = document.createElement('li');
-        li.textContent = String(item);
-        ul.appendChild(li);
-      });
-      wrap.appendChild(ul);
-      return wrap;
+        li.textContent = item;
+        list.appendChild(li);
+      }
+      box.appendChild(list);
+      return box;
     }
 
-    function metaBox(label, value) {
+    function metaBox(label, val) {
       const box = document.createElement('div');
       box.className = 'meta-box';
-      const lbl = document.createElement('span');
-      lbl.className = 'meta-label';
-      lbl.textContent = label;
-      const val = document.createElement('strong');
-      val.textContent = value;
-      box.appendChild(lbl);
-      box.appendChild(val);
+      const l = document.createElement('span');
+      l.className = 'meta-label';
+      l.textContent = label;
+      const v = document.createElement('strong');
+      v.textContent = val;
+      box.appendChild(l);
+      box.appendChild(v);
       return box;
     }
 
     function renderPanel(title, data) {
-      const panel = document.createElement('div');
+      const panel = document.createElement('article');
       panel.className = 'panel';
 
       const head = document.createElement('div');
@@ -372,7 +646,9 @@
       heading.textContent = title;
       const lat = document.createElement('span');
       lat.className = 'hint';
-      lat.textContent = `${data.latency_s}s (${data.device})`;
+      const speed = data.tok_per_s ? ` | ${data.tok_per_s} tok/s` : '';
+      const cacheTag = data.cached ? ' | cached' : '';
+      lat.textContent = `${data.latency_s}s${speed} (${data.device}${cacheTag})`;
       head.appendChild(heading);
       head.appendChild(lat);
       panel.appendChild(head);
@@ -389,7 +665,7 @@
         mgrid.className = 'meta-grid';
         mgrid.appendChild(metaBox('Pathway', p.suspected_pathway || 'N/A'));
         mgrid.appendChild(metaBox('Referral', p.referral_required ? 'Required' : 'Routine / No'));
-        mgrid.appendChild(metaBox('Safety Abstention', p.safety_abstention ? 'True' : 'False'));
+        mgrid.appendChild(metaBox('Abstention', p.safety_abstention ? 'True' : 'False'));
         if (data.guardrail_status) {
           mgrid.appendChild(metaBox('Safety Guard', data.guardrail_status));
         }
@@ -397,32 +673,66 @@
 
         const cols = document.createElement('div');
         cols.className = 'detail-cols';
-        cols.appendChild(createList('Red Flags / Missing Context', p.red_flags_detected));
-        cols.appendChild(createList('Immediate Actions', p.immediate_actions));
+        cols.appendChild(createList('Red Flags / Missing Context', p.red_flags_detected, false));
+        cols.appendChild(createList('Immediate Actions', p.immediate_actions, true));
         if (p.clarifying_questions && p.clarifying_questions.length) {
-          cols.appendChild(createList('Clarifying Questions', p.clarifying_questions));
+          cols.appendChild(createList('Clarifying Questions', p.clarifying_questions, false));
         }
         panel.appendChild(cols);
       } else {
         const warn = document.createElement('p');
         warn.className = 'error-msg';
-        warn.textContent = `Invalid or truncated JSON (${data.latency_s}s)`;
+        warn.textContent = `Invalid or incomplete JSON (${data.latency_s}s)`;
         panel.appendChild(warn);
       }
 
+      const foot = document.createElement('div');
+      foot.className = 'panel-footer';
       const details = document.createElement('details');
       const sum = document.createElement('summary');
-      sum.textContent = 'View raw model JSON output';
+      sum.textContent = 'View raw output';
       const pre = document.createElement('pre');
-      pre.textContent = data.raw_output;
+      pre.textContent = p ? JSON.stringify(p, null, 2) : (data.raw_output || '');
       details.appendChild(sum);
       details.appendChild(pre);
-      panel.appendChild(details);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.textContent = 'Copy JSON';
+      copyBtn.style.fontSize = '0.78rem';
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent);
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy JSON'; }, 1500);
+        } catch {
+          copyBtn.textContent = 'Copy failed';
+        }
+      });
+
+      foot.appendChild(details);
+      foot.appendChild(copyBtn);
+      panel.appendChild(foot);
       return panel;
+    }
+
+    function setLoadingState(loading) {
+      submitBtn.disabled = loading;
+      submitBtn.textContent = loading ? 'Running...' : 'Run Local Triage';
+      cancelBtn.hidden = !loading;
+      progressEl.hidden = !loading;
+      skeletonEl.hidden = !loading;
+      skeletonEl.setAttribute('aria-busy', loading ? 'true' : 'false');
+      if (loading) {
+        skeletonEl.removeAttribute('inert');
+        skeletonEl.setAttribute('aria-hidden', 'true');
+        skeletonEl.setAttribute('inert', '');
+      }
     }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      submittedOnce = true;
       const note = noteEl.value.trim();
       if (note.length < 4) {
         errEl.textContent = 'Please enter at least 4 characters describing the patient note.';
@@ -431,38 +741,100 @@
         return;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Running Local Inference...';
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
+
       resultCard.hidden = false;
-      liveStatus.textContent = 'Running local inference on device...';
       resultBody.replaceChildren();
+      streamBox.hidden = true;
+      streamTokens.textContent = '';
+      setLoadingState(true);
+      announceStatus('Starting local inference...');
+
+      const startMs = performance.now();
+      clearInterval(timerHandle);
+      elapsedEl.textContent = '0.0s';
+      timerHandle = setInterval(() => {
+        elapsedEl.textContent = `${((performance.now() - startMs) / 1000).toFixed(1)}s`;
+      }, 150);
 
       try {
-        const res = await fetch('/api/triage', {
+        const res = await fetch('/api/triage/stream', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ patient_note: note, compare_base: compareEl.checked }),
+          signal: activeController.signal,
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Inference request failed');
-
-        if (data.base_comparison) {
-          resultBody.appendChild(renderPanel(data.base_comparison.model, data.base_comparison));
+        if (!res.ok || !res.body) {
+          throw new Error(`HTTP ${res.status} starting stream`);
         }
-        resultBody.appendChild(renderPanel(data.model, data));
-        const lvl = data.parsed ? data.parsed.triage_level : 'raw output';
-        liveStatus.textContent = `Assessment complete: ${lvl}`;
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let finalAdapted = null;
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          let sepIdx;
+          while ((sepIdx = buffer.indexOf('\n\n')) !== -1) {
+            const rawEvt = buffer.slice(0, sepIdx);
+            buffer = buffer.slice(sepIdx + 2);
+            let evtName = 'message';
+            let evtData = '';
+            for (const line of rawEvt.split('\n')) {
+              if (line.startsWith('event:')) evtName = line.slice(6).trim();
+              else if (line.startsWith('data:')) evtData += line.slice(5).trim();
+            }
+            if (!evtData) continue;
+            const payload = JSON.parse(evtData);
+
+            if (evtName === 'status') {
+              announceStatus(payload.message || 'Running...');
+              if (payload.phase === 'generating') {
+                streamBox.hidden = false;
+                streamLabel.textContent = payload.message || 'Live Token Stream';
+                streamTokens.textContent = '';
+              }
+            } else if (evtName === 'chunk') {
+              streamBox.hidden = false;
+              streamTokens.textContent += payload.text;
+              streamBox.scrollTop = streamBox.scrollHeight;
+            } else if (evtName === 'panel') {
+              skeletonEl.hidden = true;
+              const p = payload.payload;
+              if (payload.slot === 'adapted') finalAdapted = p;
+              resultBody.appendChild(renderPanel(p.model, p));
+            } else if (evtName === 'done') {
+              streamBox.hidden = true;
+              const lvl = finalAdapted && finalAdapted.parsed ? finalAdapted.parsed.triage_level : 'complete';
+              const tag = payload.cached ? ' (from cache)' : '';
+              announceStatus(`Assessment complete: ${lvl}${tag}`);
+              pollHealth();
+            } else if (evtName === 'error') {
+              throw new Error(payload.detail || 'Streaming inference failed');
+            }
+          }
+        }
       } catch (err) {
-        liveStatus.textContent = '';
-        const p = document.createElement('p');
-        p.className = 'error-msg';
-        p.textContent = err.message;
-        resultBody.appendChild(p);
+        if (err.name !== 'AbortError') {
+          announceStatus('');
+          const p = document.createElement('p');
+          p.className = 'error-msg';
+          p.textContent = err.message;
+          resultBody.appendChild(p);
+        }
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Run Local Triage';
+        clearInterval(timerHandle);
+        setLoadingState(false);
+        activeController = null;
       }
     });
+
+    updateBudgetHint();
   </script>
 </body>
 </html>
