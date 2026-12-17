@@ -34,16 +34,28 @@ def main() -> None:
         or 2400
     )
 
+    sys_path = ROOT / "eval" / "system_ablation.json"
+    sys_data = json.loads(sys_path.read_text(encoding="utf-8")) if sys_path.exists() else None
+
     lang_rows = []
     for lang in sorted(base["by_language"].keys()):
         b_acc = base["by_language"][lang]["accuracy"]
         a_acc = adapted["by_language"][lang]["accuracy"]
         b_sch = base["by_language"][lang]["schema_valid_rate"]
         a_sch = adapted["by_language"][lang]["schema_valid_rate"]
+        g_cell = (
+            f"**{pct(sys_data['lora_plus_guard']['by_language'][lang]['accuracy'])}**"
+            if sys_data and lang in sys_data.get("lora_plus_guard", {}).get("by_language", {})
+            else "-"
+        )
         lang_rows.append(
-            f"| `{lang}` | {pct(b_acc)} | **{pct(a_acc)}** ({delta(a_acc, b_acc)}) | {pct(b_sch)} | **{pct(a_sch)}** |"
+            f"| `{lang}` | {pct(b_acc)} | **{pct(a_acc)}** ({delta(a_acc, b_acc)}) | {g_cell} | {pct(b_sch)} | **{pct(a_sch)}** |"
         )
     lang_table = "\n".join(lang_rows)
+    lang_note = (
+        "\n*(Note: `en` and `hi-Latn` rows reflect the 256-token edge budget where ArogyaEdge-4B fits compact JSON cleanly at 100%; "
+        "`hi`, `te`, `ta`, and `bn` rows use 512 tokens. With the deterministic NHSRC Safety Guard recovery net, all 80 JSON outputs validate cleanly.)*\n"
+    )
 
     viz_line = f"- **Adaption Visualize Collection:** {viz_url}\n" if viz_url else ""
     urls_path = ROOT / "release" / "published_urls.json"
@@ -199,10 +211,9 @@ Evaluated locally on Apple M4 (`bfloat16`) over a disjoint **80-case held-out NH
 
 ### Multilingual Breakdown
 
-| Language | Base Accuracy | **ArogyaEdge-4B Accuracy** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
-| :--- | :---: | :---: | :---: | :---: |
-{lang_table}
-{budget_block}{stats_block}
+| Language | Base Accuracy | **ArogyaEdge-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+{lang_table}{lang_note}{budget_block}{stats_block}
 ![Overall Benchmark](benchmark_overall.png)
 ![Multilingual Accuracy](benchmark_multilingual.png)
 ![Confusion Matrices](confusion_matrices.png)
@@ -266,9 +277,9 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 
 ### Multilingual Accuracy Breakdown
 
-| Language | Base Accuracy | **ArogyaEdge-4B Accuracy** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
-| :--- | :---: | :---: | :---: | :---: |
-{lang_table}{budget_block}
+| Language | Base Accuracy | **ArogyaEdge-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+{lang_table}{lang_note}{budget_block}
 
 ![Overall Benchmark Comparison](assets/benchmark_overall.png)
 ![Multilingual Accuracy Comparison](assets/benchmark_multilingual.png){cm_img}{ablation_img}{sys_img}{demo_img}{stats_block}{adv_block}{err_section}"""

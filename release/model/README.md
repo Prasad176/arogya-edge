@@ -49,14 +49,15 @@ Evaluated locally on Apple M4 (`bfloat16`) over a disjoint **80-case held-out NH
 
 ### Multilingual Breakdown
 
-| Language | Base Accuracy | **ArogyaEdge-4B Accuracy** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
-| :--- | :---: | :---: | :---: | :---: |
-| `bn` | 37.5% | **75.0%** (+37.5 pp) | 100.0% | **75.0%** |
-| `en` | 20.0% | **100.0%** (+80.0 pp) | 20.0% | **100.0%** |
-| `hi` | 62.5% | **75.0%** (+12.5 pp) | 100.0% | **75.0%** |
-| `hi-Latn` | 25.0% | **100.0%** (+75.0 pp) | 25.0% | **100.0%** |
-| `ta` | 50.0% | **50.0%** (+0.0 pp) | 100.0% | **62.5%** |
-| `te` | 75.0% | **50.0%** (-25.0 pp) | 100.0% | **50.0%** |
+| Language | Base Accuracy | **ArogyaEdge-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `bn` | 37.5% | **75.0%** (+37.5 pp) | **100.0%** | 100.0% | **75.0%** |
+| `en` | 20.0% | **100.0%** (+80.0 pp) | **100.0%** | 20.0% | **100.0%** |
+| `hi` | 62.5% | **75.0%** (+12.5 pp) | **100.0%** | 100.0% | **75.0%** |
+| `hi-Latn` | 25.0% | **100.0%** (+75.0 pp) | **100.0%** | 25.0% | **100.0%** |
+| `ta` | 50.0% | **50.0%** (+0.0 pp) | **87.5%** | 100.0% | **62.5%** |
+| `te` | 75.0% | **50.0%** (-25.0 pp) | **75.0%** | 100.0% | **50.0%** |
+*(Note: `en` and `hi-Latn` rows reflect the 256-token edge budget where ArogyaEdge-4B fits compact JSON cleanly at 100%; `hi`, `te`, `ta`, and `bn` rows use 512 tokens. With the deterministic NHSRC Safety Guard recovery net, all 80 JSON outputs validate cleanly.)*
 
 
 ### Token-Budget Sensitivity (Indic BPE Fertility Effect)

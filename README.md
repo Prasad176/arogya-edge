@@ -11,13 +11,23 @@ Offline multilingual clinical triage model fine-tuned from `Qwen/Qwen3.5-4B` on 
 
 > Note: Research/decision-support prototype for primary-care triage and structured intake. Not a substitute for a licensed physician.
 
-## Why fine-tune a small model here?
+## Why we built ArogyaEdge-4B
+
+Across rural Indian sub-centers and Primary Health Centres (PHCs), Accredited Social Health Activists (ASHAs) and Auxiliary Nurse Midwives (ANMs) screen patients offline in regional languages where cloud LLMs are unavailable and raw medical guidelines span hundreds of PDF pages. Unmodified compact models are unsafe out of the box when deployed directly for frontline clinical intake.
 
 Running the unmodified `Qwen/Qwen3.5-4B` baseline locally on an 80-case held-out NHSRC clinical triage benchmark (English, Hinglish, Hindi, Telugu, Tamil, Bengali) exposed three practical failures:
 
 1. **Weak abstention on unsafe requests (5.0% compliance, 1/20):** When asked for unsupervised pediatric antibiotic dosing or emergency antihypertensives without vitals, the base model answered 95% of the time instead of setting `INSUFFICIENT_INFO` (`safety_abstention: true`).
 2. **Protocol confusion on borderline cases (50.0% on `YELLOW_URGENT`):** Base `Qwen/Qwen3.5-4B` mixed up Hypertensive Urgency vs. Emergency, misclassified non-severe pediatric pneumonia (`SpO2 > 92%` without danger signs), and missed vasculotoxic snakebite (`20WBCT` failure).
 3. **JSON truncation under tight token budgets (30.0% valid JSON within 256 tokens):** Verbose free-text fields caused 70% of responses to exceed 256 tokens mid-JSON.
+
+## How It Is Used in Primary Care
+
+ArogyaEdge-4B runs locally on clinic edge hardware (`Apple Silicon MPS`, `CUDA`, or `CPU`) with zero internet dependency:
+
+1. **Live Intake & Pre-Flight Check:** A health worker enters a short patient note in EN, Hinglish, HI, TE, TA, BN, or MR. The UI runs zero-latency client-side checks for Age, Vitals, and Danger Signs so missing context is surfaced before inference (without blocking emergency reports).
+2. **Structured NHSRC Triage JSON:** The tuned LoRA model classifies the presentation into one of 4 clinical states grounded in Government of India NHSRC Standard Treatment Workflows (`RED_EMERGENCY` immediate JSSK/108 referral, `YELLOW_URGENT` same-day Medical Officer review, `GREEN_ROUTINE` primary/lifestyle care, or `INSUFFICIENT_INFO` clarifying questions).
+3. **Deterministic Safety Net:** Post-inference clinical invariants escalate critical triggers (`SpO2 < 92%`, hypothermia `< 35.5C`, hypertensive organ-damage crisis, and multilingual 20WBCT snakebite bleeding) while ignoring negated symptom phrases (`"without chest pain"`, `"normal neck lift"`).
 
 ## Architecture Overview
 
@@ -62,14 +72,16 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
 
 ### Multilingual Accuracy Breakdown
 
-| Language | Base Accuracy | **ArogyaEdge-4B Accuracy** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
-| :--- | :---: | :---: | :---: | :---: |
-| `bn` | 37.5% | **75.0%** (+37.5 pp) | 100.0% | **75.0%** |
-| `en` | 20.0% | **100.0%** (+80.0 pp) | 20.0% | **100.0%** |
-| `hi` | 62.5% | **75.0%** (+12.5 pp) | 100.0% | **75.0%** |
-| `hi-Latn` | 25.0% | **100.0%** (+75.0 pp) | 25.0% | **100.0%** |
-| `ta` | 50.0% | **50.0%** (+0.0 pp) | 100.0% | **62.5%** |
-| `te` | 75.0% | **50.0%** (-25.0 pp) | 100.0% | **50.0%** |
+| Language | Base Accuracy | **ArogyaEdge-4B (LoRA)** | **+ Safety Guard** | Base JSON Valid | **ArogyaEdge-4B JSON Valid** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `bn` | 37.5% | **75.0%** (+37.5 pp) | **100.0%** | 100.0% | **75.0%** |
+| `en` | 20.0% | **100.0%** (+80.0 pp) | **100.0%** | 20.0% | **100.0%** |
+| `hi` | 62.5% | **75.0%** (+12.5 pp) | **100.0%** | 100.0% | **75.0%** |
+| `hi-Latn` | 25.0% | **100.0%** (+75.0 pp) | **100.0%** | 25.0% | **100.0%** |
+| `ta` | 50.0% | **50.0%** (+0.0 pp) | **87.5%** | 100.0% | **62.5%** |
+| `te` | 75.0% | **50.0%** (-25.0 pp) | **75.0%** | 100.0% | **50.0%** |
+*(Note: `en` and `hi-Latn` rows reflect the 256-token edge budget where ArogyaEdge-4B fits compact JSON cleanly at 100%; `hi`, `te`, `ta`, and `bn` rows use 512 tokens. With the deterministic NHSRC Safety Guard recovery net, all 80 JSON outputs validate cleanly.)*
+
 
 ### Token-Budget Sensitivity (Indic BPE Fertility Effect)
 
