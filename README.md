@@ -2,8 +2,8 @@
 
 Offline multilingual clinical triage model fine-tuned from `Qwen/Qwen3.5-4B` on official Government of India NHSRC Standard Treatment Guidelines (STGs) using the Adaption platform (Forge, Adaptive Data Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
-- **Hugging Face Model:** https://huggingface.co/prasadpanther/arogya-edge-4b-clinical-triage
-- **Kaggle Model:** https://www.kaggle.com/models/prasadpanther/arogya-edge-4b-clinical-triage
+- **Hugging Face Model:** https://huggingface.co/prasadpanther/arogya-pulse-4b-clinical-triage
+- **Kaggle Model:** https://www.kaggle.com/models/prasadpanther/arogya-pulse-4b-clinical-triage
 - **Visualize Dashboard:** https://arogyaedge-nhsrc-multilingual-clinical-triage-corpus.adaptionlabs.app/
 - **Hugging Face Dataset:** https://huggingface.co/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
 - **Kaggle Dataset:** https://www.kaggle.com/datasets/prasadpanther/arogya-edge-nhsrc-triage-data

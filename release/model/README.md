@@ -27,7 +27,7 @@ Domain-adapted 4B LoRA model built on `Qwen/Qwen3.5-4B` for offline primary-care
 - **GitHub Repository:** https://github.com/Prasad176/arogya-edge
 - **Hugging Face Dataset:** https://huggingface.co/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
 - **Kaggle Dataset:** https://www.kaggle.com/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
-- **Hugging Face Model:** https://huggingface.co/prasadpanther/arogya-edge-4b-clinical-triage
+- **Hugging Face Model:** https://huggingface.co/prasadpanther/arogya-pulse-4b-clinical-triage
 - **Kaggle Model:** https://www.kaggle.com/models/prasadpanther/arogya-edge-4b-clinical-triage
 - **Adaption Visualize Dashboard:** https://arogyaedge-nhsrc-multilingual-clinical-triage-corpus.adaptionlabs.app/
 
@@ -134,7 +134,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 base_id = "Qwen/Qwen3.5-4B"
-adapter_id = "prasadpanther/arogya-edge-4b-clinical-triage"
+adapter_id = "prasadpanther/arogya-pulse-4b-clinical-triage"
 
 tokenizer = AutoTokenizer.from_pretrained(base_id, trust_remote_code=True)
 model = AutoModelForCausalLM.from_pretrained(base_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
