@@ -1,0 +1,19 @@
+{
+  "seed_id": "3da3b080-3f22-43cf-aa98-d26072f5d0bf",
+  "pdf_id": "01963055-877d-493a-b099-b25c521d1e57",
+  "forge_quote": {
+    "available_credits": 1000.0,
+    "extraction_cost": 20.0,
+    "total_pages": 20.0,
+    "total_documents": 1.0,
+    "completed_documents": 1.0,
+    "is_final": true,
+    "insufficient_credits": null,
+    "availableCredits": 1000,
+    "extractionCost": 20,
+    "totalPages": 20,
+    "totalDocuments": 1,
+    "completedDocuments": 1,
+    "isFinal": true
+  }
+}

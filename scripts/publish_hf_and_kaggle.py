@@ -1,0 +1,165 @@
+"""Publish ArogyaEdge open-weight LoRA model and curated multilingual NHSRC dataset to Hugging Face and Kaggle."""
+import argparse
+import json
+import os
+import shutil
+from pathlib import Path
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+os.environ["HF_HUB_DISABLE_XET"] = "1"
+if os.environ.get("KAGGLE_KEY", "").startswith("KGAT_") and not os.environ.get("KAGGLE_API_TOKEN"):
+    os.environ["KAGGLE_API_TOKEN"] = os.environ["KAGGLE_KEY"]
+
+from huggingface_hub import HfApi
+from kaggle.api.kaggle_api_extended import KaggleApi
+
+MODEL_SLUG = "arogya-edge-4b-clinical-triage"
+DATASET_SLUG = "arogya-edge-nhsrc-triage-data"
+
+
+def publish_huggingface_dataset(hf_token: str, dataset_dir: Path) -> str:
+    api = HfApi(token=hf_token)
+    user = api.whoami()["name"]
+    ds_repo = f"{user}/{DATASET_SLUG}"
+    print(f"Publishing Hugging Face Dataset: {ds_repo}")
+    api.create_repo(repo_id=ds_repo, repo_type="dataset", exist_ok=True, private=False)
+    api.upload_folder(
+        folder_path=str(dataset_dir),
+        repo_id=ds_repo,
+        repo_type="dataset",
+        commit_message="Upload ArogyaEdge NHSRC multilingual clinical triage dataset & benchmark",
+    )
+    return f"https://huggingface.co/datasets/{ds_repo}"
+
+
+def publish_huggingface_model(hf_token: str, model_dir: Path) -> str:
+    api = HfApi(token=hf_token)
+    user = api.whoami()["name"]
+    model_repo = f"{user}/{MODEL_SLUG}"
+    print(f"Publishing Hugging Face Model: {model_repo}")
+    api.create_repo(repo_id=model_repo, repo_type="model", exist_ok=True, private=False)
+    api.upload_folder(
+        folder_path=str(model_dir),
+        repo_id=model_repo,
+        repo_type="model",
+        commit_message="Upload ArogyaEdge-4B LoRA open weights, evaluation results, and model card",
+    )
+    return f"https://huggingface.co/{model_repo}"
+
+
+def publish_kaggle_dataset(dataset_dir: Path) -> str:
+    k = KaggleApi()
+    k.authenticate()
+    owner = os.environ["KAGGLE_USERNAME"]
+
+    ds_stage = ROOT / "release" / "kaggle_dataset_stage"
+    shutil.rmtree(ds_stage, ignore_errors=True)
+    shutil.copytree(dataset_dir, ds_stage)
+    ds_meta = {
+        "title": "ArogyaEdge NHSRC Clinical Triage Data",
+        "id": f"{owner}/{DATASET_SLUG}",
+        "licenses": [{"name": "CC-BY-SA-4.0"}],
+    }
+    (ds_stage / "dataset-metadata.json").write_text(json.dumps(ds_meta, indent=2), encoding="utf-8")
+    print(f"Publishing Kaggle Dataset: {owner}/{DATASET_SLUG}")
+    try:
+        k.dataset_create_new(str(ds_stage), public=True, quiet=False, convert_to_csv=False, dir_mode="zip")
+    except Exception as e:
+        print("dataset_create_new note (trying version update):", e)
+        k.dataset_create_version(
+            str(ds_stage),
+            version_notes="Updated ArogyaEdge NHSRC dataset and held-out benchmark",
+            quiet=False,
+            convert_to_csv=False,
+            dir_mode="zip",
+        )
+    return f"https://www.kaggle.com/datasets/{owner}/{DATASET_SLUG}"
+
+
+def publish_kaggle_model(model_dir: Path, model_card_md: str) -> str:
+    k = KaggleApi()
+    k.authenticate()
+    owner = os.environ["KAGGLE_USERNAME"]
+
+    mdl_meta_dir = ROOT / "release" / "kaggle_model_meta"
+    shutil.rmtree(mdl_meta_dir, ignore_errors=True)
+    mdl_meta_dir.mkdir(parents=True, exist_ok=True)
+    model_meta = {
+        "ownerSlug": owner,
+        "title": "ArogyaEdge-4B Multilingual Clinical Triage",
+        "slug": MODEL_SLUG,
+        "subtitle": "Offline Qwen3.5-4B LoRA tuned on NHSRC India guidelines via Adaption Forge, Blueprint, Expand & AutoScientist",
+        "isPrivate": False,
+        "description": model_card_md,
+        "publishTime": "",
+        "provenanceSources": "NHSRC India Standard Treatment Guidelines (qps.nhsrcindia.org), Qwen/Qwen3.5-4B",
+    }
+    (mdl_meta_dir / "model-metadata.json").write_text(json.dumps(model_meta, indent=2), encoding="utf-8")
+    print(f"Creating Kaggle Model: {owner}/{MODEL_SLUG}")
+    try:
+        k.model_create_new(str(mdl_meta_dir))
+    except Exception as e:
+        print("model_create_new note (may already exist):", e)
+
+    inst_stage = ROOT / "release" / "kaggle_instance_stage"
+    shutil.rmtree(inst_stage, ignore_errors=True)
+    shutil.copytree(model_dir, inst_stage)
+    inst_meta = {
+        "ownerSlug": owner,
+        "modelSlug": MODEL_SLUG,
+        "instanceSlug": "qwen3.5-4b-lora",
+        "framework": "transformers",
+        "overview": "LoRA adapter weights for Qwen/Qwen3.5-4B trained via Adaption Tiny AutoScientist on NHSRC India clinical triage workflows across 6 Indian languages.",
+        "usage": model_card_md,
+        "licenseName": "Apache 2.0",
+        "fineTunable": True,
+        "trainingData": [f"{owner}/{DATASET_SLUG}"],
+        "modelInstanceType": "Unspecified",
+        "baseModelInstanceId": 0,
+        "externalBaseModelUrl": "https://huggingface.co/Qwen/Qwen3.5-4B",
+    }
+    (inst_stage / "model-instance-metadata.json").write_text(json.dumps(inst_meta, indent=2), encoding="utf-8")
+    print(f"Publishing Kaggle Model Instance: {owner}/{MODEL_SLUG}/transformers/qwen3.5-4b-lora")
+    try:
+        k.model_instance_create(str(inst_stage), quiet=False, dir_mode="zip")
+    except Exception as e:
+        print("model_instance_create note (trying new version):", e)
+        k.model_instance_version_create(
+            f"{owner}/{MODEL_SLUG}/transformers/qwen3.5-4b-lora",
+            str(inst_stage),
+            version_notes="Updated ArogyaEdge-4B AutoScientist LoRA weights and benchmark results",
+            quiet=False,
+            dir_mode="zip",
+        )
+    return f"https://www.kaggle.com/models/{owner}/{MODEL_SLUG}"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset-only", action="store_true")
+    ap.add_argument("--model-only", action="store_true")
+    args = ap.parse_args()
+
+    model_dir = ROOT / "release" / "model"
+    dataset_dir = ROOT / "release" / "dataset"
+    urls_path = ROOT / "release" / "published_urls.json"
+    out = json.loads(urls_path.read_text()) if urls_path.exists() else {}
+
+    if not args.model_only:
+        out["hf_dataset_url"] = publish_huggingface_dataset(os.environ["HF_TOKEN"], dataset_dir)
+        out["kaggle_dataset_url"] = publish_kaggle_dataset(dataset_dir)
+
+    if not args.dataset_only:
+        model_card = (model_dir / "README.md").read_text(encoding="utf-8")
+        out["hf_model_url"] = publish_huggingface_model(os.environ["HF_TOKEN"], model_dir)
+        out["kaggle_model_url"] = publish_kaggle_model(model_dir, model_card)
+
+    urls_path.write_text(json.dumps(out, indent=2))
+    print("\n=== PUBLISHED URLS ===")
+    print(json.dumps(out, indent=2))
+
+
+if __name__ == "__main__":
+    main()

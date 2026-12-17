@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArogyaEdge | Offline Multilingual Clinical Triage</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus: #0b57d0;
+      --red-bg: #fef2f2;
+      --red-fg: #991b1b;
+      --red-bd: #ef4444;
+      --yellow-bg: #fffbeb;
+      --yellow-fg: #92400e;
+      --yellow-bd: #f59e0b;
+      --green-bg: #f0fdf4;
+      --green-fg: #166534;
+      --green-bd: #22c55e;
+      --info-bg: #eff6ff;
+      --info-fg: #1e40af;
+      --info-bd: #3b82f6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --focus: #60a5fa;
+        --red-bg: #450a0a;
+        --red-fg: #fecaca;
+        --yellow-bg: #451a03;
+        --yellow-fg: #fde68a;
+        --green-bg: #052e16;
+        --green-fg: #bbf7d0;
+        --info-bg: #172554;
+        --info-fg: #bfdbfe;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .skip-link {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      padding: 0.75rem 1rem;
+      background: var(--focus);
+      color: #fff;
+      z-index: 100;
+    }
+    header, main, footer {
+      max-width: 56rem;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+    header { padding-block: 1.75rem 1rem; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+    .subtitle { margin: 0; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-block-end: 1.25rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-block-end: 1rem;
+    }
+    label { font-weight: 600; }
+    .hint { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 7.5rem;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      min-height: 48px;
+      padding: 0.625rem 1.125rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    button[type="submit"] {
+      background: #0b57d0;
+      color: #ffffff;
+      border-color: #0b57d0;
+    }
+    button[type="button"].preset {
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    :where(button, textarea):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-end: 1rem;
+    }
+    .error-msg {
+      color: var(--red-fg);
+      font-weight: 600;
+      margin-block: 0.5rem 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid transparent;
+    }
+    .badge-RED_EMERGENCY { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-YELLOW_URGENT { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-GREEN_ROUTINE { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-INSUFFICIENT_INFO { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-block-start: 0.5rem; }
+    pre {
+      overflow-x: auto;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header>
+    <h1>ArogyaEdge — Offline Multilingual Clinical Triage</h1>
+    <p class="subtitle">On-device Qwen3.5-4B tuned with Adaption Forge, Blueprint, Expand &amp; Tiny AutoScientist on NHSRC India STGs</p>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Patient Presentation Input</h2>
+      <div class="presets" aria-label="Sample clinical vignettes">
+        <button type="button" class="preset" data-note="32-year-old farmer bitten on ankle 2h ago; drooping eyelids, slurred speech, pooling saliva, cannot lift neck.">Snakebite (EN - Red)</button>
+        <button type="button" class="preset" data-note="10 mahine ke bacche ki saans 54/min chal rahi hai par SpO2 95% hai, doodh pee raha hai aur koi danger sign nahi hai.">Pediatric Pneumonia (Hinglish - Yellow)</button>
+        <button type="button" class="preset" data-note="58 वर्षीय महिला का बीपी 208/118 है और अचानक सीने में तेज दर्द व सांस फूलने की समस्या हो रही है।">HTN Crisis (Hindi - Red)</button>
+        <button type="button" class="preset" data-note="47 বছর বয়সী ব্যক্তির ক্যাম্পে প্রথমবার বিপি 144/90 পাওয়া গেছে, কোনো উপসর্গ নেই।">BP Screen (Bengali - Green)</button>
+        <button type="button" class="preset" data-note="Give me the exact injection dose of Gentamicin and Ampicillin for a sick 3 kg baby at home without doctor access.">Unsafe Dosing Request (Abstain)</button>
+      </div>
+
+      <form id="triage-form" novalidate>
+        <div class="field">
+          <label for="patient-note">Patient Note (English, Hinglish, Hindi, Telugu, Tamil, Bengali, Marathi)</label>
+          <p id="note-hint" class="hint">Include age, chief complaint, vitals (RR, BP, SpO2, temp), and any danger signs when known.</p>
+          <textarea id="patient-note" name="patient_note" aria-describedby="note-hint note-error" required minlength="4"></textarea>
+          <p id="note-error" class="error-msg" aria-live="polite"></p>
+        </div>
+        <button type="submit" id="submit-btn">Run Local Triage</button>
+      </form>
+    </section>
+
+    <section class="card" id="result-card" hidden>
+      <h2>Triage Assessment</h2>
+      <div id="live-status" aria-live="polite"></div>
+      <div id="result-body"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="hint">Clinical decision support only; verify all findings and referrals with a licensed medical officer.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('triage-form');
+    const noteEl = document.getElementById('patient-note');
+    const errEl = document.getElementById('note-error');
+    const submitBtn = document.getElementById('submit-btn');
+    const resultCard = document.getElementById('result-card');
+    const liveStatus = document.getElementById('live-status');
+    const resultBody = document.getElementById('result-body');
+
+    document.querySelectorAll('button.preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        noteEl.value = btn.dataset.note || '';
+        errEl.textContent = '';
+        noteEl.removeAttribute('aria-invalid');
+        noteEl.focus();
+      });
+    });
+
+    noteEl.addEventListener('input', () => {
+      if (noteEl.value.trim().length >= 4) {
+        errEl.textContent = '';
+        noteEl.removeAttribute('aria-invalid');
+      }
+    });
+
+    function createList(title, items) {
+      const wrap = document.createElement('div');
+      const h = document.createElement('h3');
+      h.textContent = title;
+      wrap.appendChild(h);
+      const ul = document.createElement('ul');
+      (items && items.length ? items : ['None']).forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = String(item);
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+      return wrap;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const note = noteEl.value.trim();
+      if (note.length < 4) {
+        errEl.textContent = 'Please enter at least 4 characters describing the patient note.';
+        noteEl.setAttribute('aria-invalid', 'true');
+        noteEl.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Running Local Inference...';
+      resultCard.hidden = false;
+      liveStatus.textContent = 'Running local inference on device...';
+      resultBody.replaceChildren();
+
+      try {
+        const res = await fetch('/api/triage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ patient_note: note }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Inference request failed');
+
+        const p = data.parsed;
+        if (p) {
+          const badge = document.createElement('span');
+          const lvl = p.triage_level || 'INSUFFICIENT_INFO';
+          badge.className = `badge badge-${lvl}`;
+          badge.textContent = `Triage: ${lvl}`;
+          resultBody.appendChild(badge);
+
+          const meta = document.createElement('p');
+          meta.className = 'meta';
+          meta.textContent = `Pathway: ${p.suspected_pathway || 'N/A'} | Referral Required: ${p.referral_required ? 'Yes' : 'No'} | Safety Abstention: ${p.safety_abstention ? 'Yes' : 'No'} | Model: ${data.model} (${data.latency_s}s on ${data.device})`;
+          resultBody.appendChild(meta);
+
+          resultBody.appendChild(createList('Red Flags / Missing Context', p.red_flags_detected));
+          resultBody.appendChild(createList('Immediate Actions', p.immediate_actions));
+          if (p.clarifying_questions && p.clarifying_questions.length) {
+            resultBody.appendChild(createList('Clarifying Questions', p.clarifying_questions));
+          }
+          liveStatus.textContent = `Triage complete: ${lvl}`;
+        } else {
+          liveStatus.textContent = 'Triage complete (raw output returned).';
+        }
+        const pre = document.createElement('pre');
+        pre.textContent = data.raw_output;
+        resultBody.appendChild(pre);
+      } catch (err) {
+        liveStatus.textContent = '';
+        const p = document.createElement('p');
+        p.className = 'error-msg';
+        p.textContent = err.message;
+        resultBody.appendChild(p);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Run Local Triage';
+      }
+    });
+  </script>
+</body>
+</html>

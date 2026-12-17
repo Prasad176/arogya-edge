@@ -1,0 +1,30 @@
+{
+  "experiment_id": "548ecbb4-93dc-4b52-aaaf-18d5851ab5c8",
+  "create_response": {
+    "id": "548ecbb4-93dc-4b52-aaaf-18d5851ab5c8",
+    "dataset_id": "407fb10e-4803-4872-b0e1-b275732f028c",
+    "model": "Qwen/Qwen3.5-4B",
+    "status": "running",
+    "created_at": "2026-12-17 09:45:37.583000+00:00",
+    "completed_at": null,
+    "iterations_completed": 0.0,
+    "max_iterations": 2.0,
+    "target_win_rate": 0.85,
+    "best_win_rate": null,
+    "training_method": "instruction",
+    "alignment_dpo_fraction": null,
+    "best_hyperparams": null,
+    "column_mapping": {
+      "prompt": "original_prompt",
+      "completion": "original_completion",
+      "reasoning_trace": null,
+      "chosen": null,
+      "rejected": null
+    },
+    "warm_start": null,
+    "download_available": false,
+    "error": null,
+    "score_metric": "win_rate",
+    "best_accuracy": null
+  }
+}

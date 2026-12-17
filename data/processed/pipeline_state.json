@@ -1,0 +1,27 @@
+{
+  "seed_id": "3da3b080-3f22-43cf-aa98-d26072f5d0bf",
+  "pdf_id": "01963055-877d-493a-b099-b25c521d1e57",
+  "forge_preprocessed": true,
+  "forge_ready": true,
+  "forge_info": {
+    "dataset_id": "01963055-877d-493a-b099-b25c521d1e57",
+    "status": "awaiting_input",
+    "row_count": 20,
+    "progress": null,
+    "error_data": null
+  },
+  "seed_adapted_launched": true,
+  "adapted_dataset_id": "3248b49e-e7ba-4886-8462-f2120ec47c7f",
+  "seed_adapted_ready": true,
+  "adapted_info": {
+    "dataset_id": "3248b49e-e7ba-4886-8462-f2120ec47c7f",
+    "status": "succeeded",
+    "row_count": 400,
+    "progress": {
+      "percent": 100,
+      "processed_rows": 2400,
+      "total_rows": 400
+    },
+    "error_data": null
+  }
+}

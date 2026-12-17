@@ -1,0 +1,2288 @@
+enhanced_prompt,enhanced_completion,figure,footer,key_value,list_item,original_context,section_header,table,text,title
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+4.3.5 Selection of Antibiotic and when should it be modified?
+
+Explanatory notes
+
+possible. Cultures may be unnecessary for a mild infection in a patient who has not recently received antibiotic therapy.
+
+*Risk factors for true infection with Pseudomonas aeruginosa include Immunocompromised status, Chronic Kidney Disease, warm climate and frequent exposure of foot to water.
+
+**The local prevalence of MRSA (i.e., percentage of all S. aureus clinical isolates in that locale that are methicillin resistant) is high enough (perhaps 50% for a mild and 30% for a moderate soft tissue infection) that there is a reasonable probability of MRSA infection.
+
+
+
+- 4.3.5a. Do not treat clinically uninfected wounds with antibiotic therapy.
+
+- 4.3.5b. Prescribe antibiotic therapy for all infected wounds but caution that this is often insufficient unless combined with appropriate wound care.
+
+- 4.3.5 c. Base the route of therapy largely on infection severity. Prefer parenteral therapy for all severe, and some moderate DFIs, at least initially with a switch to oral agents when the patient is systemically well and culture results are available. Clinicians can probably use highly bioavailable oral antibiotics alone in most mild, and in many moderate infections and topical therapy for selected mild superficial infections.
+
+- 4.3.5d. Select an empiric antibiotic regimen on the basis of the severity of the infection and the likely etiologic agent (s):
+
+	a. For mild to moderate infections in patients who have not recently received antibiotic treatment, therapy just targeting aerobic gram- positive cocci (GPC) is sufficient
+
+	b. For most severe infections, start broad-spectrum empiric antibiotic therapy, pending culture results and antibiotic susceptibility data.
+
+	c. Empiric therapy directed at P. aeruginosa is usually unnecessary except for patients with risk factors* for true infection with this organism.
+
+	d. Consider providing empiric therapy directed against MRSA in a patient with a prior history of MRSA infection; when the local prevalence** of MRSA colonization or infection is high; or if the infection is clinically severe.
+
+","{
+  ""triage_level"": ""YELLOW_URGENT"",
+  ""suspected_pathway"": ""Moderate Diabetic Foot Infection (DFI) Management"",
+  ""red_flags_detected"": [
+    ""Clinical signs of infection requiring antibiotic therapy"",
+    ""Potential risk factors for Pseudomonas aeruginosa (Immunocompromised status, Chronic Kidney Disease, warm climate, water exposure)"",
+    ""Risk factors for MRSA (prior history, high local prevalence)"",
+    ""Risk of systemic spread requiring assessment for parenteral therapy""
+  ],
+  ""immediate_actions"": [
+    ""Assess clinical infection status; do not treat uninfected wounds with antibiotics"",
+    ""Prescribe antibiotic therapy combined with appropriate wound care"",
+    ""Determine infection severity to select route of therapy (oral vs. parenteral)"",
+    ""Select empiric antibiotic regimen based on severity and likely etiologic agents"",
+    ""Target aerobic gram-positive cocci for mild to moderate infections without recent antibiotic treatment"",
+    ""Consider broad-spectrum empiric therapy for severe infections""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""Is the wound clinically infected or uninfected?"",
+    ""What is the severity of the infection (mild, moderate, or severe)?"",
+    ""Has the patient recently received antibiotic therapy?"",
+    ""Are there risk factors for Pseudomonas (CKD, immunocompromised status, warm climate, water exposure)?"",
+    ""Is there a prior history of MRSA infection or high local prevalence?"",
+    ""Are culture results available to guide or modify therapy?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""This triage assistance is grounded in NHSRC India Standard Treatment Workflows. It does not replace professional clinical judgment. A licensed clinician must perform the final physical examination and prescribe medication.""
+}",,"Recommendations
+
+17",,"- 4.3.5a. Do not treat clinically uninfected wounds with antibiotic therapy.
+
+- 4.3.5b. Prescribe antibiotic therapy for all infected wounds but caution that this is often insufficient unless combined with appropriate wound care.
+
+- 4.3.5 c. Base the route of therapy largely on infection severity. Prefer parenteral therapy for all severe, and some moderate DFIs, at least initially with a switch to oral agents when the patient is systemically well and culture results are available. Clinicians can probably use highly bioavailable oral antibiotics alone in most mild, and in many moderate infections and topical therapy for selected mild superficial infections.
+
+- 4.3.5d. Select an empiric antibiotic regimen on the basis of the severity of the infection and the likely etiologic agent (s):
+
+	a. For mild to moderate infections in patients who have not recently received antibiotic treatment, therapy just targeting aerobic gram- positive cocci (GPC) is sufficient
+
+	b. For most severe infections, start broad-spectrum empiric antibiotic therapy, pending culture results and antibiotic susceptibility data.
+
+	c. Empiric therapy directed at P. aeruginosa is usually unnecessary except for patients with risk factors* for true infection with this organism.
+
+	d. Consider providing empiric therapy directed against MRSA in a patient with a prior history of MRSA infection; when the local prevalence** of MRSA colonization or infection is high; or if the infection is clinically severe.","
+
+4.3.5 Selection of Antibiotic and when should it be modified?
+
+Explanatory notes
+
+possible. Cultures may be unnecessary for a mild infection in a patient who has not recently received antibiotic therapy.
+
+*Risk factors for true infection with Pseudomonas aeruginosa include Immunocompromised status, Chronic Kidney Disease, warm climate and frequent exposure of foot to water.
+
+**The local prevalence of MRSA (i.e., percentage of all S. aureus clinical isolates in that locale that are methicillin resistant) is high enough (perhaps 50% for a mild and 30% for a moderate soft tissue infection) that there is a reasonable probability of MRSA infection.
+
+
+
+- 4.3.5a. Do not treat clinically uninfected wounds with antibiotic therapy.
+
+- 4.3.5b. Prescribe antibiotic therapy for all infected wounds but caution that this is often insufficient unless combined with appropriate wound care.
+
+- 4.3.5 c. Base the route of therapy largely on infection severity. Prefer parenteral therapy for all severe, and some moderate DFIs, at least initially with a switch to oral agents when the patient is systemically well and culture results are available. Clinicians can probably use highly bioavailable oral antibiotics alone in most mild, and in many moderate infections and topical therapy for selected mild superficial infections.
+
+- 4.3.5d. Select an empiric antibiotic regimen on the basis of the severity of the infection and the likely etiologic agent (s):
+
+	a. For mild to moderate infections in patients who have not recently received antibiotic treatment, therapy just targeting aerobic gram- positive cocci (GPC) is sufficient
+
+	b. For most severe infections, start broad-spectrum empiric antibiotic therapy, pending culture results and antibiotic susceptibility data.
+
+	c. Empiric therapy directed at P. aeruginosa is usually unnecessary except for patients with risk factors* for true infection with this organism.
+
+	d. Consider providing empiric therapy directed against MRSA in a patient with a prior history of MRSA infection; when the local prevalence** of MRSA colonization or infection is high; or if the infection is clinically severe.
+
+","4.3.5 Selection of Antibiotic and when should it be modified?
+
+Explanatory notes",,"possible. Cultures may be unnecessary for a mild infection in a patient who has not recently received antibiotic therapy.
+
+*Risk factors for true infection with Pseudomonas aeruginosa include Immunocompromised status, Chronic Kidney Disease, warm climate and frequent exposure of foot to water.
+
+**The local prevalence of MRSA (i.e., percentage of all S. aureus clinical isolates in that locale that are methicillin resistant) is high enough (perhaps 50% for a mild and 30% for a moderate soft tissue infection) that there is a reasonable probability of MRSA infection.",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+Quality Standard 4: Care of Patients with Neurotoxic Envenomation
+
+
+
+
+
+
+
+<b>1. Statement</b>: All snake bite patients presenting with neuromuscular symptoms are immediately admitted to ICU or referred to higher facility with ICU after AN Injection
+
+<b>2. Rationale</b>: Neuromuscular Snakebite cases presenting can not only be managed with Anti snake Venom therapy. They will require intensive monitoring and may requires assisted life support If health facility is having Intensive care unit with ventilators the patient should be immediately shifted ICU. Primary and secondary health care centers not having ICU should refer the patient in an advance life support ambulance to the higher center immediately after giving Atropine – Neostigmine injection.
+
+<b>3. Quality Measure</b>
+
+<b>3a. Structure</b>: Evidence of functional Intensive Care unit with facility of mechanical ventilators are available at District Hospitals and above level of facilities
+Evidence that emergency department of facilities are equipped with life saving equipment like Oxygen, Laryngoscope and Bag & Mask are available
+Evidence of life saving emergency drugs e.g. Atropine and Neostigmine are available in facility
+
+<b>3b. Process</b>: Proportion of neuromuscular snakebite cases referred to ICU/Higher facility out of total neuromuscular cases received
+<b>Numerator</b>- Total no of neuromuscular cases referred immediately (not more than 30 minutes ) of receiving the patients
+<b>Denominator</b>- Total no. of neuromuscular snakebite cases attended
+Proportion of neuromuscular snake bite cases given AN injection before refereeing to higher center
+<b>Numerator</b>- Total no. of cases AN (Atropine- Neostigmine) injection was administered before referring the patient
+<b>Denominator</b> – Total no. of neuromuscular snakebite cases attended
+
+<b>4. What Quality Measure means for each audience</b>:
+<b>Service Provider</b> – Ensure timely shifting / referral of cases requires intensive care. Ensure that AN injection is given before referral
+<b>Health Administrators/ QA Officials</b> – Insure that ICUs are functional at district and above level facilities with mechanical ventilators. Emergency drugs and referral transport is available.
+<b>Patient and Community</b> – Cooperate and support the care providers in arranging the ambulance and referral of patient.
+
+<b>5. Data Source</b>: Clinical Case records/ Bed Head Tickets of the sake bite cases
+Handover registers, Ambulance records","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Neurotoxic Snakebite Envenomation"",
+  ""red_flags_detected"": [
+    ""History of snake bite"",
+    ""Neuromuscular symptoms (e.g., drooping eyelids, difficulty swallowing)"",
+    ""Respiratory distress"",
+    ""Potential requirement for assisted life support"",
+    ""Need for intensive care monitoring""
+  ],
+  ""immediate_actions"": [
+    ""Administer Atropine-Neostigmine (AN) injection immediately"",
+    ""Arrange immediate referral to a higher facility with ICU via Advanced Life Support (ALS) ambulance within 30 minutes"",
+    ""Ensure airway support equipment (Oxygen, Laryngoscope, Bag & Mask) is available during transfer"",
+    ""Monitor vital signs continuously""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""When did the snake bite occur?"",
+    ""Is the patient experiencing drooping eyelids (ptosis) or difficulty swallowing?"",
+    ""Is there evidence of respiratory distress or muscle weakness?"",
+    ""Has any first aid or antivenom been administered already?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""Clinical triage based on NHSRC India Standard Treatment Workflows. This tool does not replace professional clinical judgment. Immediate emergency care is required.""
+}",,"Quality Standards for Management of Snakebite
+
+77","<b>1. Statement</b>: All snake bite patients presenting with neuromuscular symptoms are immediately admitted to ICU or referred to higher facility with ICU after AN Injection
+
+<b>2. Rationale</b>: Neuromuscular Snakebite cases presenting can not only be managed with Anti snake Venom therapy. They will require intensive monitoring and may requires assisted life support If health facility is having Intensive care unit with ventilators the patient should be immediately shifted ICU. Primary and secondary health care centers not having ICU should refer the patient in an advance life support ambulance to the higher center immediately after giving Atropine – Neostigmine injection.
+
+<b>3. Quality Measure</b>
+
+<b>3a. Structure</b>: Evidence of functional Intensive Care unit with facility of mechanical ventilators are available at District Hospitals and above level of facilities
+Evidence that emergency department of facilities are equipped with life saving equipment like Oxygen, Laryngoscope and Bag & Mask are available
+Evidence of life saving emergency drugs e.g. Atropine and Neostigmine are available in facility
+
+<b>3b. Process</b>: Proportion of neuromuscular snakebite cases referred to ICU/Higher facility out of total neuromuscular cases received
+<b>Numerator</b>- Total no of neuromuscular cases referred immediately (not more than 30 minutes ) of receiving the patients
+<b>Denominator</b>- Total no. of neuromuscular snakebite cases attended
+Proportion of neuromuscular snake bite cases given AN injection before refereeing to higher center
+<b>Numerator</b>- Total no. of cases AN (Atropine- Neostigmine) injection was administered before referring the patient
+<b>Denominator</b> – Total no. of neuromuscular snakebite cases attended
+
+<b>4. What Quality Measure means for each audience</b>:
+<b>Service Provider</b> – Ensure timely shifting / referral of cases requires intensive care. Ensure that AN injection is given before referral
+<b>Health Administrators/ QA Officials</b> – Insure that ICUs are functional at district and above level facilities with mechanical ventilators. Emergency drugs and referral transport is available.
+<b>Patient and Community</b> – Cooperate and support the care providers in arranging the ambulance and referral of patient.
+
+<b>5. Data Source</b>: Clinical Case records/ Bed Head Tickets of the sake bite cases
+Handover registers, Ambulance records",,"
+
+Quality Standard 4: Care of Patients with Neurotoxic Envenomation
+
+
+
+
+
+
+
+<b>1. Statement</b>: All snake bite patients presenting with neuromuscular symptoms are immediately admitted to ICU or referred to higher facility with ICU after AN Injection
+
+<b>2. Rationale</b>: Neuromuscular Snakebite cases presenting can not only be managed with Anti snake Venom therapy. They will require intensive monitoring and may requires assisted life support If health facility is having Intensive care unit with ventilators the patient should be immediately shifted ICU. Primary and secondary health care centers not having ICU should refer the patient in an advance life support ambulance to the higher center immediately after giving Atropine – Neostigmine injection.
+
+<b>3. Quality Measure</b>
+
+<b>3a. Structure</b>: Evidence of functional Intensive Care unit with facility of mechanical ventilators are available at District Hospitals and above level of facilities
+Evidence that emergency department of facilities are equipped with life saving equipment like Oxygen, Laryngoscope and Bag & Mask are available
+Evidence of life saving emergency drugs e.g. Atropine and Neostigmine are available in facility
+
+<b>3b. Process</b>: Proportion of neuromuscular snakebite cases referred to ICU/Higher facility out of total neuromuscular cases received
+<b>Numerator</b>- Total no of neuromuscular cases referred immediately (not more than 30 minutes ) of receiving the patients
+<b>Denominator</b>- Total no. of neuromuscular snakebite cases attended
+Proportion of neuromuscular snake bite cases given AN injection before refereeing to higher center
+<b>Numerator</b>- Total no. of cases AN (Atropine- Neostigmine) injection was administered before referring the patient
+<b>Denominator</b> – Total no. of neuromuscular snakebite cases attended
+
+<b>4. What Quality Measure means for each audience</b>:
+<b>Service Provider</b> – Ensure timely shifting / referral of cases requires intensive care. Ensure that AN injection is given before referral
+<b>Health Administrators/ QA Officials</b> – Insure that ICUs are functional at district and above level facilities with mechanical ventilators. Emergency drugs and referral transport is available.
+<b>Patient and Community</b> – Cooperate and support the care providers in arranging the ambulance and referral of patient.
+
+<b>5. Data Source</b>: Clinical Case records/ Bed Head Tickets of the sake bite cases
+Handover registers, Ambulance records",Quality Standard 4: Care of Patients with Neurotoxic Envenomation,,,
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+4.10 Hypertensive urgencies:
+
+
+
+
+
+- 4.9.5 In the case of acute left ventricular failure reduction of the elevated BP is indicated with a parenteral loop diuretic like frusemide in addition to vasodilators like nitroglycerine. In patients with acute coronary syndrome with severe hypertension, intravenous nitroglycerine may be used in association with intravenous beta-blockers like esmolol or labetalol.
+
+- 4.9.6 Patients with a hypertensive emergency should be examined for any clinical clues to the presence of secondary hypertension and be evaluated for the same.
+
+- 4.10.1 This refers to situations when severe hypertension (SBP > 180 mm, DBP> 110 mm) is not associated with any signs of acute or ongoing organ damage (cerebral, cardiac, renal, visual), and the patient is relatively asymptomatic except for a mild headache( none of the symptoms, signs referred to in the mnemonic 'ABCDEFG' in pathway on hypertensive crisis). Patients with severe hypertension should be assessed clinically and by laboratory investigations, and target organ damage should be excluded before hypertensive urgency is diagnosed.
+
+- 4.10.2 Hypertensive urgencies may occur in patients with chronic hypertension in a number of situations. This includes non-adherence to therapy, after sudden withdrawal of beta-blocker or clonidine therapy, after ingestion of large quantity of salt, or due to anxiety.
+
+- 4.10.3 There is no benefit from rapid reduction of BP in patients with severe but asymptomatic hypertension and the BP should be reduced over a period of hours and days.
+
+- 4.10.4 Nursing the patient in a quiet room and relief of anxiety may reduce BP to a certain extent.
+
+- 4.10.5 Negative recommendation: Do not attempt excessive, rapid and uncontrolled reduction of blood pressure in hypertensive urgencies, with intravenous drugs or oral or sublingual nifedipine. This aggressive reduction of BP in a patient with severe asymptomatic hypertension
+
+","{
+  ""triage_level"": ""YELLOW_URGENT"",
+  ""suspected_pathway"": ""Hypertensive Urgency (NHSRC 4.10)"",
+  ""red_flags_detected"": [
+    ""Severe Hypertension (SBP > 180 mmHg, DBP > 110 mmHg)""
+  ],
+  ""immediate_actions"": [
+    ""Nurse the patient in a quiet room and provide relief of anxiety"",
+    ""Assess clinically and via laboratory investigations to exclude target organ damage (cerebral, cardiac, renal, visual)"",
+    ""Plan for gradual blood pressure reduction over a period of hours and days"",
+    ""Do NOT attempt excessive, rapid, and uncontrolled reduction of blood pressure using IV drugs or oral/sublingual nifedipine""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Are you experiencing any symptoms from the mnemonic 'ABCDEFG' related to hypertensive crisis, such as chest pain, shortness of breath, or severe headache?"",
+    ""Have you noticed any sudden changes in vision or other signs of target organ damage?"",
+    ""Have you missed doses of your blood pressure medication or suddenly withdrawn beta-blocker or clonidine therapy?"",
+    ""Have you recently ingested a large quantity of salt or experienced significant stress?""
+  ],
+  ""referral_required"": false,
+  ""disclaimer"": ""ArogyaEdge triage based on NHSRC India Standard Treatment Workflows. This does not constitute medical advice. Clinical judgment is required to exclude organ damage before diagnosing hypertensive urgency.""
+}",,"Key Recommendations
+
+31",,"- 4.9.5 In the case of acute left ventricular failure reduction of the elevated BP is indicated with a parenteral loop diuretic like frusemide in addition to vasodilators like nitroglycerine. In patients with acute coronary syndrome with severe hypertension, intravenous nitroglycerine may be used in association with intravenous beta-blockers like esmolol or labetalol.
+
+- 4.9.6 Patients with a hypertensive emergency should be examined for any clinical clues to the presence of secondary hypertension and be evaluated for the same.
+
+- 4.10.1 This refers to situations when severe hypertension (SBP > 180 mm, DBP> 110 mm) is not associated with any signs of acute or ongoing organ damage (cerebral, cardiac, renal, visual), and the patient is relatively asymptomatic except for a mild headache( none of the symptoms, signs referred to in the mnemonic 'ABCDEFG' in pathway on hypertensive crisis). Patients with severe hypertension should be assessed clinically and by laboratory investigations, and target organ damage should be excluded before hypertensive urgency is diagnosed.
+
+- 4.10.2 Hypertensive urgencies may occur in patients with chronic hypertension in a number of situations. This includes non-adherence to therapy, after sudden withdrawal of beta-blocker or clonidine therapy, after ingestion of large quantity of salt, or due to anxiety.
+
+- 4.10.3 There is no benefit from rapid reduction of BP in patients with severe but asymptomatic hypertension and the BP should be reduced over a period of hours and days.
+
+- 4.10.4 Nursing the patient in a quiet room and relief of anxiety may reduce BP to a certain extent.
+
+- 4.10.5 Negative recommendation: Do not attempt excessive, rapid and uncontrolled reduction of blood pressure in hypertensive urgencies, with intravenous drugs or oral or sublingual nifedipine. This aggressive reduction of BP in a patient with severe asymptomatic hypertension","
+
+4.10 Hypertensive urgencies:
+
+
+
+
+
+- 4.9.5 In the case of acute left ventricular failure reduction of the elevated BP is indicated with a parenteral loop diuretic like frusemide in addition to vasodilators like nitroglycerine. In patients with acute coronary syndrome with severe hypertension, intravenous nitroglycerine may be used in association with intravenous beta-blockers like esmolol or labetalol.
+
+- 4.9.6 Patients with a hypertensive emergency should be examined for any clinical clues to the presence of secondary hypertension and be evaluated for the same.
+
+- 4.10.1 This refers to situations when severe hypertension (SBP > 180 mm, DBP> 110 mm) is not associated with any signs of acute or ongoing organ damage (cerebral, cardiac, renal, visual), and the patient is relatively asymptomatic except for a mild headache( none of the symptoms, signs referred to in the mnemonic 'ABCDEFG' in pathway on hypertensive crisis). Patients with severe hypertension should be assessed clinically and by laboratory investigations, and target organ damage should be excluded before hypertensive urgency is diagnosed.
+
+- 4.10.2 Hypertensive urgencies may occur in patients with chronic hypertension in a number of situations. This includes non-adherence to therapy, after sudden withdrawal of beta-blocker or clonidine therapy, after ingestion of large quantity of salt, or due to anxiety.
+
+- 4.10.3 There is no benefit from rapid reduction of BP in patients with severe but asymptomatic hypertension and the BP should be reduced over a period of hours and days.
+
+- 4.10.4 Nursing the patient in a quiet room and relief of anxiety may reduce BP to a certain extent.
+
+- 4.10.5 Negative recommendation: Do not attempt excessive, rapid and uncontrolled reduction of blood pressure in hypertensive urgencies, with intravenous drugs or oral or sublingual nifedipine. This aggressive reduction of BP in a patient with severe asymptomatic hypertension
+
+",4.10 Hypertensive urgencies:,,,
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+NOTE
+
+Table 7: Antibiotic therapy for pneumonia/sepsis in infants <2months
+
+ASSESSMENT AND TREATMENT OF CHILDREN BETWEEN
+2MONTHS-5YEARS
+
+i. At Community Level
+
+GENERAL DANGER SIGNS
+
+A blood culture and an X-ray chest should be obtained if feasible. Any findings suggestive of meningitis indicate the need for a cerebrospinal fluid examination. Blood sugar and calcium estimation may be required if convulsions occur. Decisions regarding choice of antibiotics can be made even when facilities for culture are not available particularly for babies born at home (Table 7). Hospital born babies may have infections with organisms peculiar to that setting and blood cultures are then more useful.
+
+* If concomitant meningitis is suspected the drugs should be given IV and Inj cefotaxime 50 mg IV 8 hourly is used instead of Ampicillin. The total duration of therapy in meningitis is 2-3 weeks.
+
+In case of suspected staphylococcal infection Injection Cloxacillin 50mg/kg 8hrly is to be added to the regime.
+
+<table><tr><th rowspan=""2"">Antibiotic</th><th rowspan=""2"">Each Dose
+(mg/kg/dose)</th><th colspan=""2"">Frequency</th><th rowspan=""2"">Route</th><th rowspan=""2"">Duration
+(Days)</th></tr><tr><td>&lt; 7 days age</td><td>&gt; 7 days age</td></tr><tr><td>Inj. Ampicillin*</td><td>50</td><td>12 hrly</td><td>8 hrly</td><td>IV, IM</td><td>7-10</td></tr><tr><td>And Inj. Gentamicin or</td><td>5</td><td>24 hrly</td><td>24 hrly</td><td>IV, IM</td><td>7-10</td></tr><tr><td>Inj. Amikacin</td><td>15</td><td>24 hrly</td><td>24 hrly</td><td>IV, IM</td><td>7-10</td></tr></table>
+
+• For all sick children, the community health worker should first check for general danger signs given in box below. Presence of any one of the general danger signs mandates quick assessment, pre-referral treatment and urgent referral to a hospital.
+
+a) Convulsions,
+
+	b) Not able to feed/drink,
+
+c) Lethargic/unconscious,
+
+	d) Vomiting everything
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Neonatal Sepsis/Pneumonia with General Danger Signs"",
+  ""red_flags_detected"": [
+    ""Convulsions"",
+    ""Lethargic/unconscious"",
+    ""Not able to feed/drink"",
+    ""Vomiting everything""
+  ],
+  ""immediate_actions"": [
+    ""Quick assessment and immediate stabilization"",
+    ""Pre-referral treatment as per NHSRC guidelines"",
+    ""Urgent referral to a hospital"",
+    ""Blood sugar and calcium estimation due to convulsions"",
+    ""Obtain blood culture and X-ray chest if feasible"",
+    ""Administer IV Cefotaxime 50mg/kg 8 hourly if meningitis is suspected""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Is the infant under 7 days or between 7 days and 2 months of age?"",
+    ""Was the baby born at home or in a hospital setting?"",
+    ""Are there findings suggestive of meningitis, such as a bulging fontanelle?"",
+    ""Is there a suspected staphylococcal infection?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""Based on NHSRC India Standard Treatment Workflows. Presence of general danger signs mandates urgent referral. This tool does not replace professional medical judgment.""
+}",,"8
+
+Management of Common Respiratory Infections in Children in India",,"• For all sick children, the community health worker should first check for general danger signs given in box below. Presence of any one of the general danger signs mandates quick assessment, pre-referral treatment and urgent referral to a hospital.
+
+a) Convulsions,
+
+	b) Not able to feed/drink,
+
+c) Lethargic/unconscious,
+
+	d) Vomiting everything","
+
+NOTE
+
+Table 7: Antibiotic therapy for pneumonia/sepsis in infants <2months
+
+ASSESSMENT AND TREATMENT OF CHILDREN BETWEEN
+2MONTHS-5YEARS
+
+i. At Community Level
+
+GENERAL DANGER SIGNS
+
+A blood culture and an X-ray chest should be obtained if feasible. Any findings suggestive of meningitis indicate the need for a cerebrospinal fluid examination. Blood sugar and calcium estimation may be required if convulsions occur. Decisions regarding choice of antibiotics can be made even when facilities for culture are not available particularly for babies born at home (Table 7). Hospital born babies may have infections with organisms peculiar to that setting and blood cultures are then more useful.
+
+* If concomitant meningitis is suspected the drugs should be given IV and Inj cefotaxime 50 mg IV 8 hourly is used instead of Ampicillin. The total duration of therapy in meningitis is 2-3 weeks.
+
+In case of suspected staphylococcal infection Injection Cloxacillin 50mg/kg 8hrly is to be added to the regime.
+
+<table><tr><th rowspan=""2"">Antibiotic</th><th rowspan=""2"">Each Dose
+(mg/kg/dose)</th><th colspan=""2"">Frequency</th><th rowspan=""2"">Route</th><th rowspan=""2"">Duration
+(Days)</th></tr><tr><td>&lt; 7 days age</td><td>&gt; 7 days age</td></tr><tr><td>Inj. Ampicillin*</td><td>50</td><td>12 hrly</td><td>8 hrly</td><td>IV, IM</td><td>7-10</td></tr><tr><td>And Inj. Gentamicin or</td><td>5</td><td>24 hrly</td><td>24 hrly</td><td>IV, IM</td><td>7-10</td></tr><tr><td>Inj. Amikacin</td><td>15</td><td>24 hrly</td><td>24 hrly</td><td>IV, IM</td><td>7-10</td></tr></table>
+
+• For all sick children, the community health worker should first check for general danger signs given in box below. Presence of any one of the general danger signs mandates quick assessment, pre-referral treatment and urgent referral to a hospital.
+
+a) Convulsions,
+
+	b) Not able to feed/drink,
+
+c) Lethargic/unconscious,
+
+	d) Vomiting everything
+
+","NOTE
+
+Table 7: Antibiotic therapy for pneumonia/sepsis in infants <2months
+
+ASSESSMENT AND TREATMENT OF CHILDREN BETWEEN
+2MONTHS-5YEARS
+
+i. At Community Level
+
+GENERAL DANGER SIGNS","<table><tr><th rowspan=""2"">Antibiotic</th><th rowspan=""2"">Each Dose
+(mg/kg/dose)</th><th colspan=""2"">Frequency</th><th rowspan=""2"">Route</th><th rowspan=""2"">Duration
+(Days)</th></tr><tr><td>&lt; 7 days age</td><td>&gt; 7 days age</td></tr><tr><td>Inj. Ampicillin*</td><td>50</td><td>12 hrly</td><td>8 hrly</td><td>IV, IM</td><td>7-10</td></tr><tr><td>And Inj. Gentamicin or</td><td>5</td><td>24 hrly</td><td>24 hrly</td><td>IV, IM</td><td>7-10</td></tr><tr><td>Inj. Amikacin</td><td>15</td><td>24 hrly</td><td>24 hrly</td><td>IV, IM</td><td>7-10</td></tr></table>","A blood culture and an X-ray chest should be obtained if feasible. Any findings suggestive of meningitis indicate the need for a cerebrospinal fluid examination. Blood sugar and calcium estimation may be required if convulsions occur. Decisions regarding choice of antibiotics can be made even when facilities for culture are not available particularly for babies born at home (Table 7). Hospital born babies may have infections with organisms peculiar to that setting and blood cultures are then more useful.
+
+* If concomitant meningitis is suspected the drugs should be given IV and Inj cefotaxime 50 mg IV 8 hourly is used instead of Ampicillin. The total duration of therapy in meningitis is 2-3 weeks.
+
+In case of suspected staphylococcal infection Injection Cloxacillin 50mg/kg 8hrly is to be added to the regime.",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+CLINICAL PATHWAY OF
+MANAGEMENT OF ALCOHOL
+DEPENDENCE
+
+
+
+
+
+
+
+
+
+","{
+  ""triage_level"": ""YELLOW_URGENT"",
+  ""suspected_pathway"": ""Clinical Pathway of Management of Alcohol Dependence"",
+  ""red_flags_detected"": [
+    ""History of heavy daily alcohol use"",
+    ""Cessation of alcohol within the last 72 hours"",
+    ""Presence of withdrawal symptoms (tremors, sweating, anxiety)"",
+    ""Risk of progression to Delirium Tremens or withdrawal seizures""
+  ],
+  ""immediate_actions"": [
+    ""Assess vital signs (Blood Pressure, Pulse, Temperature, Respiration)"",
+    ""Evaluate withdrawal severity using standardized scale (e.g., CIWA-Ar)"",
+    ""Ensure patient safety, prevent injury, and assess risk of harm to self or others"",
+    ""Ensure patient hydration and electrolyte balance"",
+    ""Do not advise abrupt cessation without medical supervision; prepare for referral if severe signs emerge""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""What is the average quantity of alcohol consumed daily, and when was the last drink consumed?"",
+    ""Have you experienced withdrawal seizures, hallucinations, or Delirium Tremens during previous cessation attempts?"",
+    ""Are you currently taking any other medications, benzodiazepines, or substances?"",
+    ""Do you have co-morbid conditions such as liver disease or hypertension?"",
+    ""Do you have a reliable caregiver or support system at home to monitor you during detoxification?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""ArogyaEdge provides triage support based on NHSRC India Standard Treatment Workflows. This is not a diagnosis or prescription. Alcohol withdrawal can be life-threatening; seek immediate medical supervision from a registered practitioner, De-addiction Center, or Psychiatrist.""
+}","Individual with alcohol use
+
+Assess for problematic use
+
+Non-dependent use Alcohol dependence
+
+Assess for
+Severity of dependence
+Severity of withdrawal
+Presence of complicated
+withdrawal
+Severity of withdrawal in past
+
+Severe dependence Mild to moderate dependence
+Severe withdrawal Mild to moderate withdrawal
+Presence of complicated Absence of complicated withdrawal
+withdrawal Poor social support and supervision
+Severe withdrawal in past Absence of comorbid use of other
+History of complicated withdrawal substances
+Presence of Comorbid Personal preference
+medical/psychiatric illness
+
+In-patient withdrawal Outpatient Withdrawal
+Brief intervention managment management","Clinical Pathway of Management of Alcohol Dependence
+
+17",,,"CLINICAL PATHWAY OF
+MANAGEMENT OF ALCOHOL
+DEPENDENCE
+
+
+
+
+
+
+
+
+
+",,,,"CLINICAL PATHWAY OF
+MANAGEMENT OF ALCOHOL
+DEPENDENCE"
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+Vasculotoxic (haemotoxic or Bleeding)
+
+Systemic manifestations
+
+General signs and symptoms of Viperine envenomation (Vasculotoxic bites are due to Viper species. They can have local manifestations as well as systemic manifestations.
+
+Local manifestations - These are more prominent in Russel's viper bite followed by Saw scaled viper and least in Pit viper bite. Local manifestations are in form of:
+
+
+
+• To identify impending respiratory failure bedside lung function test in adults viz.
+
+	i. Single breath count - number of digits counted in one exhalation - normal >30
+
+	ii. Breath holding time - breath held in inspiration - normal > 45 sec
+
+	iii. Ability to complete one sentence in one breath.
+
+• Cry in a child whether loud or husky can help in identifying impending respiratory failure.
+
+• Bilateral dilated, poorly or a non-reacting pupil is not the sign of brain dead in elapid envenoming (Figure 3).
+
+• Refer patients presenting with neuroparalytic symptoms immediately to a higher facility for intensive monitoring after giving Atropine Neostigmine (AN) injection (schedule of AN injection described below).
+
+- Local swelling, bleeding, blistering, and necrosis.
+
+- Pain at bite site and severe swelling leading to compartment syndrome. Pain on passive movement. Absence of peripheral pulses and hypoesthesia over the fuels of nerve passing through the compartment helps to diagnose compartment syndrome.
+
+- Tender enlargement of local draining lymph node.
+
+• Visible systemic bleeding from the action of haemorrhagins (Figure 4) e.g. gingival bleeding, epistaxis, ecchymotic patches, vomiting, hematemesis, hemoptysis, bleeding per rectum, subconjunctival hemorrhages, continuous bleeding from the bite site, bleeding from pre-existing conditions e.g. haemorrhoids, bleeding from freshly healed wounds.
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Vasculotoxic (Viperine) Snake Bite Envenomation"",
+  ""red_flags_detected"": [
+    ""Visible systemic bleeding such as gingival bleeding, epistaxis, or hematemesis"",
+    ""Continuous bleeding from the bite site or freshly healed wounds"",
+    ""Severe local swelling with pain on passive movement indicating compartment syndrome"",
+    ""Absence of peripheral pulses"",
+    ""Risk of impending respiratory failure""
+  ],
+  ""immediate_actions"": [
+    ""Perform bedside lung function tests (e.g., single breath count, ability to complete one sentence in one breath)"",
+    ""Check peripheral pulses and sensation to assess for compartment syndrome"",
+    ""Refer immediately to a higher facility for intensive monitoring""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Is there bleeding from the gums, nose, or freshly healed wounds?"",
+    ""Can the patient complete one sentence in one breath?"",
+    ""Is there severe swelling with pain on passive movement of the affected limb?"",
+    ""Are there signs of blood in vomit or stool?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""ArogyaEdge is an offline triage assistant based on NHSRC India Standard Treatment Workflows. This is not medical advice. Snakebite envenomation is life-threatening and requires immediate hospital care.""
+}",,"Recommendations
+
+13",,"• To identify impending respiratory failure bedside lung function test in adults viz.
+
+	i. Single breath count - number of digits counted in one exhalation - normal >30
+
+	ii. Breath holding time - breath held in inspiration - normal > 45 sec
+
+	iii. Ability to complete one sentence in one breath.
+
+• Cry in a child whether loud or husky can help in identifying impending respiratory failure.
+
+• Bilateral dilated, poorly or a non-reacting pupil is not the sign of brain dead in elapid envenoming (Figure 3).
+
+• Refer patients presenting with neuroparalytic symptoms immediately to a higher facility for intensive monitoring after giving Atropine Neostigmine (AN) injection (schedule of AN injection described below).
+
+- Local swelling, bleeding, blistering, and necrosis.
+
+- Pain at bite site and severe swelling leading to compartment syndrome. Pain on passive movement. Absence of peripheral pulses and hypoesthesia over the fuels of nerve passing through the compartment helps to diagnose compartment syndrome.
+
+- Tender enlargement of local draining lymph node.
+
+• Visible systemic bleeding from the action of haemorrhagins (Figure 4) e.g. gingival bleeding, epistaxis, ecchymotic patches, vomiting, hematemesis, hemoptysis, bleeding per rectum, subconjunctival hemorrhages, continuous bleeding from the bite site, bleeding from pre-existing conditions e.g. haemorrhoids, bleeding from freshly healed wounds.","
+
+Vasculotoxic (haemotoxic or Bleeding)
+
+Systemic manifestations
+
+General signs and symptoms of Viperine envenomation (Vasculotoxic bites are due to Viper species. They can have local manifestations as well as systemic manifestations.
+
+Local manifestations - These are more prominent in Russel's viper bite followed by Saw scaled viper and least in Pit viper bite. Local manifestations are in form of:
+
+
+
+• To identify impending respiratory failure bedside lung function test in adults viz.
+
+	i. Single breath count - number of digits counted in one exhalation - normal >30
+
+	ii. Breath holding time - breath held in inspiration - normal > 45 sec
+
+	iii. Ability to complete one sentence in one breath.
+
+• Cry in a child whether loud or husky can help in identifying impending respiratory failure.
+
+• Bilateral dilated, poorly or a non-reacting pupil is not the sign of brain dead in elapid envenoming (Figure 3).
+
+• Refer patients presenting with neuroparalytic symptoms immediately to a higher facility for intensive monitoring after giving Atropine Neostigmine (AN) injection (schedule of AN injection described below).
+
+- Local swelling, bleeding, blistering, and necrosis.
+
+- Pain at bite site and severe swelling leading to compartment syndrome. Pain on passive movement. Absence of peripheral pulses and hypoesthesia over the fuels of nerve passing through the compartment helps to diagnose compartment syndrome.
+
+- Tender enlargement of local draining lymph node.
+
+• Visible systemic bleeding from the action of haemorrhagins (Figure 4) e.g. gingival bleeding, epistaxis, ecchymotic patches, vomiting, hematemesis, hemoptysis, bleeding per rectum, subconjunctival hemorrhages, continuous bleeding from the bite site, bleeding from pre-existing conditions e.g. haemorrhoids, bleeding from freshly healed wounds.
+
+","Vasculotoxic (haemotoxic or Bleeding)
+
+Systemic manifestations",,"General signs and symptoms of Viperine envenomation (Vasculotoxic bites are due to Viper species. They can have local manifestations as well as systemic manifestations.
+
+Local manifestations - These are more prominent in Russel's viper bite followed by Saw scaled viper and least in Pit viper bite. Local manifestations are in form of:",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+PATHWAY 6: PATIENT FLOW PATHWAY
+
+PATHWAY 7: ASSESSMENT AND MANAGEMENT PATHWAY IN A PATIENT WITH HYPERTENSIVE CRISIS (> 180 MM SYSTOLIC, >110-120 MM DIASTOLIC)
+
+*Also investigate as appropriate: Serum creatinine (in all), X-ray chest, ECG, CT scan if indicated.
+
+Cardiac emergencies: Acute left ventricular failure, Myocardial infarction, unstable angina; Neurologic emergencies: Hypertensive encephalopathy, Ischemic stroke, Intracerebral haemorrhage, subarachnoid haemorrhage, Head injury ;Renal emergencies: Acute glomerulonephritis, renovascular hypertension; Surgical emergencies: Post-operative hypertension, severe burns ; Obstetric: Eclampsia#
+
+#: Hypertensive emergency may occur even at BP levels lower than 180 mm systolic and 110 mm diastolic
+
+
+
+
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""PATHWAY 7: ASSESSMENT AND MANAGEMENT PATHWAY IN A PATIENT WITH HYPERTENSIVE CRISIS (> 180 MM SYSTOLIC, >110-120 MM DIASTOLIC)"",
+  ""red_flags_detected"": [
+    ""Blood Pressure > 180 mmHg Systolic"",
+    ""Blood Pressure > 110-120 mmHg Diastolic"",
+    ""Potential Cardiac Emergency (Acute left ventricular failure, Myocardial infarction, unstable angina)"",
+    ""Potential Neurologic Emergency (Hypertensive encephalopathy, Ischemic stroke, Intracerebral haemorrhage, subarachnoid haemorrhage)"",
+    ""Potential Obstetric Emergency (Eclampsia)""
+  ],
+  ""immediate_actions"": [
+    ""Immediate stabilization and continuous blood pressure monitoring"",
+    ""Measure Serum creatinine (in all patients)"",
+    ""Perform ECG and X-ray chest"",
+    ""Arrange CT scan if indicated"",
+    ""Urgent referral to tertiary care facility""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Are you experiencing chest pain, shortness of breath, or difficulty breathing?"",
+    ""Do you have severe headache, confusion, or focal neurological deficits like limb weakness or slurred speech?"",
+    ""Are you pregnant or recently post-partum?"",
+    ""Do you have a history of renal disease, recent surgery, severe burns, or head injury?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""ArogyaEdge Offline Triage based on NHSRC India Standard Treatment Workflows. This is not a diagnosis. A hypertensive crisis requires immediate clinical evaluation by a qualified professional.""
+}","Non-physician health
+staff-screen-refer for
+diagnosis-educate-assess-advise on
+lifestyle & adherence-monitor-follow up
+
+Physician at PHC/CHC
+diagnose-classify-educate-assess
+(TOD, associated clinical conditions),
+advise-register -initiate therapy-refer
+if indicated, follow up
+
+Referrals to District
+1. In case of hypertensive emergency after
+initiation of treatment
+2. For evaluation of resistant hypertension.
+3. For management of certain associated
+clinical conditions -Ischemic heart disease","40
+
+Hypertension",,,"
+
+PATHWAY 6: PATIENT FLOW PATHWAY
+
+PATHWAY 7: ASSESSMENT AND MANAGEMENT PATHWAY IN A PATIENT WITH HYPERTENSIVE CRISIS (> 180 MM SYSTOLIC, >110-120 MM DIASTOLIC)
+
+*Also investigate as appropriate: Serum creatinine (in all), X-ray chest, ECG, CT scan if indicated.
+
+Cardiac emergencies: Acute left ventricular failure, Myocardial infarction, unstable angina; Neurologic emergencies: Hypertensive encephalopathy, Ischemic stroke, Intracerebral haemorrhage, subarachnoid haemorrhage, Head injury ;Renal emergencies: Acute glomerulonephritis, renovascular hypertension; Surgical emergencies: Post-operative hypertension, severe burns ; Obstetric: Eclampsia#
+
+#: Hypertensive emergency may occur even at BP levels lower than 180 mm systolic and 110 mm diastolic
+
+
+
+
+
+","PATHWAY 6: PATIENT FLOW PATHWAY
+
+PATHWAY 7: ASSESSMENT AND MANAGEMENT PATHWAY IN A PATIENT WITH HYPERTENSIVE CRISIS (> 180 MM SYSTOLIC, >110-120 MM DIASTOLIC)",,"*Also investigate as appropriate: Serum creatinine (in all), X-ray chest, ECG, CT scan if indicated.
+
+Cardiac emergencies: Acute left ventricular failure, Myocardial infarction, unstable angina; Neurologic emergencies: Hypertensive encephalopathy, Ischemic stroke, Intracerebral haemorrhage, subarachnoid haemorrhage, Head injury ;Renal emergencies: Acute glomerulonephritis, renovascular hypertension; Surgical emergencies: Post-operative hypertension, severe burns ; Obstetric: Eclampsia#
+
+#: Hypertensive emergency may occur even at BP levels lower than 180 mm systolic and 110 mm diastolic",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+Referral to secondary or tertiary care
+
+Table 3: Medications used in long term management of alcohol dependence
+
+
+
+<table><tr><th>Medicine</th><th>Common side-effects and
+contraindications to use</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr><tr><td>Acamprosate</td><td>Diarrhea with abdominal pain, nausea,
+vomiting, pruritus Contraindications-
+hypersensitivity reaction, pregnancy and
+breastfeeding, renal insufficiency (serum
+creatinine more than 120 micromoles
+per litre), severe hepatic failure
+FDA pregnancy category C</td><td>1332 mg/day
+(body weight
+&lt; 50 kg) to
+1998 mg/
+day (body
+weight&gt; 50
+kg</td><td>TDS</td><td>One year</td></tr><tr><td>Disulfiram</td><td>Drowsiness, fatigue, abdominal pain,
+headache, nausea, diarrhea, allergic
+dermatitis, metallic or garlic like after
+taste
+Contraindications (absolute)-
+hypersensitivity reaction, pregnancy
+and breast feeding Contraindications
+(relative)- cardiovascular problems,
+severe personality disorder, suicidal
+risk, psychosis
+FDA pregnancy category C</td><td>250mg/day</td><td>OD</td><td>One year</td></tr></table>
+
+• Presence of co-morbid psychiatric condition that cannot be managed at the primary care or secondary care level
+
+• Complicated withdrawal like delirium or withdrawal seizures
+
+• Physical comorbidity of serious nature for which adequate infrastructure and support may not be available
+
+- Presence of a co-morbid substance use disorder for which treatment is not available at primary/secondary hospital setting
+
+• Non-availability of professionals to administer psycho-social interventions
+
+• A complete care plan should involve family members to identify treatment options, appropriate supportive care beyond medication and monitoring may help decrease morbidity and mortality rates.
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Complicated Alcohol Withdrawal Syndrome"",
+  ""red_flags_detected"": [
+    ""Delirium"",
+    ""History of withdrawal seizures"",
+    ""Co-morbid psychiatric condition unmanageable at primary care"",
+    ""Serious physical comorbidity requiring advanced infrastructure"",
+    ""Co-morbid substance use disorder requiring specialized treatment""
+  ],
+  ""immediate_actions"": [
+    ""Immediate stabilization of vital signs"",
+    ""Urgent transfer to secondary or tertiary care"",
+    ""Continuous monitoring for withdrawal seizures"",
+    ""Involve family members to identify treatment options and supportive care"",
+    ""Do not initiate long-term pharmacotherapy without specialist clearance""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""Has the patient experienced any seizures or delirium in the last 48 hours?"",
+    ""Is the patient currently experiencing disorientation or hallucinations?"",
+    ""Are there any co-morbid psychiatric conditions or substance use disorders?"",
+    ""Does the patient have cardiovascular problems, renal insufficiency, or severe hepatic failure?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""ArogyaEdge is an offline triage assistant based on NHSRC India Standard Treatment Workflows. This output does not replace professional medical advice, diagnosis, or treatment.""
+}",,"14
+
+Management of Alcohol Dependence",,"• Presence of co-morbid psychiatric condition that cannot be managed at the primary care or secondary care level
+
+• Complicated withdrawal like delirium or withdrawal seizures
+
+• Physical comorbidity of serious nature for which adequate infrastructure and support may not be available
+
+- Presence of a co-morbid substance use disorder for which treatment is not available at primary/secondary hospital setting
+
+• Non-availability of professionals to administer psycho-social interventions
+
+• A complete care plan should involve family members to identify treatment options, appropriate supportive care beyond medication and monitoring may help decrease morbidity and mortality rates.","Referral to secondary or tertiary care
+
+Table 3: Medications used in long term management of alcohol dependence
+
+
+
+<table><tr><th>Medicine</th><th>Common side-effects and
+contraindications to use</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr><tr><td>Acamprosate</td><td>Diarrhea with abdominal pain, nausea,
+vomiting, pruritus Contraindications-
+hypersensitivity reaction, pregnancy and
+breastfeeding, renal insufficiency (serum
+creatinine more than 120 micromoles
+per litre), severe hepatic failure
+FDA pregnancy category C</td><td>1332 mg/day
+(body weight
+&lt; 50 kg) to
+1998 mg/
+day (body
+weight&gt; 50
+kg</td><td>TDS</td><td>One year</td></tr><tr><td>Disulfiram</td><td>Drowsiness, fatigue, abdominal pain,
+headache, nausea, diarrhea, allergic
+dermatitis, metallic or garlic like after
+taste
+Contraindications (absolute)-
+hypersensitivity reaction, pregnancy
+and breast feeding Contraindications
+(relative)- cardiovascular problems,
+severe personality disorder, suicidal
+risk, psychosis
+FDA pregnancy category C</td><td>250mg/day</td><td>OD</td><td>One year</td></tr></table>
+
+• Presence of co-morbid psychiatric condition that cannot be managed at the primary care or secondary care level
+
+• Complicated withdrawal like delirium or withdrawal seizures
+
+• Physical comorbidity of serious nature for which adequate infrastructure and support may not be available
+
+- Presence of a co-morbid substance use disorder for which treatment is not available at primary/secondary hospital setting
+
+• Non-availability of professionals to administer psycho-social interventions
+
+• A complete care plan should involve family members to identify treatment options, appropriate supportive care beyond medication and monitoring may help decrease morbidity and mortality rates.
+
+",Table 3: Medications used in long term management of alcohol dependence,"<table><tr><th>Medicine</th><th>Common side-effects and
+contraindications to use</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr><tr><td>Acamprosate</td><td>Diarrhea with abdominal pain, nausea,
+vomiting, pruritus Contraindications-
+hypersensitivity reaction, pregnancy and
+breastfeeding, renal insufficiency (serum
+creatinine more than 120 micromoles
+per litre), severe hepatic failure
+FDA pregnancy category C</td><td>1332 mg/day
+(body weight
+&lt; 50 kg) to
+1998 mg/
+day (body
+weight&gt; 50
+kg</td><td>TDS</td><td>One year</td></tr><tr><td>Disulfiram</td><td>Drowsiness, fatigue, abdominal pain,
+headache, nausea, diarrhea, allergic
+dermatitis, metallic or garlic like after
+taste
+Contraindications (absolute)-
+hypersensitivity reaction, pregnancy
+and breast feeding Contraindications
+(relative)- cardiovascular problems,
+severe personality disorder, suicidal
+risk, psychosis
+FDA pregnancy category C</td><td>250mg/day</td><td>OD</td><td>One year</td></tr></table>",,Referral to secondary or tertiary care
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+2.3 Chest Trauma Diagnosis and Management
+
+Suitable measures must be in place to ensure that an anesthesiologist is normally on site in time
+
+*Ketamine can be used as a safe alternative as an induction agent. Dose- 1-2 mg/kg, time to effect of 45-60 seconds.
+
+
+
+- 2.2.6 If difficult anesthetization and/or endotracheal intubation are expected, an anesthesiologist must carry out or supervise this procedure in-hospital provided this does not cause delay in an emergency life-saving measure.
+
+- 2.2.7 After more than 3 intubation attempts, alternative methods must be considered for ventilation and securing an airway.
+
+- 2.2.8 Alternative methods for securing an airway must be provided when anesthetizing and endotracheally intubating a multiply injured patient.
+
+*Alternatives like emergency cricothyroidotomy or surgical airway
+
+- 2.2.9 Etomidate should be avoided as an induction agent due to the associated side effects on adrenal function.
+
+- 2.2.10 ECG, blood pressure measurement, pulse oxymetry and capnography(if available) must be used to monitor the patient for anesthesia induction, endotracheal intubation and emergency anesthesia.
+
+- 2.2.11 Normoventilation must be carried out in endotracheally intubated and anesthetized trauma patients.
+
+- 2.2.12 Ventilation must be monitored and controlled by frequent arterial blood gas analyses(if available) in the hospital.
+
+- If ABG analysis not available, then keep a check clinically by observing the chest rise & four point auscultation of the chest.
+
+- 2.2.13 In mandible and maxillofacial injuries, primary securing of the airways and hemostasis in the oral and maxillofacial region must be carried out.
+
+- 2.3.1 A suspected diagnosis of pneumothorax and/or hemothorax must be made if breath sounds are weaker or absent on one side (after checking correct placement of the tube). Absence of such auscultation findings largely rules out a larger pneumothorax, especially if the patient is normopneic and has no chest pain.
+
+- 2.3.2 A suspected diagnosis of tension pneumothorax should be made if auscultation of the lung reveals no breath sounds unilaterally (after checking correct placement of the tube) and, in addition, typical symptoms are present, particularly severe respiratory disorder or upper inflow congestion combined with arterial hypotension.
+
+- 2.3.3 Clinically suspected tension pneumothorax must be decompressed* immediately. *Chest decompression mainly refers to tube thoracostomy/ Chest drain placement.
+
+- 2.3.4 Use open thoracostomy instead of needle decompression if the expertise is available, followed by a chest drain via the thoracostomy in patients who are breathing spontaneously. *Open method of chest drain insertion to be preferred over trocar method. Needle decompression should not be attempted unless absolutely indicated.
+
+- 2.3.5 Observe patients after chest decompression for signs of recurrence of the tension pneumothorax.
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Chest Trauma Diagnosis and Management - Tension Pneumothorax"",
+  ""red_flags_detected"": [
+    ""Absent breath sounds unilaterally"",
+    ""Severe respiratory disorder"",
+    ""Arterial hypotension"",
+    ""Upper inflow congestion""
+  ],
+  ""immediate_actions"": [
+    ""Immediate chest decompression via tube thoracostomy or chest drain placement"",
+    ""Prefer open thoracostomy over needle decompression if expertise is available"",
+    ""Monitor ECG, blood pressure, pulse oximetry, and capnography (if available)"",
+    ""Ensure airway security and normoventilation"",
+    ""Ensure anesthesiologist supervises intubation if difficult airway expected"",
+    ""Use Ketamine 1-2 mg/kg for induction if required"",
+    ""Avoid Etomidate as an induction agent""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""Has correct placement of the endotracheal tube been checked?"",
+    ""Are there any concomitant mandible or maxillofacial injuries affecting the airway?"",
+    ""Is arterial blood gas analysis available?"",
+    ""Is expertise available for open thoracostomy?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""Grounded in NHSRC India Standard Treatment Workflows. This is an offline triage aid. Tension pneumothorax is life-threatening and requires immediate hospital intervention. Do not delay life-saving measures.""
+}",,"Standard Treatment Guidelines-Major Trauma
+
+9",,"- 2.2.6 If difficult anesthetization and/or endotracheal intubation are expected, an anesthesiologist must carry out or supervise this procedure in-hospital provided this does not cause delay in an emergency life-saving measure.
+
+- 2.2.7 After more than 3 intubation attempts, alternative methods must be considered for ventilation and securing an airway.
+
+- 2.2.8 Alternative methods for securing an airway must be provided when anesthetizing and endotracheally intubating a multiply injured patient.
+
+*Alternatives like emergency cricothyroidotomy or surgical airway
+
+- 2.2.9 Etomidate should be avoided as an induction agent due to the associated side effects on adrenal function.
+
+- 2.2.10 ECG, blood pressure measurement, pulse oxymetry and capnography(if available) must be used to monitor the patient for anesthesia induction, endotracheal intubation and emergency anesthesia.
+
+- 2.2.11 Normoventilation must be carried out in endotracheally intubated and anesthetized trauma patients.
+
+- 2.2.12 Ventilation must be monitored and controlled by frequent arterial blood gas analyses(if available) in the hospital.
+
+- If ABG analysis not available, then keep a check clinically by observing the chest rise & four point auscultation of the chest.
+
+- 2.2.13 In mandible and maxillofacial injuries, primary securing of the airways and hemostasis in the oral and maxillofacial region must be carried out.
+
+- 2.3.1 A suspected diagnosis of pneumothorax and/or hemothorax must be made if breath sounds are weaker or absent on one side (after checking correct placement of the tube). Absence of such auscultation findings largely rules out a larger pneumothorax, especially if the patient is normopneic and has no chest pain.
+
+- 2.3.2 A suspected diagnosis of tension pneumothorax should be made if auscultation of the lung reveals no breath sounds unilaterally (after checking correct placement of the tube) and, in addition, typical symptoms are present, particularly severe respiratory disorder or upper inflow congestion combined with arterial hypotension.
+
+- 2.3.3 Clinically suspected tension pneumothorax must be decompressed* immediately. *Chest decompression mainly refers to tube thoracostomy/ Chest drain placement.
+
+- 2.3.4 Use open thoracostomy instead of needle decompression if the expertise is available, followed by a chest drain via the thoracostomy in patients who are breathing spontaneously. *Open method of chest drain insertion to be preferred over trocar method. Needle decompression should not be attempted unless absolutely indicated.
+
+- 2.3.5 Observe patients after chest decompression for signs of recurrence of the tension pneumothorax.","
+
+2.3 Chest Trauma Diagnosis and Management
+
+Suitable measures must be in place to ensure that an anesthesiologist is normally on site in time
+
+*Ketamine can be used as a safe alternative as an induction agent. Dose- 1-2 mg/kg, time to effect of 45-60 seconds.
+
+
+
+- 2.2.6 If difficult anesthetization and/or endotracheal intubation are expected, an anesthesiologist must carry out or supervise this procedure in-hospital provided this does not cause delay in an emergency life-saving measure.
+
+- 2.2.7 After more than 3 intubation attempts, alternative methods must be considered for ventilation and securing an airway.
+
+- 2.2.8 Alternative methods for securing an airway must be provided when anesthetizing and endotracheally intubating a multiply injured patient.
+
+*Alternatives like emergency cricothyroidotomy or surgical airway
+
+- 2.2.9 Etomidate should be avoided as an induction agent due to the associated side effects on adrenal function.
+
+- 2.2.10 ECG, blood pressure measurement, pulse oxymetry and capnography(if available) must be used to monitor the patient for anesthesia induction, endotracheal intubation and emergency anesthesia.
+
+- 2.2.11 Normoventilation must be carried out in endotracheally intubated and anesthetized trauma patients.
+
+- 2.2.12 Ventilation must be monitored and controlled by frequent arterial blood gas analyses(if available) in the hospital.
+
+- If ABG analysis not available, then keep a check clinically by observing the chest rise & four point auscultation of the chest.
+
+- 2.2.13 In mandible and maxillofacial injuries, primary securing of the airways and hemostasis in the oral and maxillofacial region must be carried out.
+
+- 2.3.1 A suspected diagnosis of pneumothorax and/or hemothorax must be made if breath sounds are weaker or absent on one side (after checking correct placement of the tube). Absence of such auscultation findings largely rules out a larger pneumothorax, especially if the patient is normopneic and has no chest pain.
+
+- 2.3.2 A suspected diagnosis of tension pneumothorax should be made if auscultation of the lung reveals no breath sounds unilaterally (after checking correct placement of the tube) and, in addition, typical symptoms are present, particularly severe respiratory disorder or upper inflow congestion combined with arterial hypotension.
+
+- 2.3.3 Clinically suspected tension pneumothorax must be decompressed* immediately. *Chest decompression mainly refers to tube thoracostomy/ Chest drain placement.
+
+- 2.3.4 Use open thoracostomy instead of needle decompression if the expertise is available, followed by a chest drain via the thoracostomy in patients who are breathing spontaneously. *Open method of chest drain insertion to be preferred over trocar method. Needle decompression should not be attempted unless absolutely indicated.
+
+- 2.3.5 Observe patients after chest decompression for signs of recurrence of the tension pneumothorax.
+
+",2.3 Chest Trauma Diagnosis and Management,,"Suitable measures must be in place to ensure that an anesthesiologist is normally on site in time
+
+*Ketamine can be used as a safe alternative as an induction agent. Dose- 1-2 mg/kg, time to effect of 45-60 seconds.",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+FLOW CHART: MANAGEMENT OF SEPSIS IN YOUNG INFANTS BY THE ANM
+
+
+
+
+
+
+
+
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Management of Sepsis in Young Infants (0-2 months)"",
+  ""red_flags_detected"": [
+    ""Lethargy or unconsciousness"",
+    ""Not feeding well"",
+    ""Temperature instability (Hypothermia or Hyperthermia)"",
+    ""Fast breathing or respiratory distress"",
+    ""Convulsions"",
+    ""Severe chest indrawing or grunting""
+  ],
+  ""immediate_actions"": [
+    ""Ensure airway and breathing"",
+    ""Keep the infant warm via skin-to-skin contact or incubator"",
+    ""Prevent hypoglycemia and support breastfeeding if possible"",
+    ""Do not delay referral for home treatment"",
+    ""Arrange immediate transport to nearest facility with SNCU/Newborn care""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""What is the exact age of the infant in days?"",
+    ""Is the infant able to breastfeed adequately?"",
+    ""What is the measured axillary temperature?"",
+    ""Are there any convulsions?"",
+    ""Are there visible signs of infection such as umbilical redness extending to skin or pus draining from the ear?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""ArogyaEdge is an offline triage assistant based on NHSRC India Standard Treatment Workflows. This is not a diagnosis. Young infant sepsis is life-threatening and requires immediate hospital evaluation by a registered practitioner.""
+}","Young infant seen by ANM Assess for the presence of any of the following features (signs and symp- toms) using the Health Workers module of IMNCI Not able to feed/no breast attachment at all/not suckling at all • Less than normal movements Step-1 Lethargic or unconscious Convulsions Assess Fast breathing (60 breaths per minute or more) Severe chest in drawing Nasal flaring Grunting 10 or more skin pustules or a big boil Axillary temperature 37.5°C or above (or feels hot to touch) or temperature less than 35.5°C (or feels cold to touch) Step-2 • Blood in the stool If one or more features present Classify Classify Possible Serious Bacterial Infections (PSBI) Pre-referral dose & Refer Step-3 1. Give first dose [pre-referral dose] of Inj Gentamicin and Oral Amoxicillin (see Table 1) Pre-referral 2. Counsel the mother/caregiver for urgent referral to the nearest health facility dose & Refer 3. Arrange transport facility using JSSK scheme 4. Fill up the Treatment Card 5. Inform concered ASHA about the young infant's condition and the treatment, and plan for follow-up Referral to health facility"" Referral refused or not possible Step-4 1. Inform Medical Officer/Nurse at health facility about the young infant's condition and the treatment Manage if 2. Teach mother how to give oral Amoxicillin at home for total of 7 days referral 3. Counsel the mother on how to keep young infant warm and breastfeed frequently not possible 4. Fill up the Treatment Card, and give couterslip for mother/caregiver to take with them to the health facility Follow-up 1. Ensure daily administration of Inj. Gentamicin and oral Amoxicillin for total 7 days Step-5 2. In case the young infant is unable to visit the health facility, the ANM should visit the home of the infant and administer Inj. Gentamicin Follow-up 4. Inform Medical Officer/Nurse at the nearest health facility about the progress 3. Check young infant's concdition and presence of danger signs 5. In case the young infact's condition worsens or there is no improvement within 24-48 hours of starting treatment, refer to health facility immediately using JSSK scheme","4
+
+Management of Common Respiratory Infections in Children in India",,,"FLOW CHART: MANAGEMENT OF SEPSIS IN YOUNG INFANTS BY THE ANM
+
+
+
+
+
+
+
+
+
+",,,,FLOW CHART: MANAGEMENT OF SEPSIS IN YOUNG INFANTS BY THE ANM
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+Figure 4: Local and systemic Vasculotoxic (haemotoxic or Bleeding) manifestations of Viperine envenomation
+
+Locked in syndrome (LIS)
+
+Locked in syndrome (LIS) is defined as quadriplegia and anarthria with preserved consciousness. Patients retain vertical eye movement, facilitating non-verbal communication. In complete locked in syndrome (LIS) patient cannot communicate in any form. Central LIS is seen commonly due to lesions in the ventral pons (Smith and Delargy 2005; Prakash 2008; Poovazhagi 2013). Peripheral causes of LIS are severe acute polyneuropathies, neuromuscular junction blockade due to myasthenia gravis toxins and snakebite (Prakash 2008). Knowing the peripheral causes are very important as one may
+
+
+
+- Bleeding or ecchymosis at the injection site is a common finding in Viper bites.
+
+• The skin and mucous membranes may show evidence of petechiae, purpura ecchymoses, blebs and gangrene.
+
+• Swelling and local pain.
+
+- Acute abdominal tenderness may suggest gastro-intestinal or retro peritoneal bleeding.
+
+• Lateralizing neurological symptoms such as asymmetrical pupils may be indicative
+of intra-cranial bleeding.
+
+• Consumption coagulopathy detectable by 20WBCT, develops as early as within 30 minutes from time of bite but may be delayed.
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Viperine Envenomation with Vasculotoxic and Neuromuscular Manifestations"",
+  ""red_flags_detected"": [
+    ""Bleeding or ecchymosis at the bite site"",
+    ""Acute abdominal tenderness suggesting gastrointestinal or retroperitoneal bleeding"",
+    ""Asymmetrical pupils indicative of intracranial bleeding"",
+    ""Quadriplegia and anarthria suggesting peripheral Locked-in Syndrome"",
+    ""Risk of consumption coagulopathy""
+  ],
+  ""immediate_actions"": [
+    ""Secure airway and provide respiratory support if needed"",
+    ""Perform 20WBCT to detect consumption coagulopathy"",
+    ""Assess skin and mucous membranes for petechiae, purpura, blebs, or gangrene"",
+    ""Monitor consciousness, vertical eye movement, and lateralizing neurological symptoms"",
+    ""Prepare for immediate referral to a higher facility""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""How much time has elapsed since the snakebite?"",
+    ""Is the patient experiencing any difficulty communicating or moving their limbs?"",
+    ""Are there signs of swelling, local pain, or bleeding at the bite site?"",
+    ""Can the patient communicate via vertical eye movement?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""ArogyaEdge triage is based on NHSRC India Standard Treatment Workflows. This is an assistant tool and not a substitute for professional clinical judgment or diagnosis.""
+}","Bleeding and Ecchymosis in a Russell's Viper Bite
+Fator by Dr. Hate & Revada
+
+Gum Bleeding in Viper Bite","14
+
+Management of Snake Bite",,"- Bleeding or ecchymosis at the injection site is a common finding in Viper bites.
+
+• The skin and mucous membranes may show evidence of petechiae, purpura ecchymoses, blebs and gangrene.
+
+• Swelling and local pain.
+
+- Acute abdominal tenderness may suggest gastro-intestinal or retro peritoneal bleeding.
+
+• Lateralizing neurological symptoms such as asymmetrical pupils may be indicative
+of intra-cranial bleeding.
+
+• Consumption coagulopathy detectable by 20WBCT, develops as early as within 30 minutes from time of bite but may be delayed.","
+
+Figure 4: Local and systemic Vasculotoxic (haemotoxic or Bleeding) manifestations of Viperine envenomation
+
+Locked in syndrome (LIS)
+
+Locked in syndrome (LIS) is defined as quadriplegia and anarthria with preserved consciousness. Patients retain vertical eye movement, facilitating non-verbal communication. In complete locked in syndrome (LIS) patient cannot communicate in any form. Central LIS is seen commonly due to lesions in the ventral pons (Smith and Delargy 2005; Prakash 2008; Poovazhagi 2013). Peripheral causes of LIS are severe acute polyneuropathies, neuromuscular junction blockade due to myasthenia gravis toxins and snakebite (Prakash 2008). Knowing the peripheral causes are very important as one may
+
+
+
+- Bleeding or ecchymosis at the injection site is a common finding in Viper bites.
+
+• The skin and mucous membranes may show evidence of petechiae, purpura ecchymoses, blebs and gangrene.
+
+• Swelling and local pain.
+
+- Acute abdominal tenderness may suggest gastro-intestinal or retro peritoneal bleeding.
+
+• Lateralizing neurological symptoms such as asymmetrical pupils may be indicative
+of intra-cranial bleeding.
+
+• Consumption coagulopathy detectable by 20WBCT, develops as early as within 30 minutes from time of bite but may be delayed.
+
+","Figure 4: Local and systemic Vasculotoxic (haemotoxic or Bleeding) manifestations of Viperine envenomation
+
+Locked in syndrome (LIS)",,"Locked in syndrome (LIS) is defined as quadriplegia and anarthria with preserved consciousness. Patients retain vertical eye movement, facilitating non-verbal communication. In complete locked in syndrome (LIS) patient cannot communicate in any form. Central LIS is seen commonly due to lesions in the ventral pons (Smith and Delargy 2005; Prakash 2008; Poovazhagi 2013). Peripheral causes of LIS are severe acute polyneuropathies, neuromuscular junction blockade due to myasthenia gravis toxins and snakebite (Prakash 2008). Knowing the peripheral causes are very important as one may",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+3.3 Anticoagulant reversal in hospital settings
+
+3.4 Trauma induced coagulopathy
+
+3.5 Activating major haemorrhage protocols in hospital settings
+
+3.6 Circulatory access in hospital settings
+
+3.7 Volume resuscitation in hospital settings
+
+*Coagulation diagnostic tests - Platelets, PT/INR, APTT and Fibrinogen (if available)
+
+*For example: ABC score, TASH score, PWH score, McLaughlin score, Emergency transfusion score, Shock Index etc These measure variables at a single point in time.
+
+
+
+- 3.3.1 Rapidly reverse anticoagulation in patients who have major trauma with haemorrhage. 3.3.2 FFP (10-15ml/kg body weight) is recommended when there is bleeding associated with clotting factors deficiency and if no alternative processed products or specific factor concentrates are available. If immediate reversal of warfarin effect is required. Intravenous vitamin K 5mg should be concurrently given for sustained reversal of warfarin effect *Management of bleeding following major trauma: an updated European guideline Rolf Rossaint et al.
+
+- 3.3.3 Consult a physician immediately for advice on adults (18 or over) who have active bleeding and need reversal of any anticoagulant agent other than a vitamin K antagonist.
+
+- 3.3.4 Do not reverse anticoagulation in patients who do not have active or suspected bleeding.
+
+- 3.4.1 Trauma-induced coagulopathy is an autonomous clinical picture with clear influences on survival. For this reason, coagulation diagnostic tests* and therapy must be started immediately in the emergency room.
+
+- 3.5.1 Use physiological criteria that include the patient's haemodynamic status and their response to immediate volume resuscitation to activate the major haemorrhage protocol.
+
+- 3.5.2 Do not rely on a haemorrhagic risk tool* applied at a single time point to determine the need for major haemorrhage protocol activation.
+
+- 3.6.1 For circulatory access in patients with major trauma in hospital settings: use peripheral intravenous access (14 or 16 gauge intravenous cannula) or if peripheral intravenous access fails, a venous cutdown should be done.
+
+- 3.7.1 For patients with active bleeding use a restrictive*/balanced approach to volume resuscitation until definitive early control of bleeding has been achieved, *Restrictive resuscitation in order to keep the circulation at a low stable level (Systolic BP: 90 mmHg or palpable central pulse) and not exacerbate the bleeding. (from the german guidelines)
+
+- 3.7.2 In hospital settings, titrate volume resuscitation to maintain a palpable central pulse (carotid or femoral).
+
+- 3.7.3 For patients who have haemorrhagic shock and a traumatic brain injury: if haemorrhagic shock is the dominant condition, continue restrictive volume resuscitation or if traumatic brain injury is the dominant condition, use a less restrictive volume resuscitation approach to maintain cerebral perfusion.
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Major Trauma with Haemorrhagic Shock and Anticoagulant-associated Bleeding"",
+  ""red_flags_detected"": [
+    ""Active major haemorrhage"",
+    ""Haemodynamic instability"",
+    ""Current anticoagulant use"",
+    ""Risk of trauma-induced coagulopathy""
+  ],
+  ""immediate_actions"": [
+    ""Activate Major Haemorrhage Protocol based on haemodynamic status and response to volume resuscitation"",
+    ""Establish circulatory access using a 14 or 16 gauge peripheral IV cannula, or venous cutdown if peripheral access fails"",
+    ""Initiate restrictive volume resuscitation to maintain a palpable central pulse (SBP ~90 mmHg)"",
+    ""Administer FFP (10-15ml/kg) and IV Vitamin K 5mg if immediate warfarin reversal is required"",
+    ""Consult a physician immediately for non-VKA anticoagulant reversal"",
+    ""Order urgent coagulation diagnostic tests (Platelets, PT/INR, APTT, Fibrinogen)""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Which specific anticoagulant agent is the patient currently taking?"",
+    ""Is there a concomitant traumatic brain injury that might influence the resuscitation approach?"",
+    ""What is the current systolic blood pressure and central pulse status?"",
+    ""Is bleeding active or suspected?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""Triage based on NHSRC India Standard Treatment Workflows. This is a clinical decision support tool and not a substitute for professional medical judgment. Immediate hospital care is required for major trauma and haemorrhage management.""
+}",,"Standard Treatment Guidelines-Major Trauma
+
+11",,"- 3.3.1 Rapidly reverse anticoagulation in patients who have major trauma with haemorrhage. 3.3.2 FFP (10-15ml/kg body weight) is recommended when there is bleeding associated with clotting factors deficiency and if no alternative processed products or specific factor concentrates are available. If immediate reversal of warfarin effect is required. Intravenous vitamin K 5mg should be concurrently given for sustained reversal of warfarin effect *Management of bleeding following major trauma: an updated European guideline Rolf Rossaint et al.
+
+- 3.3.3 Consult a physician immediately for advice on adults (18 or over) who have active bleeding and need reversal of any anticoagulant agent other than a vitamin K antagonist.
+
+- 3.3.4 Do not reverse anticoagulation in patients who do not have active or suspected bleeding.
+
+- 3.4.1 Trauma-induced coagulopathy is an autonomous clinical picture with clear influences on survival. For this reason, coagulation diagnostic tests* and therapy must be started immediately in the emergency room.
+
+- 3.5.1 Use physiological criteria that include the patient's haemodynamic status and their response to immediate volume resuscitation to activate the major haemorrhage protocol.
+
+- 3.5.2 Do not rely on a haemorrhagic risk tool* applied at a single time point to determine the need for major haemorrhage protocol activation.
+
+- 3.6.1 For circulatory access in patients with major trauma in hospital settings: use peripheral intravenous access (14 or 16 gauge intravenous cannula) or if peripheral intravenous access fails, a venous cutdown should be done.
+
+- 3.7.1 For patients with active bleeding use a restrictive*/balanced approach to volume resuscitation until definitive early control of bleeding has been achieved, *Restrictive resuscitation in order to keep the circulation at a low stable level (Systolic BP: 90 mmHg or palpable central pulse) and not exacerbate the bleeding. (from the german guidelines)
+
+- 3.7.2 In hospital settings, titrate volume resuscitation to maintain a palpable central pulse (carotid or femoral).
+
+- 3.7.3 For patients who have haemorrhagic shock and a traumatic brain injury: if haemorrhagic shock is the dominant condition, continue restrictive volume resuscitation or if traumatic brain injury is the dominant condition, use a less restrictive volume resuscitation approach to maintain cerebral perfusion.","
+
+3.3 Anticoagulant reversal in hospital settings
+
+3.4 Trauma induced coagulopathy
+
+3.5 Activating major haemorrhage protocols in hospital settings
+
+3.6 Circulatory access in hospital settings
+
+3.7 Volume resuscitation in hospital settings
+
+*Coagulation diagnostic tests - Platelets, PT/INR, APTT and Fibrinogen (if available)
+
+*For example: ABC score, TASH score, PWH score, McLaughlin score, Emergency transfusion score, Shock Index etc These measure variables at a single point in time.
+
+
+
+- 3.3.1 Rapidly reverse anticoagulation in patients who have major trauma with haemorrhage. 3.3.2 FFP (10-15ml/kg body weight) is recommended when there is bleeding associated with clotting factors deficiency and if no alternative processed products or specific factor concentrates are available. If immediate reversal of warfarin effect is required. Intravenous vitamin K 5mg should be concurrently given for sustained reversal of warfarin effect *Management of bleeding following major trauma: an updated European guideline Rolf Rossaint et al.
+
+- 3.3.3 Consult a physician immediately for advice on adults (18 or over) who have active bleeding and need reversal of any anticoagulant agent other than a vitamin K antagonist.
+
+- 3.3.4 Do not reverse anticoagulation in patients who do not have active or suspected bleeding.
+
+- 3.4.1 Trauma-induced coagulopathy is an autonomous clinical picture with clear influences on survival. For this reason, coagulation diagnostic tests* and therapy must be started immediately in the emergency room.
+
+- 3.5.1 Use physiological criteria that include the patient's haemodynamic status and their response to immediate volume resuscitation to activate the major haemorrhage protocol.
+
+- 3.5.2 Do not rely on a haemorrhagic risk tool* applied at a single time point to determine the need for major haemorrhage protocol activation.
+
+- 3.6.1 For circulatory access in patients with major trauma in hospital settings: use peripheral intravenous access (14 or 16 gauge intravenous cannula) or if peripheral intravenous access fails, a venous cutdown should be done.
+
+- 3.7.1 For patients with active bleeding use a restrictive*/balanced approach to volume resuscitation until definitive early control of bleeding has been achieved, *Restrictive resuscitation in order to keep the circulation at a low stable level (Systolic BP: 90 mmHg or palpable central pulse) and not exacerbate the bleeding. (from the german guidelines)
+
+- 3.7.2 In hospital settings, titrate volume resuscitation to maintain a palpable central pulse (carotid or femoral).
+
+- 3.7.3 For patients who have haemorrhagic shock and a traumatic brain injury: if haemorrhagic shock is the dominant condition, continue restrictive volume resuscitation or if traumatic brain injury is the dominant condition, use a less restrictive volume resuscitation approach to maintain cerebral perfusion.
+
+","3.3 Anticoagulant reversal in hospital settings
+
+3.4 Trauma induced coagulopathy
+
+3.5 Activating major haemorrhage protocols in hospital settings
+
+3.6 Circulatory access in hospital settings
+
+3.7 Volume resuscitation in hospital settings",,"*Coagulation diagnostic tests - Platelets, PT/INR, APTT and Fibrinogen (if available)
+
+*For example: ABC score, TASH score, PWH score, McLaughlin score, Emergency transfusion score, Shock Index etc These measure variables at a single point in time.",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+Table 4: Factors indicating that hospitalization may be necessary
+
+
+
+Note: A deep space infection may have deceptively few superficial signs, but clinicians should consider this possibility in a patient with evidence of systemic toxicity, inflammation distant from the skin wound, persistent infection or elevated inflammatory markers despite apparently appropriate therapy, deterioration of previously controlled glycaemia or pain in a previously insensate foot (21, 47, 125). The presence of foot ischemia is of particular concern, as it can both diminish clinical findings and worsen prognosis. if in doubt, consider seeking consultation from an experienced surgeon and evaluating with ultrasound, MRI or potentially other imaging techniques.
+
+Source: From the IWGDF guidelines 2015.
+
+<table><tr><th>B-Factors suggesting hospitalization may be necessary</th></tr><tr><td>Severe infection (See Table 4A)</td></tr><tr><td> Metabolic or hemodynamic instability</td></tr><tr><td>Intravenous therapy needed (and not available/appropriate as outpatient)</td></tr><tr><td> Diagnostic tests needed that are not available as outpatient</td></tr><tr><td>• Critical foot ischemia present</td></tr><tr><td>• Surgical procedures (more than minor) required</td></tr><tr><td>Failure of outpatient management</td></tr><tr><td>Patient unable or unwilling to comply with outpatient-based treatment</td></tr><tr><td>• Need for more complex dressing changes than patient/caregivers can provide</td></tr><tr><td>• Need for careful, continuous observation</td></tr></table>
+
+- 4.2.2 b. Prior to being discharged, make sure that a patient with a DFI (Diabetic Foot Infection) is clinically stable; has had any urgently needed surgery performed; has achieved acceptable glycemic control; is able to manage (on his/her own or with help) at the designated discharge location; and has a well defined plan that includes an appropriate antibiotic regimen to which he/she will adhere, an off-loading scheme (if needed), specific wound care instructions, and appropriate outpatient follow-up.
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Diabetic Foot Infection (DFI) with suspected Deep Space Infection and Critical Foot Ischemia"",
+  ""red_flags_detected"": [
+    ""Systemic toxicity (fever and chills)"",
+    ""Inflammation distant from the skin wound"",
+    ""Deterioration of previously controlled glycaemia"",
+    ""Evidence of foot ischemia"",
+    ""Persistent infection despite appropriate therapy"",
+    ""Pain in a previously insensate foot""
+  ],
+  ""immediate_actions"": [
+    ""Immediate hospitalization for metabolic and hemodynamic stabilization"",
+    ""Urgent consultation with an experienced surgeon"",
+    ""Initiate intravenous (IV) therapy"",
+    ""Urgent imaging (ultrasound or MRI) to evaluate for deep space infection"",
+    ""Continuous hemodynamic and metabolic monitoring""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""Is the patient experiencing any confusion, dizziness, or shortness of breath?"",
+    ""What is the patient's current blood glucose reading?"",
+    ""Has there been any change in the temperature or color of the toes?"",
+    ""Are diagnostic tests or intravenous therapy needed that are unavailable as an outpatient?"",
+    ""Is the patient able or willing to comply with outpatient-based treatment?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""This triage is based on provided IWGDF/NHSRC guideline excerpts for Diabetic Foot Infections. It is a supportive tool and not a substitute for comprehensive clinical evaluation by a licensed healthcare professional.""
+}",,"Recommendations
+
+13",,"- 4.2.2 b. Prior to being discharged, make sure that a patient with a DFI (Diabetic Foot Infection) is clinically stable; has had any urgently needed surgery performed; has achieved acceptable glycemic control; is able to manage (on his/her own or with help) at the designated discharge location; and has a well defined plan that includes an appropriate antibiotic regimen to which he/she will adhere, an off-loading scheme (if needed), specific wound care instructions, and appropriate outpatient follow-up.","Table 4: Factors indicating that hospitalization may be necessary
+
+
+
+Note: A deep space infection may have deceptively few superficial signs, but clinicians should consider this possibility in a patient with evidence of systemic toxicity, inflammation distant from the skin wound, persistent infection or elevated inflammatory markers despite apparently appropriate therapy, deterioration of previously controlled glycaemia or pain in a previously insensate foot (21, 47, 125). The presence of foot ischemia is of particular concern, as it can both diminish clinical findings and worsen prognosis. if in doubt, consider seeking consultation from an experienced surgeon and evaluating with ultrasound, MRI or potentially other imaging techniques.
+
+Source: From the IWGDF guidelines 2015.
+
+<table><tr><th>B-Factors suggesting hospitalization may be necessary</th></tr><tr><td>Severe infection (See Table 4A)</td></tr><tr><td> Metabolic or hemodynamic instability</td></tr><tr><td>Intravenous therapy needed (and not available/appropriate as outpatient)</td></tr><tr><td> Diagnostic tests needed that are not available as outpatient</td></tr><tr><td>• Critical foot ischemia present</td></tr><tr><td>• Surgical procedures (more than minor) required</td></tr><tr><td>Failure of outpatient management</td></tr><tr><td>Patient unable or unwilling to comply with outpatient-based treatment</td></tr><tr><td>• Need for more complex dressing changes than patient/caregivers can provide</td></tr><tr><td>• Need for careful, continuous observation</td></tr></table>
+
+- 4.2.2 b. Prior to being discharged, make sure that a patient with a DFI (Diabetic Foot Infection) is clinically stable; has had any urgently needed surgery performed; has achieved acceptable glycemic control; is able to manage (on his/her own or with help) at the designated discharge location; and has a well defined plan that includes an appropriate antibiotic regimen to which he/she will adhere, an off-loading scheme (if needed), specific wound care instructions, and appropriate outpatient follow-up.
+
+",,"<table><tr><th>B-Factors suggesting hospitalization may be necessary</th></tr><tr><td>Severe infection (See Table 4A)</td></tr><tr><td> Metabolic or hemodynamic instability</td></tr><tr><td>Intravenous therapy needed (and not available/appropriate as outpatient)</td></tr><tr><td> Diagnostic tests needed that are not available as outpatient</td></tr><tr><td>• Critical foot ischemia present</td></tr><tr><td>• Surgical procedures (more than minor) required</td></tr><tr><td>Failure of outpatient management</td></tr><tr><td>Patient unable or unwilling to comply with outpatient-based treatment</td></tr><tr><td>• Need for more complex dressing changes than patient/caregivers can provide</td></tr><tr><td>• Need for careful, continuous observation</td></tr></table>","Note: A deep space infection may have deceptively few superficial signs, but clinicians should consider this possibility in a patient with evidence of systemic toxicity, inflammation distant from the skin wound, persistent infection or elevated inflammatory markers despite apparently appropriate therapy, deterioration of previously controlled glycaemia or pain in a previously insensate foot (21, 47, 125). The presence of foot ischemia is of particular concern, as it can both diminish clinical findings and worsen prognosis. if in doubt, consider seeking consultation from an experienced surgeon and evaluating with ultrasound, MRI or potentially other imaging techniques.
+
+Source: From the IWGDF guidelines 2015.",Table 4: Factors indicating that hospitalization may be necessary
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+Table 2: Child (2 months to 59 months of age) with cough and or difficulty in breathingª: Presenting to a Health worker (ASHA, ANM)
+
+In addition in children with cough or difficult breathing, the respiratory rate is counted and patient assessed for presence of lower chest indrawing.
+
+<table><tr><th>Signs</th><th>Classify as</th><th>Management</th></tr><tr><td>General danger signs (inability to
+breastfeed or drink, lethargy or
+reduced level of consciousness,
+convulsions)</td><td>Severe
+pneumonia</td><td>Refer to health care facility after giving
+first dose of amoxicillin for assessment
+by doctor.
+If seen by ASHA, get assessment by
+ANM*</td></tr></table>
+
+• Respiratory rate should always be counted for full 1 minute when the baby is calm and not feeding. A respiratory rate of over 50 breaths per min in children between 2mo-1 year and over 40 breaths per minute in children 1-5 years of age is called as fast breathing and this simple clinical sign is used by the health worker to identify likely cases of pneumonia in the community.
+
+• Presence of lower chest wall indrawing (LCI) - which is a definite inward movement of the lower chest wall on breathing in- identifies cases with severe disease in whom lung now is getting stiffer. It is important to point out that the definition of chest indrawing does not include intercostal or supraclavicular retractions.
+
+• Pulse oxymetry is an important tool to identify children with co-existent hypoxia (Spo₂ <92%) and should be used wherever the facilities exist with the worker.
+
+• Children with history of recurrent wheezing (respiratory distress) can be identified by the health worker and should be given an initial trial with bronchodialtors before starting antibiotics for rapid breathing. The worker should either give a single oral or equivalent inhaled doses of salbutamol (to be detailed depending on what formulation is available- mdi neb etc) and look for response over next 1 hour. In case of a good response with respiratory rate coming down and indrawing disappearing, the child may be treated with bronchodilator alone and not given any antibiotics; else the bronchodilator (salbutamol) is added to the antibiotic regimen.
+
+- The community health workers based on the assessment for danger signs, respiratory rate and chest indrawing and SpO2 (where pulse oxymetry is possible) will classify these children into action oriented categories as given in Table2 below.
+
+• Children aged 2-59 months require immediate referral if they have signs of severe pneumonia (central cyanosis, stridor at rest inability to drink or breastfeed, convulsions, lethargy, or unconsciousness or SpO2 of <92% (where facilities exist).
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Severe Pneumonia (Child 2-59 months)"",
+  ""red_flags_detected"": [
+    ""Inability to breastfeed or drink"",
+    ""Lethargy or reduced level of consciousness""
+  ],
+  ""immediate_actions"": [
+    ""Administer first dose of amoxicillin before referral"",
+    ""Immediate referral to health care facility for assessment by a doctor"",
+    ""Assess SpO2 if pulse oximetry available (refer if <92%)"",
+    ""Keep child warm and maintain airway""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""Is there presence of lower chest wall indrawing?"",
+    ""Is there central cyanosis or stridor at rest?"",
+    ""What is the respiratory rate per minute?"",
+    ""Does the child have a history of recurrent wheezing?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""Grounded in NHSRC India Standard Treatment Workflows. This is a triage aid, not a definitive diagnosis. Immediate medical assessment by a doctor is required.""
+}",,"Key Recommendations
+
+9",,"• Respiratory rate should always be counted for full 1 minute when the baby is calm and not feeding. A respiratory rate of over 50 breaths per min in children between 2mo-1 year and over 40 breaths per minute in children 1-5 years of age is called as fast breathing and this simple clinical sign is used by the health worker to identify likely cases of pneumonia in the community.
+
+• Presence of lower chest wall indrawing (LCI) - which is a definite inward movement of the lower chest wall on breathing in- identifies cases with severe disease in whom lung now is getting stiffer. It is important to point out that the definition of chest indrawing does not include intercostal or supraclavicular retractions.
+
+• Pulse oxymetry is an important tool to identify children with co-existent hypoxia (Spo₂ <92%) and should be used wherever the facilities exist with the worker.
+
+• Children with history of recurrent wheezing (respiratory distress) can be identified by the health worker and should be given an initial trial with bronchodialtors before starting antibiotics for rapid breathing. The worker should either give a single oral or equivalent inhaled doses of salbutamol (to be detailed depending on what formulation is available- mdi neb etc) and look for response over next 1 hour. In case of a good response with respiratory rate coming down and indrawing disappearing, the child may be treated with bronchodilator alone and not given any antibiotics; else the bronchodilator (salbutamol) is added to the antibiotic regimen.
+
+- The community health workers based on the assessment for danger signs, respiratory rate and chest indrawing and SpO2 (where pulse oxymetry is possible) will classify these children into action oriented categories as given in Table2 below.
+
+• Children aged 2-59 months require immediate referral if they have signs of severe pneumonia (central cyanosis, stridor at rest inability to drink or breastfeed, convulsions, lethargy, or unconsciousness or SpO2 of <92% (where facilities exist).","
+
+Table 2: Child (2 months to 59 months of age) with cough and or difficulty in breathingª: Presenting to a Health worker (ASHA, ANM)
+
+In addition in children with cough or difficult breathing, the respiratory rate is counted and patient assessed for presence of lower chest indrawing.
+
+<table><tr><th>Signs</th><th>Classify as</th><th>Management</th></tr><tr><td>General danger signs (inability to
+breastfeed or drink, lethargy or
+reduced level of consciousness,
+convulsions)</td><td>Severe
+pneumonia</td><td>Refer to health care facility after giving
+first dose of amoxicillin for assessment
+by doctor.
+If seen by ASHA, get assessment by
+ANM*</td></tr></table>
+
+• Respiratory rate should always be counted for full 1 minute when the baby is calm and not feeding. A respiratory rate of over 50 breaths per min in children between 2mo-1 year and over 40 breaths per minute in children 1-5 years of age is called as fast breathing and this simple clinical sign is used by the health worker to identify likely cases of pneumonia in the community.
+
+• Presence of lower chest wall indrawing (LCI) - which is a definite inward movement of the lower chest wall on breathing in- identifies cases with severe disease in whom lung now is getting stiffer. It is important to point out that the definition of chest indrawing does not include intercostal or supraclavicular retractions.
+
+• Pulse oxymetry is an important tool to identify children with co-existent hypoxia (Spo₂ <92%) and should be used wherever the facilities exist with the worker.
+
+• Children with history of recurrent wheezing (respiratory distress) can be identified by the health worker and should be given an initial trial with bronchodialtors before starting antibiotics for rapid breathing. The worker should either give a single oral or equivalent inhaled doses of salbutamol (to be detailed depending on what formulation is available- mdi neb etc) and look for response over next 1 hour. In case of a good response with respiratory rate coming down and indrawing disappearing, the child may be treated with bronchodilator alone and not given any antibiotics; else the bronchodilator (salbutamol) is added to the antibiotic regimen.
+
+- The community health workers based on the assessment for danger signs, respiratory rate and chest indrawing and SpO2 (where pulse oxymetry is possible) will classify these children into action oriented categories as given in Table2 below.
+
+• Children aged 2-59 months require immediate referral if they have signs of severe pneumonia (central cyanosis, stridor at rest inability to drink or breastfeed, convulsions, lethargy, or unconsciousness or SpO2 of <92% (where facilities exist).
+
+","Table 2: Child (2 months to 59 months of age) with cough and or difficulty in breathingª: Presenting to a Health worker (ASHA, ANM)","<table><tr><th>Signs</th><th>Classify as</th><th>Management</th></tr><tr><td>General danger signs (inability to
+breastfeed or drink, lethargy or
+reduced level of consciousness,
+convulsions)</td><td>Severe
+pneumonia</td><td>Refer to health care facility after giving
+first dose of amoxicillin for assessment
+by doctor.
+If seen by ASHA, get assessment by
+ANM*</td></tr></table>","In addition in children with cough or difficult breathing, the respiratory rate is counted and patient assessed for presence of lower chest indrawing.",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+Table 5. Child (2 months to 59 months of age) with cough and or difficulty in breathing:
+
+Presenting to a facility (doctor)*
+
+MANAGEMENT
+
+OPD BASED TREATMENT OF NON-SEVERE PNEUMONIA IN CHILDREN 2MO-5 YRS OF AGE SEEN IN A HEALTH FACILITY
+
+If the child has wheezing, Give 3 doses of inhaled salbutamol and reassess If there is no improvement in symptoms: classify as Severe pneumonia OR pneumonia
+
+<table><tr><th>Signs</th><th>Classify as</th><th>Management</th></tr><tr><td>General danger signs (inability to
+breastfeed or drink, lethargy or
+reduced level of consciousness,
+convulsions)
+Chest indrawing with oxygen saturation
+&lt;92% or Spo, facilities not available</td><td>Severe
+pneumonia</td><td>Admit immediately
+Administer intravenous Ampicillin (or
+Penicillin) Plus Gentamicin
+Give oxygen if saturation &lt; 92%.
+Manage airway, as appropriate.</td></tr><tr><td>Fast breathing:
+Respiratory rates
+• 2-11 months &gt;50/min
+• 12-59 months &gt;40/min
+And/or
+Chest indrawing (SpO2&gt; 92%)
+And
+No signs of severe pneumonia</td><td>Pneumonia</td><td>Home treatment
+Give Amoxycillin for 5 days
+Soothe the throat and relieve cough
+with a safe remedy
+Treat high fever if present
+Treat wheeze if present
+Assess regularly</td></tr><tr><td>No signs of severe pneumonia or
+pneumonia</td><td>No pneumonia</td><td>• Soothe the throat and relieve
+cough with safe remedy).
+• Advise the mother when to return.
+Follow up after 5 days if not
+improving.
+• If coughing for more than14
+days refer to doctor for further
+investigation</td></tr></table>
+
+- If the child has only fast breathing and / or lower with chest indrawing without danger signs, having oxygen saturation >92% in room air and is able to feed, he can be treated at home with antibiotics (Fig. 2). The patients with wheeze should be
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Severe Pneumonia Management (Child 2 months to 59 months)"",
+  ""red_flags_detected"": [
+    ""Inability to breastfeed or drink"",
+    ""Lethargy or reduced level of consciousness"",
+    ""Chest indrawing""
+  ],
+  ""immediate_actions"": [
+    ""Admit immediately"",
+    ""Administer intravenous Ampicillin (or Penicillin) Plus Gentamicin"",
+    ""Give oxygen if saturation <92%"",
+    ""Manage airway, as appropriate""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Confirm oxygen saturation level"",
+    ""Check for presence of convulsions"",
+    ""Assess ability to feed or drink""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""Based on NHSRC India Standard Treatment Workflows. This tool is for triage support only and does not replace professional medical diagnosis. Seek immediate emergency care for severe symptoms.""
+}",,"Key Recommendations
+
+15",,"- If the child has only fast breathing and / or lower with chest indrawing without danger signs, having oxygen saturation >92% in room air and is able to feed, he can be treated at home with antibiotics (Fig. 2). The patients with wheeze should be","
+
+Table 5. Child (2 months to 59 months of age) with cough and or difficulty in breathing:
+
+Presenting to a facility (doctor)*
+
+MANAGEMENT
+
+OPD BASED TREATMENT OF NON-SEVERE PNEUMONIA IN CHILDREN 2MO-5 YRS OF AGE SEEN IN A HEALTH FACILITY
+
+If the child has wheezing, Give 3 doses of inhaled salbutamol and reassess If there is no improvement in symptoms: classify as Severe pneumonia OR pneumonia
+
+<table><tr><th>Signs</th><th>Classify as</th><th>Management</th></tr><tr><td>General danger signs (inability to
+breastfeed or drink, lethargy or
+reduced level of consciousness,
+convulsions)
+Chest indrawing with oxygen saturation
+&lt;92% or Spo, facilities not available</td><td>Severe
+pneumonia</td><td>Admit immediately
+Administer intravenous Ampicillin (or
+Penicillin) Plus Gentamicin
+Give oxygen if saturation &lt; 92%.
+Manage airway, as appropriate.</td></tr><tr><td>Fast breathing:
+Respiratory rates
+• 2-11 months &gt;50/min
+• 12-59 months &gt;40/min
+And/or
+Chest indrawing (SpO2&gt; 92%)
+And
+No signs of severe pneumonia</td><td>Pneumonia</td><td>Home treatment
+Give Amoxycillin for 5 days
+Soothe the throat and relieve cough
+with a safe remedy
+Treat high fever if present
+Treat wheeze if present
+Assess regularly</td></tr><tr><td>No signs of severe pneumonia or
+pneumonia</td><td>No pneumonia</td><td>• Soothe the throat and relieve
+cough with safe remedy).
+• Advise the mother when to return.
+Follow up after 5 days if not
+improving.
+• If coughing for more than14
+days refer to doctor for further
+investigation</td></tr></table>
+
+- If the child has only fast breathing and / or lower with chest indrawing without danger signs, having oxygen saturation >92% in room air and is able to feed, he can be treated at home with antibiotics (Fig. 2). The patients with wheeze should be
+
+","Table 5. Child (2 months to 59 months of age) with cough and or difficulty in breathing:
+
+Presenting to a facility (doctor)*
+
+MANAGEMENT
+
+OPD BASED TREATMENT OF NON-SEVERE PNEUMONIA IN CHILDREN 2MO-5 YRS OF AGE SEEN IN A HEALTH FACILITY","<table><tr><th>Signs</th><th>Classify as</th><th>Management</th></tr><tr><td>General danger signs (inability to
+breastfeed or drink, lethargy or
+reduced level of consciousness,
+convulsions)
+Chest indrawing with oxygen saturation
+&lt;92% or Spo, facilities not available</td><td>Severe
+pneumonia</td><td>Admit immediately
+Administer intravenous Ampicillin (or
+Penicillin) Plus Gentamicin
+Give oxygen if saturation &lt; 92%.
+Manage airway, as appropriate.</td></tr><tr><td>Fast breathing:
+Respiratory rates
+• 2-11 months &gt;50/min
+• 12-59 months &gt;40/min
+And/or
+Chest indrawing (SpO2&gt; 92%)
+And
+No signs of severe pneumonia</td><td>Pneumonia</td><td>Home treatment
+Give Amoxycillin for 5 days
+Soothe the throat and relieve cough
+with a safe remedy
+Treat high fever if present
+Treat wheeze if present
+Assess regularly</td></tr><tr><td>No signs of severe pneumonia or
+pneumonia</td><td>No pneumonia</td><td>• Soothe the throat and relieve
+cough with safe remedy).
+• Advise the mother when to return.
+Follow up after 5 days if not
+improving.
+• If coughing for more than14
+days refer to doctor for further
+investigation</td></tr></table>","If the child has wheezing, Give 3 doses of inhaled salbutamol and reassess If there is no improvement in symptoms: classify as Severe pneumonia OR pneumonia",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+4.3. PROVIDER & SETTING
+
+4.4. COUNSELING & REFERRAL
+
+CLINICAL PATHWAY 9: TREATMENT OF DRY EYE DISEASE BASED ON LEVEL OF CARE
+
+
+
+
+
+4.3.1. If you are a health care provider other than an ophthalmologist, refer patients with dry eye who have moderate or severe pain, lack of response to therapy, corneal infiltration or ulceration, or visual loss to an ophthalmologist
+
+4.4.1. Educate patients with dry eye about the chronic nature of the disease process and provide specific instructions for therapeutic regimens
+
+4.4.2. Periodically reassess the patients' compliance and understanding of the disease, the risks for associated structural changes and re inform the patient as necessary
+
+","{
+  ""triage_level"": ""YELLOW_URGENT"",
+  ""suspected_pathway"": ""CLINICAL PATHWAY 9: TREATMENT OF DRY EYE DISEASE BASED ON LEVEL OF CARE"",
+  ""red_flags_detected"": [
+    ""Moderate or severe pain"",
+    ""Visual loss"",
+    ""Lack of response to therapy"",
+    ""Corneal infiltration or ulceration""
+  ],
+  ""immediate_actions"": [
+    ""Refer the patient to an ophthalmologist"",
+    ""Advise patient against self-administration of unprescribed ocular drops"",
+    ""Educate the patient about the chronic nature of the disease process"",
+    ""Provide specific instructions for therapeutic regimens"",
+    ""Periodically reassess the patient's compliance and understanding of the disease""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Are you experiencing moderate or severe eye pain?"",
+    ""Have you noticed any visual loss, and if so, is it blurred or sudden?"",
+    ""Are there any signs of corneal infiltration or ulceration?"",
+    ""Which previous therapies have been attempted, and was there a lack of response?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""This triage assistance is grounded in NHSRC India Standard Treatment Workflows. It does not constitute a final diagnosis. If you are a healthcare provider other than an ophthalmologist, refer patients with identified red flags to an ophthalmologist. Always consult a qualified healthcare professional for medical advice.""
+}","Primary Care Providers - Primary health centres, Optometrists, Ophthalmic Assistansts, Non
+Ophthalmologist Primary care Providers
+
+Secondary Care- Comprehensive Ophthalmologists
+Treatment of mild dry eyes
+Guide & Counsel patients. Tertiary Care Providers: medical
+Refer to secondary level care in case of exacerbation Moderate Dry Eyes Treatment of Mild to Specialist Ophthalmologists Colleges, Tertiary eye care Institutes,
+of dry eye symptoms, Diagnose and treat etiological
+blurring of vision, presence In instances of visual loss, factors of dry eyes
+of lid abnormalities or No pain non responsive to
+response to treatment with conservative treatment, Treat Complications in severe
+Tear Substitutes. lack of response to therapy, dry eye disease
+presence of corneal
+infiltration or ulceration, refer Lid correction/other major
+to tertiary level of care surgeries for dry eye
+management
+Refer to medical Specialist or
+Rheumatologist for dry eye
+patients with systemicimmune
+dysfunction/connective tissue
+diseas/RA or those requiring
+immunosuppression","Recommendations
+
+23",,"4.3.1. If you are a health care provider other than an ophthalmologist, refer patients with dry eye who have moderate or severe pain, lack of response to therapy, corneal infiltration or ulceration, or visual loss to an ophthalmologist
+
+4.4.1. Educate patients with dry eye about the chronic nature of the disease process and provide specific instructions for therapeutic regimens
+
+4.4.2. Periodically reassess the patients' compliance and understanding of the disease, the risks for associated structural changes and re inform the patient as necessary","
+
+4.3. PROVIDER & SETTING
+
+4.4. COUNSELING & REFERRAL
+
+CLINICAL PATHWAY 9: TREATMENT OF DRY EYE DISEASE BASED ON LEVEL OF CARE
+
+
+
+
+
+4.3.1. If you are a health care provider other than an ophthalmologist, refer patients with dry eye who have moderate or severe pain, lack of response to therapy, corneal infiltration or ulceration, or visual loss to an ophthalmologist
+
+4.4.1. Educate patients with dry eye about the chronic nature of the disease process and provide specific instructions for therapeutic regimens
+
+4.4.2. Periodically reassess the patients' compliance and understanding of the disease, the risks for associated structural changes and re inform the patient as necessary
+
+","4.3. PROVIDER & SETTING
+
+4.4. COUNSELING & REFERRAL
+
+CLINICAL PATHWAY 9: TREATMENT OF DRY EYE DISEASE BASED ON LEVEL OF CARE",,,
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+ANNEXURE 1: PATHWAYS: CLASSIFICATION, ASSESSMENT,
+MANAGEMENT
+
+PATHWAYS: CLASSIFICATION, ASSESSMENT, MANAGEMENT
+
+PATHWAY 3: CLASSIFICATION PATHWAY
+
+
+
+
+
+
+
+","{
+  ""triage_level"": ""INSUFFICIENT_INFO"",
+  ""suspected_pathway"": ""Pathway 3: Classification Pathway (Criteria Undefined in Excerpt)"",
+  ""red_flags_detected"": [],
+  ""immediate_actions"": [
+    ""Retrieve the complete NHSRC Standard Treatment Workflow for Pathway 3"",
+    ""Conduct a full primary care assessment, including patient history and vital signs"",
+    ""Do not initiate treatment based on incomplete guidelines""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""What are the patient's specific symptoms and current vital signs?"",
+    ""Is there a history of comorbidities or emergency signs?"",
+    ""What are the classification criteria defined in the full Pathway 3 document?""
+  ],
+  ""referral_required"": false,
+  ""disclaimer"": ""ArogyaEdge is an offline assistant grounded in NHSRC India Standard Treatment Workflows. The provided guideline excerpt lacks clinical criteria. This output is a simulation and not valid for actual patient care. Consult a qualified healthcare professional.""
+}","Screening by non-physician medical staff or physician Any person > 18 years of age seeking Targeted screening at community level, of age >50 years, care at clinic level obese, smokers, those with any CVD, or family history of hypertension/premature CVD 2 sets of BP readings on 2 occasions using validated device and standardised BP measurement procedure are > 140 mm systolic and/or >90 mm diastolic (>150/90 mm in those >80 years) Assess Risk Factors -Advice on lifestyle modifications- Urgent referral if BP >180 mm systolic &/ or >110 mm diastolic Referral to PHC for diagnosis, assessment and management Register in HT registry Patient referred back to primary care team for follow up and monitoring
+
+Grade 1 HT
+SBP: 140-159 mm Hg
+&/or
+DBP: 90-99 mm Hg
+
+Grade 2 HT
+SBP: 160-179 mm Hg Hypertensive urgency: severe
+Patient with SBP > 140 mm &/or asymptomatic hypertension
+and/or DBP > 92 mm DBP: 100-109 mm Hg
+documented by at least 2
+readings each on 2 visits using Grade 3 HT Hypertensive emergency:
+a standardised BP SBP: ≥ 180 mm Hg severe HT with acute
+measurement procedure &/or cardiac/neurologic/
+DBP: ≥ 110 mm Hg renal/retinal dysfunction
+
+Isolated Systolic Hypertension:
+SBP 140 mm Hg (if age<80 years), ≥ 150 mm Hg
+(ifage >80 years) AND DBP < 90 mm Hg","Key Recommendations
+
+37",,,"ANNEXURE 1: PATHWAYS: CLASSIFICATION, ASSESSMENT,
+MANAGEMENT
+
+PATHWAYS: CLASSIFICATION, ASSESSMENT, MANAGEMENT
+
+PATHWAY 3: CLASSIFICATION PATHWAY
+
+
+
+
+
+
+
+","PATHWAYS: CLASSIFICATION, ASSESSMENT, MANAGEMENT
+
+PATHWAY 3: CLASSIFICATION PATHWAY",,,"ANNEXURE 1: PATHWAYS: CLASSIFICATION, ASSESSMENT,
+MANAGEMENT"
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+4.2.2 Classification of Diabetic foot:
+
+4.2.3 Referral for Diabetic foot problems
+
+Table 3: Characteristics suggesting a more serious diabetic foot infection
+
+(Also refer to Table 3 and 4 for explanatory notes.)
+
+Source: From the IWGDF guidelines 2015
+
+<table><tr><th colspan=""2"">A- Findings suggesting a more serious diabetic foot infection</th></tr><tr><td colspan=""2"">Wound specific</td></tr><tr><td>Wound</td><td>Penetrates to subcutaneous tissues, (e.g., fascia, tendon, muscle, joint, bone)</td></tr><tr><td>Cellulitis</td><td>Extensive (&gt;2 cm), distance from ulceration or rapidly progressive</td></tr><tr><td>Local signs</td><td>Severe inflammation or induration, crepitus, bullae, discoloration, necrosis or
+gangrene, ecchymoses or petechiae, new anaesthesia</td></tr><tr><td colspan=""2"">General</td></tr><tr><td>Presentation</td><td>Acute onset/worsening or rapidly progressive</td></tr><tr><td>Systemic signs</td><td>Fever, chills, hypotension, confusion, volume depletion</td></tr><tr><td>Laboratory tests</td><td>Leukocytosis, very high C-reactive protein or erythrocyte sedimentation
+rate, severe/worsening hyperglycemia, acidosis, new/worsening azotaemia,
+electrolyte abnormalities</td></tr><tr><td>Complicating
+features</td><td>Presence of a foreign body (accidental or surgically implanted), puncture
+wound, deep abscess, arterial or venous insufficiency, lymphedema,
+immunosuppressive illness or treatment</td></tr><tr><td>Current treatment</td><td>Progression while on apparently appropriate antibiotic and supportive therapy</td></tr></table>
+
+- 4.2.2a. Assess the severity of any diabetic foot infection using the Infectious Diseases Society of America/ International Working Group on the Diabetic Foot Classification system. Abbreviations: IDSA, Infectious Diseases Society of America; PaCO2, partial pressure of arterial carbon dioxide; PEDIS, perfusion, extent/size, depth/tissue loss, infection, and sensation; SIRS, systemic inflammatory response syndrome.
+
+- 4.2.2 b. Do not use the Wagner classification system to assess the severity of a diabetic foot ulcer.
+
+- 4.2.2a. Initially hospitalize all patients with a severe infection, selected patients with a moderate infection with complicating features (eg, severe peripheral arterial disease [PAD] or lack of home support), and any patient unable to comply with the required outpatient treatment regimen for psychological or social reasons. Also hospitalize patients who do not meet any of these criteria, but are failing to improve with outpatient therapy.
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Severe Diabetic Foot Infection"",
+  ""red_flags_detected"": [
+    ""Wound penetrates to subcutaneous tissues (e.g., fascia, tendon, muscle, joint, bone)"",
+    ""Extensive (>2 cm) or rapidly progressive cellulitis extending from ulceration"",
+    ""Local signs: Severe inflammation or induration"",
+    ""Systemic signs: Fever and chills""
+  ],
+  ""immediate_actions"": [
+    ""Initially hospitalize the patient immediately for severe infection"",
+    ""Assess severity using the IDSA/IWGDF classification system"",
+    ""Do not use the Wagner classification system"",
+    ""Evaluate for complicating features (e.g., arterial insufficiency, immunosuppression)"",
+    ""Stabilize systemic vitals and initiate systemic antibiotic therapy""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""Are there any signs of hypotension, confusion, or volume depletion?"",
+    ""Is there evidence of local complications such as crepitus, necrosis, gangrene, or deep abscess?"",
+    ""Are laboratory tests indicating leukocytosis, acidosis, or severe hyperglycemia?"",
+    ""Is the infection progressing despite apparently appropriate antibiotic therapy?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""ArogyaEdge triage is grounded in NHSRC India Standard Treatment Workflows. This is not a substitute for professional medical diagnosis or treatment. Immediate clinical evaluation by a qualified healthcare provider is required.""
+}",,"12
+
+The Diabetic Foot | Prevention and Management in India",,"- 4.2.2a. Assess the severity of any diabetic foot infection using the Infectious Diseases Society of America/ International Working Group on the Diabetic Foot Classification system. Abbreviations: IDSA, Infectious Diseases Society of America; PaCO2, partial pressure of arterial carbon dioxide; PEDIS, perfusion, extent/size, depth/tissue loss, infection, and sensation; SIRS, systemic inflammatory response syndrome.
+
+- 4.2.2 b. Do not use the Wagner classification system to assess the severity of a diabetic foot ulcer.
+
+- 4.2.2a. Initially hospitalize all patients with a severe infection, selected patients with a moderate infection with complicating features (eg, severe peripheral arterial disease [PAD] or lack of home support), and any patient unable to comply with the required outpatient treatment regimen for psychological or social reasons. Also hospitalize patients who do not meet any of these criteria, but are failing to improve with outpatient therapy.","
+
+4.2.2 Classification of Diabetic foot:
+
+4.2.3 Referral for Diabetic foot problems
+
+Table 3: Characteristics suggesting a more serious diabetic foot infection
+
+(Also refer to Table 3 and 4 for explanatory notes.)
+
+Source: From the IWGDF guidelines 2015
+
+<table><tr><th colspan=""2"">A- Findings suggesting a more serious diabetic foot infection</th></tr><tr><td colspan=""2"">Wound specific</td></tr><tr><td>Wound</td><td>Penetrates to subcutaneous tissues, (e.g., fascia, tendon, muscle, joint, bone)</td></tr><tr><td>Cellulitis</td><td>Extensive (&gt;2 cm), distance from ulceration or rapidly progressive</td></tr><tr><td>Local signs</td><td>Severe inflammation or induration, crepitus, bullae, discoloration, necrosis or
+gangrene, ecchymoses or petechiae, new anaesthesia</td></tr><tr><td colspan=""2"">General</td></tr><tr><td>Presentation</td><td>Acute onset/worsening or rapidly progressive</td></tr><tr><td>Systemic signs</td><td>Fever, chills, hypotension, confusion, volume depletion</td></tr><tr><td>Laboratory tests</td><td>Leukocytosis, very high C-reactive protein or erythrocyte sedimentation
+rate, severe/worsening hyperglycemia, acidosis, new/worsening azotaemia,
+electrolyte abnormalities</td></tr><tr><td>Complicating
+features</td><td>Presence of a foreign body (accidental or surgically implanted), puncture
+wound, deep abscess, arterial or venous insufficiency, lymphedema,
+immunosuppressive illness or treatment</td></tr><tr><td>Current treatment</td><td>Progression while on apparently appropriate antibiotic and supportive therapy</td></tr></table>
+
+- 4.2.2a. Assess the severity of any diabetic foot infection using the Infectious Diseases Society of America/ International Working Group on the Diabetic Foot Classification system. Abbreviations: IDSA, Infectious Diseases Society of America; PaCO2, partial pressure of arterial carbon dioxide; PEDIS, perfusion, extent/size, depth/tissue loss, infection, and sensation; SIRS, systemic inflammatory response syndrome.
+
+- 4.2.2 b. Do not use the Wagner classification system to assess the severity of a diabetic foot ulcer.
+
+- 4.2.2a. Initially hospitalize all patients with a severe infection, selected patients with a moderate infection with complicating features (eg, severe peripheral arterial disease [PAD] or lack of home support), and any patient unable to comply with the required outpatient treatment regimen for psychological or social reasons. Also hospitalize patients who do not meet any of these criteria, but are failing to improve with outpatient therapy.
+
+","4.2.2 Classification of Diabetic foot:
+
+4.2.3 Referral for Diabetic foot problems
+
+Table 3: Characteristics suggesting a more serious diabetic foot infection","<table><tr><th colspan=""2"">A- Findings suggesting a more serious diabetic foot infection</th></tr><tr><td colspan=""2"">Wound specific</td></tr><tr><td>Wound</td><td>Penetrates to subcutaneous tissues, (e.g., fascia, tendon, muscle, joint, bone)</td></tr><tr><td>Cellulitis</td><td>Extensive (&gt;2 cm), distance from ulceration or rapidly progressive</td></tr><tr><td>Local signs</td><td>Severe inflammation or induration, crepitus, bullae, discoloration, necrosis or
+gangrene, ecchymoses or petechiae, new anaesthesia</td></tr><tr><td colspan=""2"">General</td></tr><tr><td>Presentation</td><td>Acute onset/worsening or rapidly progressive</td></tr><tr><td>Systemic signs</td><td>Fever, chills, hypotension, confusion, volume depletion</td></tr><tr><td>Laboratory tests</td><td>Leukocytosis, very high C-reactive protein or erythrocyte sedimentation
+rate, severe/worsening hyperglycemia, acidosis, new/worsening azotaemia,
+electrolyte abnormalities</td></tr><tr><td>Complicating
+features</td><td>Presence of a foreign body (accidental or surgically implanted), puncture
+wound, deep abscess, arterial or venous insufficiency, lymphedema,
+immunosuppressive illness or treatment</td></tr><tr><td>Current treatment</td><td>Progression while on apparently appropriate antibiotic and supportive therapy</td></tr></table>","(Also refer to Table 3 and 4 for explanatory notes.)
+
+Source: From the IWGDF guidelines 2015",
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+
+
+
+
+
+
+<table><tr><th>bodies should only be removed
+during surgery under controlled
+conditions after opening up the
+chest.</th><th></th><th>bodies should only be removed
+during surgery under controlled
+conditions after opening up the
+chest
+German Trauma Society
+Guideline</th><th></th></tr><tr><td>2.3.11 A penetrating chest injury,
+which is the cause of
+hemodynamic instability in the
+patient, must undergo an
+immediate exploratory
+thoracotomy.</td><td>Adopt</td><td>A penetrating chest injury, which
+is the cause of hemodynamic
+instability in the patient, must
+undergo an immediate
+exploratory thoracotomy
+German Trauma Society
+Guideline</td><td></td></tr><tr><td>2.3.12 A thoracotomy can be
+performed if there is an initial
+blood loss of 1,500 ml from the
+chest drain or if there is
+persistent blood loss of &gt; 250
+ml/h over more than 4 hours.</td><td>Adopt</td><td>A thoracotomy can be performed
+if there is an initial blood loss of
+&gt;1,500 ml from the chest drain
+or if there is persistent blood loss
+of 250 ml/h over more than 4
+hours.
+German Trauma Society
+Guideline</td><td></td></tr><tr><td colspan=""4"">2.4 Imaging in Chest Trauma</td></tr><tr><td>2.4.1 Imaging for chest trauma in
+patients with suspected chest
+trauma should be performed
+urgently, and the images should
+be interpreted immediately by a
+healthcare professional with
+training and skills in this area.</td><td>Adopt</td><td>Imaging for chest trauma in
+patients with suspected chest
+trauma should be performed
+urgently, and the images should
+be interpreted immediately by a
+healthcare professional with
+training and skills in this area
+NICE Guideline [NG39]</td><td></td></tr><tr><td>2.4.2 Consider immediate chest
+X-ray and/or eFAST (extended
+focused assessment with
+sonography for trauma) as part of
+the primary survey to assess
+chest trauma with severe
+respiratory compromise.</td><td>Adapt</td><td>Consider immediate chest X-ray
+and/or eFAST (extended focused
+assessment with sonography for
+trauma) as part of the primary
+survey to assess chest trauma in
+adults (16 or over) with severe
+respiratory compromise
+NICE Guideline [NG39]</td><td>As this document
+focuses only in
+adults more than
+18 years of age.</td></tr><tr><td>2.4.3 Consider immediate CT for
+those with suspected chest
+trauma without severe respiratory
+compromise who are
+responding to resuscitation or</td><td>Adapt</td><td>Consider immediate CT for
+adults (16 or over) with
+suspected chest trauma without
+severe respiratory compromise
+who are responding to</td><td>As this document
+focuses only in
+adults more than
+18 years of age.</td></tr></table>
+
+
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Penetrating Chest Trauma"",
+  ""red_flags_detected"": [
+    ""Penetrating chest injury causing hemodynamic instability"",
+    ""Risk of massive hemothorax (>1500 ml initial output or >250 ml/h over 4 hours)"",
+    ""Severe respiratory compromise""
+  ],
+  ""immediate_actions"": [
+    ""Prepare for immediate exploratory thoracotomy due to hemodynamic instability"",
+    ""Ensure embedded bodies are not removed outside of controlled surgical conditions"",
+    ""Perform urgent chest X-ray and/or eFAST as part of the primary survey, with immediate interpretation by a trained healthcare professional"",
+    ""Strictly monitor chest drain output"",
+    ""Consider CT only if the patient is responding to resuscitation and has no severe respiratory compromise""
+  ],
+  ""safety_abstention"": true,
+  ""clarifying_questions"": [
+    ""Is the patient currently hemodynamically unstable?"",
+    ""What is the exact volume of blood loss from the chest drain?"",
+    ""Is the patient experiencing severe respiratory compromise?"",
+    ""Is the patient responding to initial resuscitation efforts?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""This triage assistance is based on NHSRC India Standard Treatment Workflows and adopted trauma guidelines. It does not replace professional medical judgment. Immediate surgical intervention is required for hemodynamically unstable penetrating chest injuries.""
+}",,"Standard Treatment Guidelines-Major Trauma
+
+45 45",,,"
+
+
+
+
+
+<table><tr><th>bodies should only be removed
+during surgery under controlled
+conditions after opening up the
+chest.</th><th></th><th>bodies should only be removed
+during surgery under controlled
+conditions after opening up the
+chest
+German Trauma Society
+Guideline</th><th></th></tr><tr><td>2.3.11 A penetrating chest injury,
+which is the cause of
+hemodynamic instability in the
+patient, must undergo an
+immediate exploratory
+thoracotomy.</td><td>Adopt</td><td>A penetrating chest injury, which
+is the cause of hemodynamic
+instability in the patient, must
+undergo an immediate
+exploratory thoracotomy
+German Trauma Society
+Guideline</td><td></td></tr><tr><td>2.3.12 A thoracotomy can be
+performed if there is an initial
+blood loss of 1,500 ml from the
+chest drain or if there is
+persistent blood loss of &gt; 250
+ml/h over more than 4 hours.</td><td>Adopt</td><td>A thoracotomy can be performed
+if there is an initial blood loss of
+&gt;1,500 ml from the chest drain
+or if there is persistent blood loss
+of 250 ml/h over more than 4
+hours.
+German Trauma Society
+Guideline</td><td></td></tr><tr><td colspan=""4"">2.4 Imaging in Chest Trauma</td></tr><tr><td>2.4.1 Imaging for chest trauma in
+patients with suspected chest
+trauma should be performed
+urgently, and the images should
+be interpreted immediately by a
+healthcare professional with
+training and skills in this area.</td><td>Adopt</td><td>Imaging for chest trauma in
+patients with suspected chest
+trauma should be performed
+urgently, and the images should
+be interpreted immediately by a
+healthcare professional with
+training and skills in this area
+NICE Guideline [NG39]</td><td></td></tr><tr><td>2.4.2 Consider immediate chest
+X-ray and/or eFAST (extended
+focused assessment with
+sonography for trauma) as part of
+the primary survey to assess
+chest trauma with severe
+respiratory compromise.</td><td>Adapt</td><td>Consider immediate chest X-ray
+and/or eFAST (extended focused
+assessment with sonography for
+trauma) as part of the primary
+survey to assess chest trauma in
+adults (16 or over) with severe
+respiratory compromise
+NICE Guideline [NG39]</td><td>As this document
+focuses only in
+adults more than
+18 years of age.</td></tr><tr><td>2.4.3 Consider immediate CT for
+those with suspected chest
+trauma without severe respiratory
+compromise who are
+responding to resuscitation or</td><td>Adapt</td><td>Consider immediate CT for
+adults (16 or over) with
+suspected chest trauma without
+severe respiratory compromise
+who are responding to</td><td>As this document
+focuses only in
+adults more than
+18 years of age.</td></tr></table>
+
+
+
+",,"<table><tr><th>bodies should only be removed
+during surgery under controlled
+conditions after opening up the
+chest.</th><th></th><th>bodies should only be removed
+during surgery under controlled
+conditions after opening up the
+chest
+German Trauma Society
+Guideline</th><th></th></tr><tr><td>2.3.11 A penetrating chest injury,
+which is the cause of
+hemodynamic instability in the
+patient, must undergo an
+immediate exploratory
+thoracotomy.</td><td>Adopt</td><td>A penetrating chest injury, which
+is the cause of hemodynamic
+instability in the patient, must
+undergo an immediate
+exploratory thoracotomy
+German Trauma Society
+Guideline</td><td></td></tr><tr><td>2.3.12 A thoracotomy can be
+performed if there is an initial
+blood loss of 1,500 ml from the
+chest drain or if there is
+persistent blood loss of &gt; 250
+ml/h over more than 4 hours.</td><td>Adopt</td><td>A thoracotomy can be performed
+if there is an initial blood loss of
+&gt;1,500 ml from the chest drain
+or if there is persistent blood loss
+of 250 ml/h over more than 4
+hours.
+German Trauma Society
+Guideline</td><td></td></tr><tr><td colspan=""4"">2.4 Imaging in Chest Trauma</td></tr><tr><td>2.4.1 Imaging for chest trauma in
+patients with suspected chest
+trauma should be performed
+urgently, and the images should
+be interpreted immediately by a
+healthcare professional with
+training and skills in this area.</td><td>Adopt</td><td>Imaging for chest trauma in
+patients with suspected chest
+trauma should be performed
+urgently, and the images should
+be interpreted immediately by a
+healthcare professional with
+training and skills in this area
+NICE Guideline [NG39]</td><td></td></tr><tr><td>2.4.2 Consider immediate chest
+X-ray and/or eFAST (extended
+focused assessment with
+sonography for trauma) as part of
+the primary survey to assess
+chest trauma with severe
+respiratory compromise.</td><td>Adapt</td><td>Consider immediate chest X-ray
+and/or eFAST (extended focused
+assessment with sonography for
+trauma) as part of the primary
+survey to assess chest trauma in
+adults (16 or over) with severe
+respiratory compromise
+NICE Guideline [NG39]</td><td>As this document
+focuses only in
+adults more than
+18 years of age.</td></tr><tr><td>2.4.3 Consider immediate CT for
+those with suspected chest
+trauma without severe respiratory
+compromise who are
+responding to resuscitation or</td><td>Adapt</td><td>Consider immediate CT for
+adults (16 or over) with
+suspected chest trauma without
+severe respiratory compromise
+who are responding to</td><td>As this document
+focuses only in
+adults more than
+18 years of age.</td></tr></table>",,
+"You are ArogyaEdge, an offline primary-care clinical triage assistant grounded in NHSRC India Standard Treatment Workflows. Based strictly on the provided NHSRC guideline excerpt, create a realistic patient presentation and return ONLY the valid JSON clinical triage object.
+
+REFERRAL CRITERIA
+
+
+
+
+
+<table><tr><th>Vasculotoxic envenomation</th><th>Neurotoxic Envenomation</th></tr><tr><td>If no ASV is available, transfer to a hospital
+(where ASV availability is confirmed over the
+phone).
+If 20 WBCT is ""not clotted"" after loading dose of
+10 vials of ASV as in case of Viper bite.
+If patient is continuing to bleed even after full
+dose of ASV transfer to a tertiary care medical
+college or higher level of health facility.
+Progressive septicaemia
+Signs of kidney injury or abnormal kidney
+function test transfer to a tertiary care medical
+college or higher level of health facility.</td><td>Progressive neuroparalysis - transfer with
+life support in ambulance for mechanical
+ventilation (Battery operated Transport
+Ventilator) operated by qualified staff or ambu
+bag as a last resort to a hospital where facility
+of a ventilator is available.
+The key criteria to determine need for
+mechanical ventilation is the 'neck lift' to
+elicit broken neck sign.
+Check frequently on patient's ability to
+perform a neck lift.
+If they are able to carry out the neck lift
+action continue treatment until recovery in
+the PHC.
+If patient cannot perform neck lift action,
+immediately refer the patient to a hospital
+with a mechanical ventilator.
+Very young children may not be able to
+follow commands for neck lift.
+Other tests which indicate descending
+paralysis are declining single breath count,
+pooling of saliva.
+Oxygen saturation &lt;90% using pulse
+oximetry indicates requirement for ventilator
+support.</td></tr></table>
+
+
+
+","{
+  ""triage_level"": ""RED_EMERGENCY"",
+  ""suspected_pathway"": ""Neurotoxic Envenomation"",
+  ""red_flags_detected"": [
+    ""Unable to perform neck lift action (broken neck sign)"",
+    ""Progressive neuroparalysis"",
+    ""Pooling of saliva"",
+    ""Oxygen saturation <90% on pulse oximetry""
+  ],
+  ""immediate_actions"": [
+    ""Immediately refer the patient to a hospital with a mechanical ventilator"",
+    ""Transfer with life support in an ambulance operated by qualified staff"",
+    ""Utilize a battery-operated Transport Ventilator, or an ambu bag as a last resort, during transfer""
+  ],
+  ""safety_abstention"": false,
+  ""clarifying_questions"": [
+    ""Is the patient a very young child who may be unable to follow commands for the neck lift test?"",
+    ""Has there been a decline in the patient's single breath count?""
+  ],
+  ""referral_required"": true,
+  ""disclaimer"": ""This triage assistance is grounded in NHSRC India Standard Treatment Workflows and is intended for use by healthcare providers. It does not replace professional clinical judgment.""
+}",,"Referral Criteria
+
+51",,,"REFERRAL CRITERIA
+
+
+
+
+
+<table><tr><th>Vasculotoxic envenomation</th><th>Neurotoxic Envenomation</th></tr><tr><td>If no ASV is available, transfer to a hospital
+(where ASV availability is confirmed over the
+phone).
+If 20 WBCT is ""not clotted"" after loading dose of
+10 vials of ASV as in case of Viper bite.
+If patient is continuing to bleed even after full
+dose of ASV transfer to a tertiary care medical
+college or higher level of health facility.
+Progressive septicaemia
+Signs of kidney injury or abnormal kidney
+function test transfer to a tertiary care medical
+college or higher level of health facility.</td><td>Progressive neuroparalysis - transfer with
+life support in ambulance for mechanical
+ventilation (Battery operated Transport
+Ventilator) operated by qualified staff or ambu
+bag as a last resort to a hospital where facility
+of a ventilator is available.
+The key criteria to determine need for
+mechanical ventilation is the 'neck lift' to
+elicit broken neck sign.
+Check frequently on patient's ability to
+perform a neck lift.
+If they are able to carry out the neck lift
+action continue treatment until recovery in
+the PHC.
+If patient cannot perform neck lift action,
+immediately refer the patient to a hospital
+with a mechanical ventilator.
+Very young children may not be able to
+follow commands for neck lift.
+Other tests which indicate descending
+paralysis are declining single breath count,
+pooling of saliva.
+Oxygen saturation &lt;90% using pulse
+oximetry indicates requirement for ventilator
+support.</td></tr></table>
+
+
+
+",,"<table><tr><th>Vasculotoxic envenomation</th><th>Neurotoxic Envenomation</th></tr><tr><td>If no ASV is available, transfer to a hospital
+(where ASV availability is confirmed over the
+phone).
+If 20 WBCT is ""not clotted"" after loading dose of
+10 vials of ASV as in case of Viper bite.
+If patient is continuing to bleed even after full
+dose of ASV transfer to a tertiary care medical
+college or higher level of health facility.
+Progressive septicaemia
+Signs of kidney injury or abnormal kidney
+function test transfer to a tertiary care medical
+college or higher level of health facility.</td><td>Progressive neuroparalysis - transfer with
+life support in ambulance for mechanical
+ventilation (Battery operated Transport
+Ventilator) operated by qualified staff or ambu
+bag as a last resort to a hospital where facility
+of a ventilator is available.
+The key criteria to determine need for
+mechanical ventilation is the 'neck lift' to
+elicit broken neck sign.
+Check frequently on patient's ability to
+perform a neck lift.
+If they are able to carry out the neck lift
+action continue treatment until recovery in
+the PHC.
+If patient cannot perform neck lift action,
+immediately refer the patient to a hospital
+with a mechanical ventilator.
+Very young children may not be able to
+follow commands for neck lift.
+Other tests which indicate descending
+paralysis are declining single breath count,
+pooling of saliva.
+Oxygen saturation &lt;90% using pulse
+oximetry indicates requirement for ventilator
+support.</td></tr></table>",,REFERRAL CRITERIA
