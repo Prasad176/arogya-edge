@@ -88,7 +88,9 @@ class TestArogyaEdge(unittest.TestCase):
         import torch
 
         self.assertEqual(_select_token_budget("Adult with cough SpO2 95%", None), 256)
+        self.assertEqual(_select_token_budget("Adult with cough SpO2 95%", None, True), 512)
         self.assertEqual(_select_token_budget("बच्चे को तेज बुखार है", None), 512)
+        self.assertEqual(_select_token_budget("35 ఏళ్ల రైతుకు పాము కరిచింది", None), 640)
         self.assertEqual(_select_token_budget("Adult", 384), 384)
 
         class DummyTok:

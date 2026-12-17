@@ -163,9 +163,15 @@ class JsonObjectStoppingCriteria(StoppingCriteria):
         return False
 
 
-def _select_token_budget(patient_note: str, requested: int | None) -> int:
+def _select_token_budget(patient_note: str, requested: int | None, compare_base: bool = False) -> int:
     if requested is not None:
         return requested
+    # Tamil/Telugu BPE sequences run slightly longer than Devanagari/Latin; early JSON stop still exits as soon as '}' closes.
+    if any(0x0B80 <= ord(ch) <= 0x0CFF for ch in patient_note):
+        return 640
+    # Give verbose Base outputs 512 tokens in comparison mode; early JSON stop still halts compact adapted runs fast.
+    if compare_base:
+        return 512
     # Non-ASCII Indic scripts have higher BPE token fertility per field.
     has_non_ascii = any(ord(ch) > 127 for ch in patient_note)
     return 512 if has_non_ascii else 256
@@ -206,8 +212,9 @@ def _postprocess(
     disable_adapter: bool,
 ) -> dict:
     parsed = _extract_json(raw)
-    guard_status = "UNPARSED"
-    if not disable_adapter:
+    if disable_adapter:
+        guard_status = "DISABLED (Base)" if parsed else "UNPARSED"
+    else:
         parsed, guard_status = apply_safety_guard(patient_note, parsed)
     tok_per_s = round(gen_tokens / max(latency_s, 0.05), 1)
     return {
@@ -290,7 +297,7 @@ def health() -> dict:
 
 @app.post("/api/triage")
 async def run_triage(req: TriageRequest) -> dict:
-    max_tokens = _select_token_budget(req.patient_note, req.max_new_tokens)
+    max_tokens = _select_token_budget(req.patient_note, req.max_new_tokens, req.compare_base)
     cache_key = (req.patient_note.strip(), req.compare_base, max_tokens)
     cached = _cache_get(cache_key)
     if cached is not None:
@@ -313,7 +320,7 @@ async def run_triage(req: TriageRequest) -> dict:
 
 @app.post("/api/triage/stream")
 async def stream_triage(req: TriageRequest, request: Request):
-    max_tokens = _select_token_budget(req.patient_note, req.max_new_tokens)
+    max_tokens = _select_token_budget(req.patient_note, req.max_new_tokens, req.compare_base)
     cache_key = (req.patient_note.strip(), req.compare_base, max_tokens)
     cached = _cache_get(cache_key)
 
