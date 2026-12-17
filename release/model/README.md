@@ -20,10 +20,11 @@ tags:
 library_name: peft
 ---
 
-# ArogyaEdge-4B
+# ArogyaPulse-4B (`arogya-edge`)
 
 Domain-adapted 4B LoRA model built on `Qwen/Qwen3.5-4B` for offline primary-care clinical triage across English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi. Grounded in official NHSRC India Standard Treatment Workflows and trained on Adaption (Forge, Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
+- **GitHub Repository:** https://github.com/Prasad176/arogya-edge
 - **Hugging Face Dataset:** https://huggingface.co/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
 - **Kaggle Dataset:** https://www.kaggle.com/datasets/prasadpanther/arogya-edge-nhsrc-triage-data
 - **Hugging Face Model:** https://huggingface.co/prasadpanther/arogya-edge-4b-clinical-triage
