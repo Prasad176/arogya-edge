@@ -143,7 +143,7 @@ def main() -> None:
                     "universal_prompt": (
                         "Based strictly on this official NHSRC Standard Treatment Guideline excerpt, "
                         "create a realistic primary-care triage scenario and return ONLY the structured "
-                        "ArogyaEdge JSON triage object."
+                        "ArogyaPulse JSON triage object."
                     ),
                     "context": ctx_col,
                 },

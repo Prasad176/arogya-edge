@@ -1,4 +1,4 @@
-"""Generate per-pathway breakdown and side-by-side qualitative diffs (Base vs ArogyaEdge)."""
+"""Generate per-pathway breakdown and side-by-side qualitative diffs (Base vs ArogyaPulse)."""
 import json
 import re
 import sys

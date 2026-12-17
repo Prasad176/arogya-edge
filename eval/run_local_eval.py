@@ -1,4 +1,4 @@
-"""Run local inference on Apple Silicon MPS / CUDA / CPU for ArogyaEdge held-out evaluation."""
+"""Run local inference on Apple Silicon MPS / CUDA / CPU for ArogyaPulse held-out evaluation."""
 import argparse
 import json
 import os

@@ -1,4 +1,4 @@
-"""Deterministic evaluator for ArogyaEdge multilingual clinical triage benchmark."""
+"""Deterministic evaluator for ArogyaPulse multilingual clinical triage benchmark."""
 import json
 import re
 from collections import Counter, defaultdict

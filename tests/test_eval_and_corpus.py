@@ -13,7 +13,7 @@ from scripts.safety_guard import apply_safety_guard
 from eval.stats_and_risk import cohen_kappa, mcnemar_exact_p
 
 
-class TestArogyaEdge(unittest.TestCase):
+class TestArogyaPulse(unittest.TestCase):
     def test_stats_helpers(self) -> None:
         self.assertLess(mcnemar_exact_p(0, 20), 1e-5)
         self.assertEqual(cohen_kappa(["A", "B"], ["A", "B"]), 1.0)

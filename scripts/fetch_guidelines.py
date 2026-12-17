@@ -1,4 +1,4 @@
-"""Download official NHSRC India Standard Treatment Guideline (STG) PDFs for ArogyaEdge."""
+"""Download official NHSRC India Standard Treatment Guideline (STG) PDFs for ArogyaPulse."""
 from pathlib import Path
 from urllib.parse import quote
 import requests

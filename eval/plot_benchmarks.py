@@ -1,4 +1,4 @@
-"""Generate benchmark comparison charts from scored Base vs ArogyaEdge evaluation JSONs."""
+"""Generate benchmark comparison charts from scored Base vs ArogyaPulse evaluation JSONs."""
 import json
 import os
 import sys

@@ -1,4 +1,4 @@
-"""Compare Base vs. Pure ArogyaEdge-4B LoRA vs. ArogyaEdge-4B + Deterministic Safety Guard."""
+"""Compare Base vs. Pure ArogyaPulse-4B LoRA vs. ArogyaPulse-4B + Deterministic Safety Guard."""
 import json
 import sys
 import tempfile

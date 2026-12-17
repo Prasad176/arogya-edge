@@ -1,4 +1,4 @@
-"""Publish ArogyaEdge open-weight LoRA model and curated multilingual NHSRC dataset to Hugging Face and Kaggle."""
+"""Publish ArogyaPulse open-weight LoRA model and curated multilingual NHSRC dataset to Hugging Face and Kaggle."""
 import argparse
 import json
 import os
@@ -30,7 +30,7 @@ def publish_huggingface_dataset(hf_token: str, dataset_dir: Path) -> str:
         folder_path=str(dataset_dir),
         repo_id=ds_repo,
         repo_type="dataset",
-        commit_message="Upload ArogyaEdge NHSRC multilingual clinical triage dataset & benchmark",
+        commit_message="Upload ArogyaPulse NHSRC multilingual clinical triage dataset & benchmark",
     )
     return f"https://huggingface.co/datasets/{ds_repo}"
 
@@ -45,7 +45,7 @@ def publish_huggingface_model(hf_token: str, model_dir: Path) -> str:
         folder_path=str(model_dir),
         repo_id=model_repo,
         repo_type="model",
-        commit_message="Upload ArogyaEdge-4B LoRA open weights, evaluation results, and model card",
+        commit_message="Upload ArogyaPulse-4B LoRA open weights, evaluation results, and model card",
     )
     return f"https://huggingface.co/{model_repo}"
 
@@ -59,7 +59,7 @@ def publish_kaggle_dataset(dataset_dir: Path) -> str:
     shutil.rmtree(ds_stage, ignore_errors=True)
     shutil.copytree(dataset_dir, ds_stage)
     ds_meta = {
-        "title": "ArogyaEdge NHSRC Clinical Triage Data",
+        "title": "ArogyaPulse NHSRC Clinical Triage Data",
         "id": f"{owner}/{DATASET_SLUG}",
         "licenses": [{"name": "CC-BY-SA-4.0"}],
     }
@@ -71,7 +71,7 @@ def publish_kaggle_dataset(dataset_dir: Path) -> str:
         print("dataset_create_new note (trying version update):", e)
         k.dataset_create_version(
             str(ds_stage),
-            version_notes="Updated ArogyaEdge NHSRC dataset and held-out benchmark",
+            version_notes="Updated ArogyaPulse NHSRC dataset and held-out benchmark",
             quiet=False,
             convert_to_csv=False,
             dir_mode="zip",

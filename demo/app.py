@@ -1,4 +1,4 @@
-"""Offline FastAPI demo server for ArogyaEdge with streaming SSE, caching, and Base comparison."""
+"""Offline FastAPI demo server for ArogyaPulse with streaming SSE, caching, and Base comparison."""
 import asyncio
 import json
 import os
