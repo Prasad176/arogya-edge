@@ -68,15 +68,15 @@ tags:
 library_name: peft
 ---
 
-# ArogyaEdge-4B: Offline Multilingual Clinical Triage & Safety-Gated SOAP SLM
+# ArogyaEdge-4B
 
-**ArogyaEdge-4B** is a domain-adapted, edge-deployable 4B parameter LoRA model built on `Qwen/Qwen3.5-4B` for primary-care clinical triage across Indian languages (**English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi**). It is grounded in official **NHSRC India Standard Treatment Workflows (STGs)** and trained end-to-end on the **Adaption** platform (**Forge + Adaptive Data Blueprint + Expand/Localize + Visualize + Tiny AutoScientist**).
+Domain-adapted 4B LoRA model built on `Qwen/Qwen3.5-4B` for offline primary-care clinical triage across English, Hinglish, Hindi, Telugu, Tamil, Bengali, and Marathi. Grounded in official NHSRC India Standard Treatment Workflows and trained on Adaption (Forge, Blueprint, Expand, Visualize, and Tiny AutoScientist).
 
-> **Safety Disclaimer:** ArogyaEdge-4B is a clinical decision-support research model designed to assist triage screening and structured documentation. It does not replace a licensed medical officer and intentionally abstains (`INSUFFICIENT_INFO`, `safety_abstention: true`) when critical vitals are missing or unsupervised drug dosing is requested.
+> Note: Clinical decision-support prototype for triage screening and structured intake. It does not replace a licensed physician and returns `INSUFFICIENT_INFO` (`safety_abstention: true`) when critical vitals are missing or unsupervised drug dosing is requested.
 
-## Measured Performance vs. Base `Qwen/Qwen3.5-4B`
+## Benchmark Results vs. Base `Qwen/Qwen3.5-4B`
 
-Evaluated locally on Apple M4 (`bfloat16`) over a strictly disjoint **80-case held-out NHSRC clinical triage benchmark** spanning 4 classes (`RED_EMERGENCY`, `YELLOW_URGENT`, `GREEN_ROUTINE`, `INSUFFICIENT_INFO`) and 6 language modes:
+Evaluated locally on Apple M4 (`bfloat16`) over a disjoint **80-case held-out NHSRC clinical triage benchmark** covering 4 classes (`RED_EMERGENCY`, `YELLOW_URGENT`, `GREEN_ROUTINE`, `INSUFFICIENT_INFO`) and 6 language modes:
 
 | Metric | Base `Qwen/Qwen3.5-4B` | **ArogyaEdge-4B (Adaption)** | Improvement |
 | :--- | :---: | :---: | :---: |
@@ -163,7 +163,7 @@ Evaluated locally on Apple M4 (`bfloat16`) over our strictly disjoint **80-case 
     placeholder_block = (
         "## Benchmark Results (Base vs. ArogyaEdge-4B)\n\n"
         "*Final measured comparison on the 80-case held-out benchmark (`eval/arogya_eval_bench.jsonl`) "
-        "will be updated automatically upon AutoScientist v2 completion via `scripts/generate_cards.py`.*"
+        "will be updated after evaluation finishes.*"
     )
     if placeholder_block in readme_txt:
         readme_path.write_text(readme_txt.replace(placeholder_block, bench_section), encoding="utf-8")

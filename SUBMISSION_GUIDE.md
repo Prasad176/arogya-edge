@@ -1,28 +1,24 @@
-# ArogyaEdge — HackCulture Submission Guide
-
-## Form Fields (hackculture.io/my-events/manage/6b2371f762e43548fc500617?tab=submissions)
+# HackCulture Submission Notes
 
 - **Theme:** `Build, Customize & Release Your Model`
 - **Problem Statement:** `Build, Customize & Release Your Model`
-- **Project Title:** `ArogyaEdge: Offline Multilingual Clinical Triage & Safety-Gated SOAP SLM`
+- **Project Title:** `ArogyaEdge-4B: Offline Multilingual Clinical Triage SLM`
 - **Additional URL:** `https://arogyaedge-nhsrc-multilingual-clinical-triage-corpus.adaptionlabs.app/`
 
-*(Final benchmark numbers, Hugging Face link, Kaggle link, and GitHub link will be filled automatically once Tiny AutoScientist training, held-out evaluation, and open-weight publication finish.)*
+*(Final metrics, Hugging Face model link, Kaggle model link, and GitHub link will be filled in right after v2 evaluation & model upload.)*
 
----
+## LinkedIn Post Draft
 
-## LinkedIn Post Draft (Required — tag Adaption & HackCulture)
+Built **ArogyaEdge-4B**, an offline clinical triage model tuned on `Qwen/Qwen3.5-4B` for the Adaptive Intelligence Challenge by @Adaption and @HackCulture.
 
-> Excited to release **ArogyaEdge-4B**, an offline-capable, multilingual clinical triage & safety-gated SOAP small language model built for the **Adaptive Intelligence Challenge** hosted by **@Adaption** & **@HackCulture**!
->
-> Off-the-shelf 4B models often struggle in Indian primary care: they hallucinate emergency thresholds, misclassify non-severe vs. urgent protocols, break strict JSON schemas under tight token budgets, and fail to abstain on incomplete or unsafe dosing queries—especially in Hindi, Hinglish, Telugu, Tamil, Bengali, and Marathi.
->
-> Using the full **Adaption** stack:
-> 1. **Forge:** Extracted core red-flag, triage, and referral algorithms from official Government of India **NHSRC Standard Treatment Guidelines**.
-> 2. **Adaptive Data + Blueprint + Expand:** Built a balanced 3,619-row clinical corpus across **7 Indian language modes** enforcing strict JSON invariance and safety abstention (`INSUFFICIENT_INFO`).
-> 3. **Visualize:** Audited class balance and safety abstention alignment in a live Visualize Collection.
-> 4. **Tiny AutoScientist:** Co-optimized `Qwen/Qwen3.5-4B` LoRA training to run completely offline on Apple Silicon.
->
-> Open weights, dataset, reproducible evaluation scripts, and an accessible local triage web demo are all released publicly on Hugging Face, Kaggle, and GitHub!
->
-> #AdaptiveIntelligence #AdaptionLabs #HackCulture #OpenSourceAI #HealthcareAI #MultilingualAI #SmallLanguageModels
+When testing the base 4B model on primary-care triage cases across English, Hinglish, Hindi, Telugu, Tamil, and Bengali, three issues showed up quickly: it tried to answer 95% of incomplete/unsafe dosing prompts instead of abstaining, confused NHSRC urgency thresholds (like Hypertensive Urgency vs. Emergency and non-severe pediatric pneumonia), and broke JSON formatting past 256 tokens.
+
+How I built it on Adaption:
+- **Forge:** Pulled 20 core triage and referral pages from official Government of India NHSRC Standard Treatment Guidelines into structured training context.
+- **Adaptive Data + Blueprint + Expand:** Created a 3,619-row balanced corpus across 7 Indian language modes with strict JSON keys and mandatory safety abstention (`INSUFFICIENT_INFO`).
+- **Visualize:** Checked class balance and abstention alignment in a live Visualize dashboard.
+- **Tiny AutoScientist:** Tuned `Qwen/Qwen3.5-4B` LoRA (`all-linear`, `r=32`, `4` epochs) and benchmarked everything locally on Apple Silicon.
+
+Open weights, dataset, eval scripts, and a local triage UI are up on Hugging Face, Kaggle, and GitHub. Links in comments.
+
+#AdaptiveIntelligence #Adaption #HackCulture #OpenWeights #ClinicalNLP
