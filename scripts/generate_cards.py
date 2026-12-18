@@ -324,6 +324,19 @@ tags:
 - multilingual
 - adaption-forge
 - safety-abstention
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: arogya_edge_master_v1.jsonl
+- config_name: seed
+  data_files:
+  - split: train
+    path: arogya_seed_train.jsonl
+- config_name: eval_benchmark
+  data_files:
+  - split: test
+    path: arogya_eval_bench.jsonl
 ---
 
 # ArogyaPulse NHSRC Multilingual Clinical Triage Dataset
