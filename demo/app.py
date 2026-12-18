@@ -106,8 +106,10 @@ def _warmup_bg() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    running_tests = "unittest" in sys.modules or "pytest" in sys.modules
-    if not running_tests and os.environ.get("AROGYA_SKIP_PRELOAD") != "1":
+    is_test_runner = any(tok in ("unittest", "pytest") for tok in sys.argv[0].split(os.sep)) or any(
+        tok in sys.argv[1:] for tok in ("unittest", "discover", "pytest")
+    )
+    if not is_test_runner and os.environ.get("AROGYA_SKIP_PRELOAD") != "1":
         threading.Thread(target=_warmup_bg, daemon=True, name="arogya-warmup").start()
     yield
 

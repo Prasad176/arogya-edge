@@ -613,7 +613,7 @@
         preflightMsg.textContent = 'Include age + vitals unless reporting an acute emergency danger sign.';
         return;
       }
-      const hasAge = /\b(\d{1,3}\s*(?:yo|y\/o|yr|yrs|year|years|mo|mos|month|months|day|days|saal|mahine|din)|newborn|neonate|infant|child|adult|pregnant|baby|man|woman|farmer)\b|[0-9०-९]+\s*(?:साल|वर्ष|माह|ఏళ్ల|மாத|বছর)/iu.test(txt);
+      const hasAge = /\b(?:age|umra)\s*[:=\-]?\s*\d{1,3}\b|\b\d{1,3}\s*(?:yo|y\/o|yr|yrs|year|years|y|mo|mos|month|months|m|day|days|saal|mahine|din|f|m)\b|\b\d{1,3}\s*[mf]\b|\b(?:newborn|neonate|infant|child|adult|pregnant|baby|man|woman|farmer)\b|(?:उम्र\s*[:=\-]?\s*)?[0-9०-९]+\s*(?:साल|वर्ष|माह|ఏళ్ల|மாத|বছর)/iu.test(txt);
       const hasVitals = /\b(bp|spo2|rr|temp|temperature|fever|pulse|hr|20wbct|sugar|glucose)\b|\d{2,3}\s*\/\s*\d{2,3}|\d{2,3}\s*%|\d{2}(?:\.\d)?\s*°?\s*[cf]\b|बीपी|बुखार|సాన్స్|బీపీ|பனி|জ্বর/iu.test(txt);
       const hasSymptom = /\b(pain|cough|fever|bleeding|swelling|seizure|fit|drooping|slurred|wound|ulcer|bite|bitten|vomit|dizzy|headache|weakness|chest|breath|drinking|feeds|normal|mild|no danger)\b|[^\x00-\x7F]{4,}/iu.test(txt);
 
